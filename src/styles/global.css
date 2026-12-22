@@ -29,6 +29,7 @@
   --code-bg: #efede5;
   --footer: #ece9e0;
   --shadow: 0 1px 2px rgb(43 42 39 / .05), 0 6px 20px rgb(43 42 39 / .05);
+  --photo-accent: #e3cdbf;  /* the circle behind the large photo on Home */
 
   --good: #0f6b43;
   --warn: #6b5a00;
@@ -70,6 +71,7 @@
     --code-bg: #3d3a34;
     --footer: #191815;
     --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 6px 20px rgb(0 0 0 / .15);
+    --photo-accent: #5a4034;
 
     --good: #85c79a;
     --warn: #d6c36a;
@@ -397,15 +399,38 @@ footer {
   text-wrap: balance;
 }
 .hero p { max-width: 34em; margin: 0 0 32px; font-size: clamp(18px, 1.6vw, 21px); color: var(--text-soft); text-wrap: balance; }
-/* The full square photo, the same one that the About page shows. */
-.hero-photo {
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: 24px;
-  background: var(--tint-2);
-  box-shadow: var(--shadow);
+/* The photo is a circle with a thin blue ring. The gap between them has the colour behind the photo. */
+.hero-photo { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; }
+.hero-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border: 3px solid var(--link);
+  border-radius: 50%;
+  background: var(--page) padding-box;
 }
-.hero-photo img { display: block; width: 100%; height: 100%; }
+/* Desktop only: a warm circle behind the photo shows as a crescent. The gap gives it its 20px. */
+@media (min-width: 961px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 400px; column-gap: calc(clamp(32px, 7vw, 104px) - 20px); }
+  .hero > .hero-photo { margin-right: 20px; }
+  .hero > .hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--photo-accent);
+    transform: translate(20px, 16px);
+    pointer-events: none;
+  }
+}
+/* Pointing at it lifts the photo and slides the circle 6px further out. */
+@media (min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero > .hero-photo img, .hero > .hero-photo::before { transition: transform .3s ease; }
+  .hero > .hero-photo:hover img { transform: translateY(-4px); }
+  .hero > .hero-photo:hover::before { transform: translate(24.7px, 19.7px); }
+}
 
 .home-section { padding-block: clamp(32px, 3vw, 39px); }
 .home-section .page-head { margin-bottom: 28px; }
@@ -460,7 +485,8 @@ footer {
 }
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 36px 32px; }
-  .hero-photo { order: -1; width: 112px; border-radius: 20px; }
+  .hero-photo { order: -1; width: 112px; }
+  .hero-photo img { padding: 3px; border-width: 2px; }
   .grid-3 { grid-template-columns: 1fr; gap: 16px; }
   .tool-pair { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
   .cert-list { margin-top: 16px; }
@@ -607,7 +633,8 @@ footer {
 /* About */
 .about-text p + p { margin-top: 16px; }
 .about-text .sig { font-size: 16px; color: var(--text-mute); }
-.profile-photo { display: block; width: 128px; margin-bottom: 20px; border-radius: 20px; }
+.profile-photo { width: 128px; margin-bottom: 20px; }
+.profile-photo img { padding: 3px; border-width: 2px; background-color: var(--card); }
 .case p + p { margin-top: 10px; }
 .case .end { font-weight: 600; color: var(--text); }
 .cert-list > ul:first-child { margin: 0; }
