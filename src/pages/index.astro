@@ -255,7 +255,20 @@ import { expYears, expYearsPlus } from '../consts';
       <p>Field notes from real production work on Microsoft 365, Intune, and Entra ID. Short, practical, no marketing fluff.</p>
     </div>
     <div class="post-list">
-      <a href="/blog/entra-domain-tenant-release" class="post-card reveal reveal-delay-1">
+      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card reveal reveal-delay-1">
+        <div class="post-meta">
+          <span>2026-12-22</span>
+          <span class="dot"></span>
+          <span class="tag">exchange online · mail flow</span>
+          <span class="dot"></span>
+          <span>9 min read</span>
+        </div>
+        <h3>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h3>
+        <p>Customer emails that shared mailboxes forward to Salesforce started to fail with 550 5.7.236, although nobody was sending from our onmicrosoft.com domain. What the extended message trace showed, why Exchange Online rewrites the sender of a forward, the Salesforce settings behind the long addresses, and two read-only scripts to check your own tenant.</p>
+        <span class="read">read post <span class="arrow">→</span></span>
+      </a>
+
+      <a href="/blog/entra-domain-tenant-release" class="post-card reveal reveal-delay-2">
         <div class="post-meta">
           <span>2026-10-10</span>
           <span class="dot"></span>
@@ -268,7 +281,7 @@ import { expYears, expYearsPlus } from '../consts';
         <span class="read">read post <span class="arrow">→</span></span>
       </a>
 
-      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card reveal reveal-delay-2">
+      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card reveal reveal-delay-3">
         <div class="post-meta">
           <span>2026-05-31</span>
           <span class="dot"></span>
@@ -278,19 +291,6 @@ import { expYears, expYearsPlus } from '../consts';
         </div>
         <h3>BitLocker recovery keys missing from Entra ID after removing a third-party agent.</h3>
         <p>The encryption stays active. The key is not in Entra ID. Clicking Sync does nothing. The two-path platform script approach and the IME timing fact that explains why scripts do not run when expected.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
-      </a>
-
-      <a href="/blog/powershell-auth-clash" class="post-card reveal reveal-delay-3">
-        <div class="post-meta">
-          <span>2026-05-10</span>
-          <span class="dot"></span>
-          <span class="tag">powershell · m365 · exchange online · microsoft graph</span>
-          <span class="dot"></span>
-          <span>8 min read</span>
-        </div>
-        <h3>Microsoft 365 PowerShell authentication failures: three bugs, one fix.</h3>
-        <p>The Graph SDK and Exchange Online module fight each other in three different ways: an MSAL assembly clash on PowerShell 5.1, a Graph SDK module load failure when the order is reversed, and a confirmed SDK bug where v2.34+ device-code tokens cache as null. A test matrix across PS 5.1 and PS 7, and the certificate-based fix that works in every order.</p>
         <span class="read">read post <span class="arrow">→</span></span>
       </a>
 

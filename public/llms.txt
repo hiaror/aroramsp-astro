@@ -11,6 +11,7 @@
 - [Process](https://aroramsp.com/process)
 
 ## Blog: Technical posts with verified configurations and real case studies
+- [Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it](https://aroramsp.com/blog/exchange-srs-onmicrosoft-limit)
 - [Domain already added to another Microsoft 365 organisation: find the tenant and release it](https://aroramsp.com/blog/entra-domain-tenant-release)
 - [Windows LAPS fleet audit via Microsoft Graph PowerShell](https://aroramsp.com/blog/laps-fleet-audit-graph)
 - [Fixing Windows LAPS escrow failures caused by broken hybrid Entra ID registration](https://aroramsp.com/blog/laps-hybrid-registration-fix)

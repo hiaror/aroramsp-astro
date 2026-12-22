@@ -28,6 +28,19 @@ import Layout from '../../layouts/Layout.astro';
     </div>
 
     <div class="post-list">
+      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card reveal reveal-delay-1">
+        <div class="post-meta">
+          <span>2026-12-22</span>
+          <span class="dot"></span>
+          <span class="tag">exchange online · mail flow</span>
+          <span class="dot"></span>
+          <span>9 min read</span>
+        </div>
+        <h3>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h3>
+        <p>Customer emails that shared mailboxes forward to Salesforce started to fail with 550 5.7.236, although nobody was sending from our onmicrosoft.com domain. What the extended message trace showed, why Exchange Online rewrites the sender of a forward, the Salesforce settings behind the long addresses, and two read-only scripts to check your own tenant.</p>
+        <span class="read">read post <span class="arrow">→</span></span>
+      </a>
+
       <a href="/blog/entra-domain-tenant-release" class="post-card reveal reveal-delay-1">
         <div class="post-meta">
           <span>2026-10-10</span>

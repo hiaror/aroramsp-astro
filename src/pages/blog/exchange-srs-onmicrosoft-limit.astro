@@ -1,0 +1,256 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { expYearsPlus } from '../../consts';
+---
+<Layout
+  title="Forwarded Email Failing with 550 5.7.236: Cause and Fix in Exchange Online · AroraMSP"
+  description="Forwarded mail fails with 550 5.7.236 although nobody sends from onmicrosoft.com. How Exchange Online rewrites the sender of a forward, how to confirm it, and two fixes."
+  page="blog"
+  canonical="https://aroramsp.com/blog/exchange-srs-onmicrosoft-limit"
+  ogTitle="Forwarded Email Failing with 550 5.7.236: Cause and Fix in Exchange Online"
+  ogDescription="Forwarded mail fails with 550 5.7.236 although nobody sends from onmicrosoft.com. How Exchange Online rewrites the sender of a forward, how to confirm it, and two fixes."
+  ogImage="https://aroramsp.com/uploads/og-exchange-srs-onmicrosoft-limit.png"
+  ogImageAlt="AroraMSP blog: Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it."
+>
+  <Fragment slot="head">
+    <meta name="keywords" content="Exchange Online, Microsoft 365, 550 5.7.236, email forwarding, onmicrosoft.com, Sender Rewriting Scheme, SRS, message trace, return path, Salesforce, bounce management, Exchange Online PowerShell" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Forwarded Email Failing with 550 5.7.236: Cause and Fix in Exchange Online",
+      "description": "Forwarded mail fails with 550 5.7.236 although nobody sends from onmicrosoft.com. How Exchange Online rewrites the sender of a forward, how to confirm it, and two fixes.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://aroramsp.com/#himanshu-arora",
+        "name": "Himanshu Arora",
+        "url": "https://aroramsp.com/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://aroramsp.com/#org",
+        "name": "AroraMSP",
+        "url": "https://aroramsp.com"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "url": "https://aroramsp.com/blog/exchange-srs-onmicrosoft-limit",
+      "image": "https://aroramsp.com/uploads/og-exchange-srs-onmicrosoft-limit.png",
+      "mainEntityOfPage": "https://aroramsp.com/blog/exchange-srs-onmicrosoft-limit",
+      "wordCount": 1700,
+      "keywords": ["Exchange Online", "email forwarding", "550 5.7.236", "Sender Rewriting Scheme", "message trace", "Salesforce"]
+    })}></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aroramsp.com" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://aroramsp.com/blog" },
+        { "@type": "ListItem", "position": 3, "name": "Forwarded Email Failing with 550 5.7.236: Cause and Fix in Exchange Online", "item": "https://aroramsp.com/blog/exchange-srs-onmicrosoft-limit" }
+      ]
+    })}></script>
+  </Fragment>
+
+  <section class="page wrap">
+    <article class="article">
+      <div class="post-meta">
+        <a href="/blog" class="back">← blog</a>
+        <span class="author">
+          <a href="https://github.com/hiaror" target="_blank" rel="noopener">Himanshu Arora</a>
+          · {expYearsPlus} yrs Microsoft ecosystem
+        </span>
+        <span>2026-12-22</span>
+        <span class="dot"></span>
+        <span class="tag">exchange online · mail flow</span>
+        <span class="dot"></span>
+        <span>9 min read</span>
+      </div>
+
+      <h1>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h1>
+
+      <p class="lede">The return path on the failed message was an address that nobody in the tenant had created. It started with <code>bounces+SRS=</code> and ended with our onmicrosoft.com domain, and because of it some customer emails were not reaching Salesforce. This is how I found where that address came from, why two settings in Salesforce were using up a limit in Microsoft 365, and what we changed to get the forwards working again.</p>
+
+      <h2>The error, and why it was confusing</h2>
+
+      <p>I support a Microsoft 365 tenant where shared mailboxes forward customer emails to Salesforce, which turns each one into a case. One day some of those forwards started to fail with 550 5.7.236. Microsoft lists this text for the error:</p>
+
+      <div class="code-label">// output</div>
+      <pre><code>Your message can't be sent because your tenant has exceeded its daily limit for sending email to external recipients from your tenant's onmicrosoft.com domains</code></pre>
+
+      <p>The limit itself is documented. Microsoft allows a tenant to send to 100 external recipients in a rolling window of 24 hours from its onmicrosoft.com domains, and rejects the rest. What confused me was that the messages that failed came from senders on other domains, so I could not see why they counted against a limit on ours. The failures also looked random. A forward could be delivered in the morning, and a similar one could fail in the afternoon.</p>
+
+      <h2>What the extended message trace showed</h2>
+
+      <p>The normal message trace told me that the forwards had failed, but it did not show the address I needed. I found it in the extended report, which you can request in the Exchange admin centre under Mail flow, Message trace. You enter the external address that receives the forwards as the recipient, choose Extended report, and wait for the CSV file. The report can take several hours, and the last 24 hours are not usually available.</p>
+
+      <p>I expected to see the forwarding mailbox as the sender, but <code>sender_address</code> still showed the original sender. The answer was in the <code>return_path</code> column:</p>
+
+      <div class="code-label">// output</div>
+      <pre class="scroll-output"><code>bounces+SRS=...@yourtenant.onmicrosoft.com</code></pre>
+
+      <p>The same message had <code>SenderRewritten=True</code> in the <code>custom_data</code> column. Microsoft does not document that value as far as I could find, but it told me where to look next. Exchange Online had changed the sender while it was forwarding the message.</p>
+
+      <h2>Why Exchange Online changes the sender</h2>
+
+      <p>Every email has two sender addresses. The From address is the one people see, and the envelope sender is the one that mail servers use for bounces and for SPF checks. When Exchange Online forwards a message to an external address, a feature called the Sender Rewriting Scheme replaces the envelope sender, so that SPF can still pass at the other end. Microsoft documents the normal form like this:</p>
+
+      <div class="code-label">// format</div>
+      <pre><code>&lt;mailbox&gt;+SRS=&lt;hash&gt;=&lt;timestamp&gt;=&lt;sender domain&gt;=&lt;sender name&gt;@&lt;mailbox domain&gt;</code></pre>
+
+      <p>That address uses the domain of the mailbox, so it would not have caused a problem for us. The same page explains what happens when the part before the @ would be longer than 64 characters. Exchange Online then uses a shorter form, and that form is on the default domain of the tenant:</p>
+
+      <div class="code-label">// format</div>
+      <pre><code>bounces+SRS=&lt;hash&gt;=&lt;timestamp&gt;@&lt;default accepted domain&gt;</code></pre>
+
+      <p>In this tenant the default domain was still the original onmicrosoft.com domain. Every forward with a sender address that was too long went out from that domain, and each one used up one of the 100 recipients. Once they were gone, the next forwards of this kind failed until the earlier ones were more than 24 hours old. That explained why the failures looked random and why they started later in the day.</p>
+
+      <h2>The part that surprised me: two Salesforce settings were behind it</h2>
+
+      <p>The next question was which senders had addresses that were too long. Much of the mail arriving in those mailboxes was sent by Salesforce itself, using our own domain in the From address. Those addresses were short. When I looked at the envelope sender, it was a different, much longer address. This example is invented, but it follows the format that Salesforce documents:</p>
+
+      <div class="code-label">// output</div>
+      <pre class="scroll-output"><code>Return-Path: name=example.com__0abc1234567890def@abc123.bnc.salesforce.com
+From: name@example.com</code></pre>
+
+      <p>Salesforce creates that long address so that it can track bounces. Its help pages say that either of two settings is enough to turn it on: Activate bounce management, and Enable compliance with standard email security mechanisms. Both were on. So Salesforce sent an email with a long hidden address, a shared mailbox received it and forwarded it back to Salesforce, and Exchange Online had to use the onmicrosoft.com domain to do that.</p>
+
+      <h2>Step 1: check your default domain and your forwards</h2>
+
+      <p>If you see the same error, start with the default domain:</p>
+
+      <div class="code-label">// run this</div>
+      <pre><code>Connect-ExchangeOnline
+Get-AcceptedDomain | Format-Table DomainName, DomainType, Default -AutoSize</code></pre>
+
+      <p>If the default is an onmicrosoft.com domain, the next thing to check is which mailboxes forward outside the organisation, and how long a sender address can be before the fallback is used. I wrote a small read-only script for that, which is in the <a href="https://github.com/hiaror/exchange-srs-onmicrosoft-limit" target="_blank" rel="noopener">GitHub repository</a>:</p>
+
+      <div class="code-label">// run this</div>
+      <pre><code>.\scripts\Get-ForwardingRewriteRisk.ps1 | Format-Table -AutoSize</code></pre>
+
+      <p>This output comes from running the script on invented mailboxes:</p>
+
+      <div class="code-label">// output</div>
+      <pre class="scroll-output"><code>Default domain: yourtenant.onmicrosoft.com
+This is an onmicrosoft.com domain, so forwards that fall back count toward the limit.
+Mailboxes that forward to an external address: 2
+
+Mailbox                          ForwardsTo        KeepsCopy RoomForSender
+-------                          ----------        --------- -------------
+customer.feedback@yourdomain.com cases@example.com     False            32
+support@yourdomain.com           cases@example.com      True            42</code></pre>
+
+      <p><code>RoomForSender</code> is the longest sender address that still fits, not counting the @. The Salesforce address in my example has 60 characters, so it does not fit in either mailbox.</p>
+
+      <p>The script reads mailbox forwarding only. It does not check Inbox rules or groups with external members. Microsoft documents that a mail flow rule that redirects a message always uses the default domain, whatever the length, so list those rules as well:</p>
+
+      <div class="code-label">// run this</div>
+      <pre><code>Get-TransportRule -ResultSize Unlimited | Where-Object RedirectMessageTo | Format-Table Name, State, RedirectMessageTo -AutoSize</code></pre>
+
+      <h2>Step 2: count the failures</h2>
+
+      <p>The second script reads the failed messages, looks up the reason for each one and counts them by day. It needs version 3.7.0 or later of the ExchangeOnlineManagement module. I use it before and after a change, so that I can compare:</p>
+
+      <div class="code-label">// run this</div>
+      <pre><code>.\scripts\Get-OnmicrosoftLimitFailure.ps1 -Days 3 | Format-Table -AutoSize</code></pre>
+
+      <p>This is what it looks like on invented data, with a fix made on the second day:</p>
+
+      <div class="code-label">// output</div>
+      <pre class="scroll-output"><code>Failed messages found: 92
+
+DayUtc     Failed Limit AutomaticReply Other LookupFailed NotChecked
+------     ------ ----- -------------- ----- ------------ ----------
+2026-11-16     47    42              5     0            0          0
+2026-11-17     42    37              4     1            0          0
+2026-11-18      3     0              3     0            0          0</code></pre>
+
+      <p>The <code>LookupFailed</code> column is there because of something that happened to me. On one run, my earlier script could not read the details of some failed messages, and the summary showed 0 failures on the limit for a day when the reasons were in fact unknown. This version shows those messages, so that you know the count is not complete.</p>
+
+      <h2>Step 3: choose the fix</h2>
+
+      <p>Microsoft's advice is to set the default domain to one of your own domains. If you can do that, start there, because it covers every sender and not only Salesforce. The new default has to be a verified custom domain that is managed. A federated domain, which is one that signs users in through an outside identity provider, cannot be the default. This shows which of your domains qualify:</p>
+
+      <div class="code-label">// run this</div>
+      <pre><code>Connect-MgGraph -Scopes "Domain.Read.All" -ContextScope Process
+Get-MgContext | Select-Object TenantId, Account | Format-List
+Get-MgDomain | Format-Table Id, AuthenticationType, IsVerified, IsDefault, IsInitial -AutoSize</code></pre>
+
+      <p>Look for a domain where <code>AuthenticationType</code> is <code>Managed</code>, <code>IsVerified</code> is <code>True</code> and <code>IsInitial</code> is <code>False</code>.</p>
+
+      <p>In the tenant I support, the default domain had to stay as it was, so I did not test that route. We used the other one, which was to stop Salesforce from sending with the long address. I explained the cause to the Salesforce team, and they turned off both settings in Setup, under Deliverability.</p>
+
+      <p>There are two things to check before anyone does this. The return path is then the email address of the sender, so the SPF record of your domain must include <code>_spf.salesforce.com</code>, and a DKIM key in Salesforce for that domain is worth having as well. Bounces also go directly to the sender and no longer to Salesforce, so ask whether anyone uses bounce management.</p>
+
+      <h2>Step 4: check the result</h2>
+
+      <p>A few hours after the change, the only failures left were automatic replies. That looked good, but on the day before the change the failures had also started only in the early afternoon, once enough forwards had been sent to reach the limit. I waited for a full 24 hours before I told anyone it was fixed, and then checked four full days. None of the forwards failed on the limit in those four days, two of which were working days.</p>
+
+      <p>I also requested the extended report again. The Salesforce emails now kept their own return path when they were forwarded, and Exchange Online no longer rewrote them, because the address was already on a domain that belongs to the tenant. I saw this in the trace, but I did not find it stated in Microsoft's documentation.</p>
+
+      <p>The automatic replies were still in the failed list, with <code>RESOLVER.OOF.IntToExt</code> as the reason. Microsoft describes that entry as normal. When someone has an out of office message, Exchange Online creates an internal and an external version, and it drops the internal one if the recipient is outside the organisation.</p>
+
+      <h2>What I took away from it</h2>
+
+      <p>I now check the default domain of a tenant early, because it is used in places that are easy to miss. In this tenant nobody was sending from the onmicrosoft.com domain, but the forwards still used it.</p>
+
+      <p>I also look at the return path much sooner than I used to. The From address looked completely normal in every one of these messages, and I would have found the cause faster if I had opened the headers first.</p>
+
+      <p>The last one is about working with other teams. The error came from Exchange Online, but the settings that caused it were in Salesforce, and I could not change them myself. Showing the Salesforce team the two addresses side by side, with their own help article, made the reason for the change easy to explain.</p>
+
+      <h2>Microsoft references</h2>
+
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/exchange/reference/sender-rewriting-scheme" target="_blank" rel="noopener">Sender Rewriting Scheme (SRS) in Microsoft 365</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits" target="_blank" rel="noopener">Exchange Online limits</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/non-delivery-reports-in-exchange-online" target="_blank" rel="noopener">Email nondelivery reports and SMTP errors in Exchange Online</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/message-trace-modern-eac" target="_blank" rel="noopener">Message trace in the Exchange admin center</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/entra/identity/users/domains-manage#set-the-primary-domain-name-for-your-microsoft-entra-organization" target="_blank" rel="noopener">Manage custom domain names in your Microsoft Entra ID</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/understand-troubleshoot-oof-replies" target="_blank" rel="noopener">Understanding and troubleshooting Out of Office replies</a></li>
+        <li><a href="https://techcommunity.microsoft.com/blog/exchange/limiting-onmicrosoft-domain-usage-for-sending-emails/4446167" target="_blank" rel="noopener">Limiting Onmicrosoft Domain Usage for Sending Emails (Exchange Team Blog)</a></li>
+      </ul>
+
+      <h2>Salesforce references</h2>
+
+      <ul>
+        <li><a href="https://help.salesforce.com/s/articleView?id=000381292&amp;type=1" target="_blank" rel="noopener">Salesforce Help article 000381292, on SPF and DKIM alignment</a></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=sales.emailadmin_bounce_enable.htm&amp;type=5" target="_blank" rel="noopener">Enable Email Bounce Handling</a></li>
+      </ul>
+
+      <h2>error messages and what they mean</h2>
+      <div class="troubleshoot-list">
+        <div class="troubleshoot-item">
+          <h3>550 5.7.236</h3>
+          <p>The tenant has sent to more than 100 external recipients from its onmicrosoft.com domains in the last 24 hours. If nobody sends from those domains, look at the forwards. Request the extended message trace report and check whether <code>return_path</code> starts with <code>bounces+SRS=</code> and ends with your onmicrosoft.com domain.</p>
+        </div>
+        <div class="troubleshoot-item">
+          <h3>250 2.1.5 RESOLVER.OOF.IntToExt</h3>
+          <p>An internal out of office reply was addressed to someone outside the organisation, so Exchange Online did not send it. Microsoft describes this as a normal log entry, and it has nothing to do with the limit.</p>
+        </div>
+        <div class="troubleshoot-item">
+          <h3>A window handle must be configured</h3>
+          <p>I saw this from <code>Connect-ExchangeOnline</code> when it ran in a process without its own window. Adding <code>-DisableWAM</code> in a new PowerShell process moved the sign-in to the browser, and it worked.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>The two scripts and the step-by-step guides are in the GitHub repository. No logs from the tenant are published, and the sample output comes from invented data.</p>
+        <div class="btn-row">
+          <a href="https://github.com/hiaror/exchange-srs-onmicrosoft-limit" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+        </div>
+      </div>
+
+      <div class="post-foot">
+        <span>Himanshu Arora · AroraMSP</span>
+        <span>2026-12-22</span>
+      </div>
+    </article>
+  </section>
+</Layout>
+
+<style>
+  /* Output keeps its columns on phones and scrolls sideways. */
+  @media (max-width: 768px) {
+    .scroll-output,
+    .scroll-output code { white-space: pre; word-break: normal; }
+  }
+</style>
