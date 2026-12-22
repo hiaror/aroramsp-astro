@@ -39,31 +39,39 @@ const navLinks = [
   ["pricing", "Pricing"],
 ];
 
-// Every visitor gets the light theme for now, and nothing is stored in the browser.
-// Set this to true to bring back the theme picker and the dark theme.
-const themePicker = false;
+// The theme picker: a list in the top bar, and a row in the phone menu.
+const themes = [
+  ["light", "Light", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'],
+  ["dark", "Dark", '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'],
+  ["system", "System", '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'],
+];
+const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "aria-hidden": "true" };
 ---
 <!doctype html>
 <html lang="en" data-theme="light" data-theme-pref="light">
 <head>
-{themePicker && (
-<script is:inline>
-  (function() {
-    // Light is the default. The old key, "theme", is ignored on purpose:
-    // the previous version stored "dark" there for every visitor, chosen or not.
-    let choice = null;
-    try { choice = localStorage.getItem('theme-choice'); } catch (e) {}
-    choice = choice || 'light';
-    const dark = choice === 'dark'
-      || (choice === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme-pref', choice);
-  })();
-</script>
-)}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f4f3ee" />
+<script is:inline>
+  // Runs before the page is drawn, so that the right theme is there from the start.
+  // Light is the default. Only a choice made in the picker is stored, as "theme-choice".
+  // The old name, "theme", is ignored: the old site stored "dark" there for every visitor.
+  window.applyTheme = function () {
+    var choice = null;
+    try { choice = localStorage.getItem('theme-choice'); } catch (e) {}
+    if (choice !== 'dark' && choice !== 'system') choice = 'light';
+    window.showTheme(choice);
+  };
+  window.showTheme = function (choice) {
+    var dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-pref', choice);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1f1e1b' : '#f4f3ee';
+  };
+  window.applyTheme();
+</script>
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />
@@ -101,37 +109,26 @@ const themePicker = false;
     <div class="nav-links">
       {navLinks.map(([id, label]) => <a href={`/${id}/`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
     </div>
-    {themePicker && (
     <div class="theme-picker" id="themePicker">
-      <button class="theme-picker-btn" id="themePickerBtn" type="button" aria-label="Choose theme: Light" aria-expanded="false" aria-controls="themeDropdown">
-        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-system" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <button class="theme-picker-btn" id="themePickerBtn" type="button" aria-label="Theme: Light" aria-expanded="false" aria-controls="themeDropdown">
+        {themes.map(([id, , shape]) => <svg {...icon} class={`icon-${id}`} set:html={shape} />)}
         <span class="theme-label">Light</span>
-        <svg class="theme-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg {...icon} width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <div class="theme-dropdown" id="themeDropdown">
-        <button class="theme-option" type="button" data-theme-value="light">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          Light
-        </button>
-        <button class="theme-option" type="button" data-theme-value="dark">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          Dark
-        </button>
-        <button class="theme-option" type="button" data-theme-value="system">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          System
-        </button>
+      <div class="theme-dropdown" id="themeDropdown" role="group" aria-label="Theme">
+        {themes.map(([id, label, shape]) => <button class="theme-option" type="button" data-theme-value={id} aria-pressed={String(id === "light")}><svg {...icon} set:html={shape} />{label}</button>)}
       </div>
     </div>
-    )}
     <a href="/contact/" class="btn btn-work" aria-current={page === "contact" ? "page" : undefined}>Work with me</a>
     <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileMenu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
   {navLinks.map(([id, label]) => <a href={`/${id}/`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
+  <div class="menu-theme" role="group" aria-labelledby="menuThemeLabel">
+    <span id="menuThemeLabel">Theme</span>
+    {themes.map(([id, label, shape]) => <button class="theme-option" type="button" data-theme-value={id} aria-pressed={String(id === "light")}><svg {...icon} set:html={shape} />{label}</button>)}
+  </div>
 </div>
 <main>
   <slot />
@@ -177,54 +174,52 @@ const themePicker = false;
     </div>
   </div>
 </footer>
-{themePicker && (
 <script>
-  // Theme picker. The choice is stored only when the visitor picks one.
+  // Theme picker. The script in the head sets the theme, this one runs the buttons.
   const root = document.documentElement;
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const picker = document.getElementById('themePicker');
   const pickerBtn = document.getElementById('themePickerBtn');
 
-  const showTheme = (choice) => {
-    const dark = choice === 'dark' || (choice === 'system' && systemDark.matches);
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    root.setAttribute('data-theme-pref', choice);
+  const markChoice = () => {
+    const choice = root.getAttribute('data-theme-pref');
     document.querySelectorAll('.theme-option').forEach((option) => {
       const active = option.dataset.themeValue === choice;
-      option.classList.toggle('active', active);
       option.setAttribute('aria-pressed', String(active));
+      if (!active) return;
+      document.querySelector('.theme-label').textContent = option.textContent;
+      pickerBtn.setAttribute('aria-label', 'Theme: ' + option.textContent);
     });
-    const name = choice.charAt(0).toUpperCase() + choice.slice(1);
-    document.querySelector('.theme-label').textContent = name;
-    pickerBtn.setAttribute('aria-label', 'Choose theme: ' + name);
   };
   const setPicker = (open) => {
     picker.classList.toggle('open', open);
     pickerBtn.setAttribute('aria-expanded', String(open));
   };
+  const refresh = () => { window.applyTheme(); markChoice(); };
 
-  showTheme(root.getAttribute('data-theme-pref') || 'light');
-  systemDark.addEventListener('change', () => {
-    if (root.getAttribute('data-theme-pref') === 'system') showTheme('system');
+  markChoice();
+  // The device changes its setting, another tab changes the choice, or the visitor goes back to
+  // a page that the browser kept in memory.
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    window.showTheme(root.getAttribute('data-theme-pref'));
   });
-  pickerBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setPicker(!picker.classList.contains('open'));
-  });
-  document.addEventListener('click', () => setPicker(false));
-  document.addEventListener('keydown', (e) => {
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+
+  pickerBtn.addEventListener('click', () => setPicker(!picker.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!picker.contains(e.target)) setPicker(false); });
+  picker.addEventListener('focusout', (e) => { if (e.relatedTarget && !picker.contains(e.relatedTarget)) setPicker(false); });
+  picker.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && picker.classList.contains('open')) { setPicker(false); pickerBtn.focus(); }
   });
   document.querySelectorAll('.theme-option').forEach((option) => {
     option.addEventListener('click', () => {
-      showTheme(option.dataset.themeValue);
       try { localStorage.setItem('theme-choice', option.dataset.themeValue); } catch {}
-      setPicker(false);
-      pickerBtn.focus();
+      window.showTheme(option.dataset.themeValue);
+      markChoice();
+      if (picker.contains(option)) { setPicker(false); pickerBtn.focus(); }
     });
   });
 </script>
-)}
 <script>
   // Phone menu. It opens from its button, and Escape closes it.
   const mobileMenu = document.getElementById('navMobileMenu');
@@ -249,11 +244,9 @@ const themePicker = false;
   const copyIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   const doneIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
-  // Parameters and cmdlets, such as -Scopes or Get-MgUser. A long command wraps in front of such
-  // a name, never after the hyphen in it.
+  // Long commands inside a sentence. They wrap in front of a parameter or a cmdlet, such as -Scopes
+  // or Get-MgUser, never after the hyphen in it. Permission names wrap after a dot.
   const names = /(^|[^\w\/.-])([a-z]*(?:-[a-z]\w*)+)(?![^<]*>)/gi;
-
-  // Long commands inside a sentence. Permission names wrap after a dot.
   document.querySelectorAll('.article code.long').forEach((code) => {
     code.innerHTML = code.innerHTML.replace(names, '$1<span class="name">$2</span>').replace(/\.(?=[A-Z])/g, '.<wbr>');
   });
@@ -270,16 +263,7 @@ const themePicker = false;
       pre.before(label);
     }
 
-    // Web addresses and paths wrap after a slash. Names longer than 29 characters may break, or
-    // they would not fit on a small phone. A backtick at the end of a line stays with the word
-    // before it.
     const code = pre.querySelector('code') || pre;
-    code.innerHTML = code.innerHTML
-      .replace(/(?:https?:\/\/|[a-z]:\\|\.\\)[^\s"'<]+/gi, (path) => path.replace(/(\w[/\\])(?=[\w.$])/g, '$1<wbr>'))
-      .replace(names, (all, gap, name) =>
-        name.length > 29 ? all : `${gap}<span class="whitespace-nowrap">${name}</span>`)
-      .replace(/ `(?=\n)/g, '<span class="whitespace-nowrap"> `</span>');
-
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'copy-btn';

@@ -59,12 +59,10 @@ import { expYearsPlus } from '../../consts';
   <section class="page wrap">
     <article class="article">
       <div class="post-meta">
-        <a href="/blog/" class="back">← All posts</a>
+        <a href="/blog/" class="back">← Blog</a>
         <span class="author">
-          By <a href="/about/" rel="author">Himanshu Arora</a>
+          <a href="https://github.com/hiaror" target="_blank" rel="noopener">Himanshu Arora</a>
           · {expYearsPlus} yrs Microsoft ecosystem
-          · <a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
-          · <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
         </span>
         <span>2026-05-07</span>
         <span class="tag">Windows · Endpoint</span>
@@ -121,7 +119,7 @@ import { expYearsPlus } from '../../consts';
       <div class="code-label">PowerShell</div>
       <pre><code>mbr2gpt /validate /allowFullOS</code></pre>
       <div class="code-label">Output</div>
-      <pre><code>  MBR2GPT: Attempting to validate disk 0
+      <pre class="wrap-output"><code>  MBR2GPT: Attempting to validate disk 0
   MBR2GPT: Retrieving layout of disk
   MBR2GPT: Validating layout, disk sector size is: 512 bytes
   MBR2GPT: Validation completed successfully</code></pre>
@@ -145,7 +143,7 @@ import { expYearsPlus } from '../../consts';
       <div class="code-label">PowerShell</div>
       <pre><code>mbr2gpt /convert /allowFullOS</code></pre>
       <div class="code-label">Output</div>
-      <pre><code>  MBR2GPT will now attempt to convert disk 0
+      <pre class="wrap-output"><code>  MBR2GPT will now attempt to convert disk 0
   Creating the EFI system partition
   Installing the new boot files
   Performing the layout conversion
@@ -181,7 +179,7 @@ import { expYearsPlus } from '../../consts';
       <pre><code>Confirm-SecureBootUEFI
 Get-Disk | Select Number, FriendlyName, PartitionStyle</code></pre>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  True
+      <pre><code>  True
 
   Number  FriendlyName                  PartitionStyle
   ------  ------------                  --------------
@@ -255,8 +253,8 @@ Get-Disk | Select Number, FriendlyName, PartitionStyle</code></pre>
       </div>
 
       <div class="post-foot">
-        <a href="/blog/">← All posts</a>
         <span>Himanshu Arora · AroraMSP</span>
+        <span>2026-05-07</span>
       </div>
     </article>
   </section>

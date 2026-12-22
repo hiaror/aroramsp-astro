@@ -75,7 +75,7 @@ import { expYearsPlus } from '../../consts';
       <pre><code>Get-BitLockerVolume -MountPoint C: | Select-Object MountPoint, VolumeStatus, EncryptionPercentage, KeyProtector</code></pre>
 
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>MountPoint           : C:
+      <pre><code>MountPoint           : C:
 VolumeStatus         : FullyEncrypted
 EncryptionPercentage : 100
 KeyProtector         : &#123;&#125;</code></pre>
@@ -129,7 +129,7 @@ if ($protectors.Count -eq 0) &#123;
       <pre><code>$scriptId = "your-script-id-here"
 
 $results = Invoke-MgGraphRequest -Method GET `
-    -Uri "https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/<wbr>$scriptId/deviceRunStates"
+    -Uri "https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/$scriptId/deviceRunStates"
 
 $results["value"] | ForEach-Object &#123;
     Write-Host "================================"
@@ -192,7 +192,7 @@ $results["value"] | ForEach-Object &#123;
       <p>On an idle device with no logon or unlock events, a newly assigned platform script will not run for hours. That is not a failure. It is expected timer behaviour. Watch the IME log and you will see the timer set with no immediate execution:</p>
 
       <div class="code-label">Output</div>
-      <pre><code>set timer, start the timer for workload PowerShell</code></pre>
+      <pre class="wrap-output"><code>set timer, start the timer for workload PowerShell</code></pre>
 
       <p>Then nothing for up to eight hours, unless something triggers early evaluation.</p>
 
@@ -222,7 +222,7 @@ $results["value"] | ForEach-Object &#123;
       <p>Read the escrow script's <code>resultMessage</code> via the same Graph call as the survey. A successful run shows the <code>KeyProtectorId</code> confirmation line:</p>
 
       <div class="code-label">Output</div>
-      <pre><code>No recovery password protector found. Adding one now.
+      <pre class="wrap-output"><code>No recovery password protector found. Adding one now.
 Recovery password protector added successfully.
 Recovery key escrowed to Entra ID. KeyProtectorId: &#123;XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX&#125;
 STATUS: Completed successfully on DEVICE-NAME</code></pre>
@@ -251,7 +251,7 @@ STATUS: Completed successfully on DEVICE-NAME</code></pre>
       <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
-          <h3>Get-BitLockerVolume returns KeyProtector: {}</h3>
+          <h3>Get-BitLockerVolume returns KeyProtector: &#123;&#125;</h3>
           <p>The volume is fully encrypted but there is no RecoveryPassword protector attached. This happens when a third-party agent like Sophos provisioned BitLocker without creating a protector for Entra to escrow. <code class="long">BackupToAAD-BitLockerKeyProtector</code> has nothing to back up. The fix is to add a RecoveryPassword protector first using <code class="long">Add-BitLockerKeyProtector -RecoveryPasswordProtector</code>, then escrow it.</p>
         </div>
         <div class="troubleshoot-item">

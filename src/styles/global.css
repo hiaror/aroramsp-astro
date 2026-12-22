@@ -20,12 +20,15 @@
   --text-mute: #656259;
   --link-hover: #00447a;
   --link-soft: #eaf1f7;
+  --link-fill: #005a9e;      /* filled blue buttons with white text */
+  --link-fill-hover: #00447a;
   --action-hover: #98421f;
   --border: #dcd8cd;
   --border-strong: #8b877b;
   --tint: #f8f7f3;
   --tint-2: #ece9e0;
   --code-bg: #efede5;
+  --footer: #ece9e0;
   --shadow: 0 1px 2px rgb(43 42 39 / .05), 0 6px 20px rgb(43 42 39 / .05);
 
   --good: #0f6b43;
@@ -54,7 +57,7 @@
   --fg-dim: var(--text-soft);
   --fg-mute: var(--text-mute);
   --accent: var(--link);
-  --accent-fill: var(--link);
+  --accent-fill: var(--link-fill);
   --accent-soft: color-mix(in oklab, var(--link) 20%, transparent);
   --accent-line: color-mix(in oklab, var(--link) 40%, transparent);
   --cyan: var(--link);
@@ -62,31 +65,35 @@
   --cyan-line: var(--accent-line);
 }
 
-/* Kept for a later step. The picker is switched off in Layout.astro,
-   and these colours still have to be matched to the warm light theme. */
-[data-theme="dark"] {
-  color-scheme: dark;
+/* The dark theme: the same warm greys, turned around. Screens only, so that a page always
+   prints dark on white. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
 
-  --page: #16191d;
-  --card: #1b1f24;
-  --text: #e8ebef;
-  --link: #4da6ff;
+    --page: #1f1e1b;
+    --card: #2a2825;
+    --text: #ece9e1;
+    --link: #7db7ea;
 
-  --text-soft: #cdd3da;
-  --text-mute: #a6afba;
-  --link-hover: #7dbeff;
-  --link-soft: #21262c;
-  --border: #363d46;
-  --border-strong: #7d8794;
-  --tint: #21262c;
-  --tint-2: #2d333b;
-  --code-bg: #2a3037;
-  --shadow: none;
+    --text-soft: #cfcabf;
+    --text-mute: #ada799;
+    --link-hover: #a9d0f3;
+    --link-soft: #36342f;
+    --link-fill: #2c6aa0;
+    --link-fill-hover: #235782;
+    --border: #45423b;
+    --border-strong: #8f8a7c;
+    --tint: #312f2b;
+    --tint-2: #3a3732;
+    --code-bg: #3d3a34;
+    --footer: #191815;
+    --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 6px 20px rgb(0 0 0 / .15);
 
-  --good: #4cc38a;
-  --warn: #e0b252;
-  --red: #ff8a80;
-  --accent-fill: #0069bf;
+    --good: #85c79a;
+    --warn: #d6c36a;
+    --red: #f59a9d;
+  }
 }
 
 /* === Base === */
@@ -112,8 +119,13 @@ p, h1, h2, h3, h4, li { overflow-wrap: break-word; word-break: break-word; }
 /* Ligatures are off, so that =< and >= in code are shown as typed.
    Cascadia Code is a dark font: weight 350 matches the text around it. */
 pre, code, kbd, samp { font-family: var(--mono); font-variant-ligatures: none; }
-pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+code { white-space: pre-wrap; word-break: break-word; }
+/* A code block keeps its lines and scrolls sideways. Messages and logs (.wrap-output) wrap. */
+pre, .table-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+pre, pre code { white-space: pre; word-break: normal; }
+.wrap-output, .wrap-output code { white-space: pre-wrap; word-break: break-word; }
 
+::placeholder { color: var(--text-mute); opacity: 1; }
 ::selection { background: var(--accent-soft); color: var(--text); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
@@ -173,58 +185,61 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
 .nav-links a:hover { color: var(--text); border-bottom-color: var(--border-strong); }
 .nav-links a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--link); }
 
-/* Theme picker, switched off in Layout.astro for now */
-.theme-picker { position: relative; }
+/* Theme picker: a list in the top bar, a row in the phone menu */
+.theme-picker { position: relative; flex-shrink: 0; }
 .theme-picker-btn {
   display: flex;
   align-items: center;
   gap: 8px;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--card);
-  color: var(--text-soft);
-  font-size: 14px;
+  color: var(--text);
+  font-size: 15px;
   white-space: nowrap;
   cursor: pointer;
 }
-.theme-picker-btn:hover { border-color: var(--border-strong); color: var(--text); }
-.theme-picker-btn .icon-sun,
-.theme-picker-btn .icon-moon,
-.theme-picker-btn .icon-system { display: none; }
-[data-theme-pref="light"] .theme-picker-btn .icon-sun,
-[data-theme-pref="dark"] .theme-picker-btn .icon-moon,
+.theme-picker-btn:hover { border-color: var(--text); }
+.theme-picker-btn [class^="icon-"] { display: none; }
+[data-theme-pref="light"] .theme-picker-btn .icon-light,
+[data-theme-pref="dark"] .theme-picker-btn .icon-dark,
 [data-theme-pref="system"] .theme-picker-btn .icon-system { display: block; }
 .theme-dropdown {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   right: 0;
   z-index: 100;
   flex-direction: column;
   gap: 2px;
-  min-width: 140px;
+  width: 160px;
+  max-width: none;
   padding: 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--card);
+  box-shadow: var(--shadow);
 }
 .theme-picker.open .theme-dropdown { display: flex; }
 .theme-option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 6px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: var(--text-soft);
-  font-size: 14px;
-  text-align: left;
+  font-size: 15px;
   cursor: pointer;
 }
 .theme-option:hover { background: var(--tint); color: var(--text); }
-.theme-option.active { background: var(--tint); color: var(--text); font-weight: 600; }
+.theme-option[aria-pressed="true"] { border-color: var(--link); background: var(--tint); color: var(--text); font-weight: 600; }
+
+/* Between the phone menu and the full bar there is room for the icon only. */
+@media (max-width: 1080px) { .theme-label { display: none; } .nav-links { gap: 22px; } }
 
 .nav-hamburger {
   display: none;
@@ -245,7 +260,7 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
 .nav-mobile-menu { display: none; }
 
 @media (max-width: 900px) {
-  .nav-links { display: none; }
+  .nav-links, .theme-picker { display: none; }
   .nav-hamburger { display: flex; }
   .nav-mobile-menu.open {
     display: flex;
@@ -262,7 +277,10 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
     box-shadow: var(--shadow);
   }
   .nav-mobile-menu a { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 17px; }
-  .nav-mobile-menu a:last-child { border-bottom: none; }
+  .menu-theme { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 0 4px; }
+  .menu-theme span { flex-basis: 100%; color: var(--text-mute); font-size: 15px; }
+  .menu-theme .theme-option { flex: 1; justify-content: center; gap: 8px; padding-inline: 6px; border-color: var(--border); }
+  .menu-theme .theme-option[aria-pressed="true"] { border-color: var(--link); }
   .nav-mobile-menu a[aria-current="page"] { font-weight: 600; }
   .nav-mobile-menu a:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
@@ -274,7 +292,6 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
   .logo-text-name { transform: translateY(7px); }
   .logo-text-tagline { display: none; }
   .nav .btn { padding-inline: clamp(9px, 3.4vw, 16px); font-size: 15px; }
-  .theme-picker { display: none; }
 }
 
 /* === Buttons === */
@@ -302,7 +319,7 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
 .btn-ghost { background: var(--card); border-color: var(--link); color: var(--link); }
 .btn-ghost:hover { background: var(--link-soft); border-color: var(--link-hover); color: var(--link-hover); }
 .btn-primary { background: var(--accent-fill); color: #ffffff; }
-.btn-primary:hover { background: var(--link-hover); }
+.btn-primary:hover { background: var(--link-fill-hover); }
 
 /* === Cards === */
 .card,
@@ -360,7 +377,7 @@ footer {
   margin-top: auto;
   padding-block: 56px 32px;
   border-top: 1px solid var(--border);
-  background: var(--tint-2);
+  background: var(--footer);
   color: var(--text-soft);
   font-size: 15px;
 }
@@ -561,13 +578,6 @@ pre {
 }
 .code-label + pre { border-top: none; border-radius: 0 0 12px 12px; }
 @media (min-width: 641px) { .article pre { font-size: 13.5px; } }
-/* Output in columns keeps them: on phones it scrolls sideways, a wide table does so everywhere. */
-.wide-output,
-.wide-output code { white-space: pre; word-break: normal; }
-@media (max-width: 768px) {
-  .scroll-output,
-  .scroll-output code { white-space: pre; word-break: normal; }
-}
 /* A note that belongs to the block under it */
 .article .block-note { margin-bottom: 8px; }
 .copy-btn {
@@ -608,7 +618,7 @@ pre {
 .callout .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* A table that is wider than the column scrolls inside its frame. */
-.table-scroll { overflow-x: auto; margin: 0 0 24px; border: 1px solid var(--border); border-radius: 12px; }
+.table-scroll { margin: 0 0 24px; border: 1px solid var(--border); border-radius: 12px; }
 .test-matrix { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
 .test-matrix :is(th, td) { padding: 11px 6px; text-align: left; }
 .test-matrix :is(th, td):first-child { padding-left: 14px; }
@@ -654,6 +664,11 @@ pre {
 .hero-headshot { display: block; width: 88px; height: 88px; border: 1px solid var(--border); border-radius: 50%; object-fit: cover; }
 
 /* === Pages that still have their older styles === */
+
+/* No glow around their cards in the dark theme. */
+[data-theme="dark"] :is(.engagement-card, .tool-card, .faq-item):hover,
+[data-theme="dark"] .tier.featured { box-shadow: none; }
+[data-theme="dark"] .tier.featured { background: var(--card); }
 
 /* === What I Do page styles (ported from aroramsp-website/whatido.html inline <style>) === */
 .layout-2col {
@@ -855,11 +870,6 @@ pre {
 }
 .toolkit-aside .consult-box p:last-child {
   color: var(--fg-mute); font-size: 11.5px; margin: 0;
-}
-.toolkit-aside .download-note,
-.toolkit-aside .buy-note {
-  margin: 8px 0 0; font-size: 11.5px; color: var(--fg-mute);
-  text-align: center; line-height: 1.5;
 }
 
 /* === About page styles === */

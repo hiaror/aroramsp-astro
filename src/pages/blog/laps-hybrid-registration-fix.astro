@@ -19,8 +19,8 @@ import { expYearsPlus } from '../../consts';
       "headline": "Fix Windows LAPS escrow failure on hybrid Entra devices",
       "description": "Diagnose and repair broken Hybrid Entra ID device registration that blocks Windows LAPS escrow. Uses dsregcmd leave/join, Graph beta, alternativeSecurityIds.",
       "url": "https://aroramsp.com/blog/laps-hybrid-registration-fix",
-      "datePublished": "2026-05-08",
-      "dateModified": "2026-05-08",
+      "datePublished": "2026-04-25",
+      "dateModified": "2026-04-25",
       "author": {
         "@type": "Person",
         "@id": "https://aroramsp.com/#himanshu-arora",
@@ -59,12 +59,10 @@ import { expYearsPlus } from '../../consts';
   <section class="page wrap">
     <article class="article">
       <div class="post-meta">
-        <a href="/blog/" class="back">← All posts</a>
+        <a href="/blog/" class="back">← Blog</a>
         <span class="author">
-          By <a href="/about/" rel="author">Himanshu Arora</a>
+          <a href="https://github.com/hiaror" target="_blank" rel="noopener">Himanshu Arora</a>
           · {expYearsPlus} yrs Microsoft ecosystem
-          · <a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
-          · <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
         </span>
         <span>2026-04-25</span>
         <span class="tag">LAPS · Entra hybrid · Intune</span>
@@ -117,7 +115,7 @@ import { expYearsPlus } from '../../consts';
       </p>
       <p class="block-note"><code>dsregcmd /status</code> excerpt</p>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  AzureAdJoined    : YES
+      <pre><code>  AzureAdJoined    : YES
   DomainJoined     : YES
   DeviceAuthStatus : FAILED. Device is either disabled or deleted
   KeySignTest      : PASSED</code></pre>
@@ -135,7 +133,7 @@ import { expYearsPlus } from '../../consts';
       </p>
       <p class="block-note">LAPS event log excerpt</p>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  Server ErrorSubCode : error_missing_device
+      <pre><code>  Server ErrorSubCode : error_missing_device
   Https Status        : 400
   Server Message      : The device object by the given id is not found.</code></pre>
       <p>
@@ -157,7 +155,7 @@ import { expYearsPlus } from '../../consts';
      "alternativeSecurityIds,accountEnabled,createdDateTime"
 Invoke-MgGraphRequest -Method GET -Uri $u</code></pre>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  displayName            : CORP-PC-001
+      <pre><code>  displayName            : CORP-PC-001
   trustType              : ServerAd
   createdDateTime        : 4/15/2026 10:29:34 AM
   registrationDateTime   : (empty)
@@ -200,11 +198,11 @@ $all.Count</code></pre>
         Then for each device name on the broken list, get the detail and inspect:
       </p>
       <div class="code-label">PowerShell</div>
-      <pre><code>$targets = @("CORP-PC-001",<wbr>"CORP-PC-002",<wbr>"CORP-PC-003",<wbr>"CORP-PC-004",<wbr>"CORP-PC-005")
+      <pre><code>$targets = @("CORP-PC-001","CORP-PC-002","CORP-PC-003","CORP-PC-004","CORP-PC-005")
 $matching = $all | Where-Object &#123; $_['displayName'] -in $targets &#125;
 foreach ($d in $matching) &#123; Get-EntraDeviceDetail -ObjectId $d['id'] &#125;</code></pre>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  Name         TrustType  Registered    HasAltSec  Enabled
+      <pre><code>  Name         TrustType  Registered    HasAltSec  Enabled
   ----         ---------  ----------    ---------  -------
   CORP-PC-001  ServerAd   NO-PENDING    NO         True
   CORP-PC-002  ServerAd   NO-PENDING    NO         True
@@ -252,7 +250,7 @@ foreach ($d in $matching) &#123; Get-EntraDeviceDetail -ObjectId $d['id'] &#125;
       <div class="code-label">PowerShell</div>
       <pre><code>dsregcmd /join</code></pre>
       <div class="code-label">Output</div>
-      <pre><code>  Computer is pre-joined to Azure AD.
+      <pre class="wrap-output"><code>  Computer is pre-joined to Azure AD.
   Join completed: 0x00000000</code></pre>
       <p>
         Restart the device one more time. Done.
@@ -297,7 +295,7 @@ foreach ($d in $matching) &#123; Get-EntraDeviceDetail -ObjectId $d['id'] &#125;
     -Uri "https://graph.microsoft.com/v1.0/directory/deviceLocalCredentials"
 $response.value | Where-Object &#123; $_['deviceName'] -eq 'CORP-PC-001' &#125;</code></pre>
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>  deviceName        : CORP-PC-001
+      <pre><code>  deviceName        : CORP-PC-001
   lastBackupDateTime: 4/22/2026 1:10:23 AM</code></pre>
       <p>
         Confirmed. The Entra portal will also now show the device as hybrid joined with a
@@ -355,8 +353,8 @@ $response.value | Where-Object &#123; $_['deviceName'] -eq 'CORP-PC-001' &#125;<
       </div>
 
       <div class="post-foot">
-        <a href="/blog/">← All posts</a>
         <span>Himanshu Arora · AroraMSP</span>
+        <span>2026-04-25</span>
       </div>
     </article>
   </section>

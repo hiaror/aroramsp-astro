@@ -72,7 +72,7 @@ import { expYearsPlus } from '../../consts';
       <p>I support a Microsoft 365 tenant where shared mailboxes forward customer emails to Salesforce, which turns each one into a case. One day some of those forwards started to fail with 550 5.7.236. Microsoft lists this text for the error:</p>
 
       <div class="code-label">Output</div>
-      <pre><code>Your message can't be sent because your tenant has exceeded its daily limit for sending email to external recipients from your tenant's onmicrosoft.com domains</code></pre>
+      <pre class="wrap-output"><code>Your message can't be sent because your tenant has exceeded its daily limit for sending email to external recipients from your tenant's onmicrosoft.com domains</code></pre>
 
       <p>The limit itself is documented. Microsoft allows a tenant to send to 100 external recipients in a rolling window of 24 hours from its onmicrosoft.com domains, and rejects the rest. What confused me was that the messages that failed came from senders on other domains, so I could not see why they counted against a limit on ours. The failures also looked random. A forward could be delivered in the morning, and a similar one could fail in the afternoon.</p>
 
@@ -83,7 +83,7 @@ import { expYearsPlus } from '../../consts';
       <p>I expected to see the forwarding mailbox as the sender, but <code>sender_address</code> still showed the original sender. The answer was in the <code>return_path</code> column:</p>
 
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>bounces+SRS=...@yourtenant.onmicrosoft.com</code></pre>
+      <pre><code>bounces+SRS=...@yourtenant.onmicrosoft.com</code></pre>
 
       <p>The same message had <code>SenderRewritten=True</code> in the <code>custom_data</code> column. Microsoft does not document that value as far as I could find, but it told me where to look next. Exchange Online had changed the sender while it was forwarding the message.</p>
 
@@ -92,12 +92,12 @@ import { expYearsPlus } from '../../consts';
       <p>Every email has two sender addresses. The From address is the one people see, and the envelope sender is the one that mail servers use for bounces and for SPF checks. When Exchange Online forwards a message to an external address, a feature called the Sender Rewriting Scheme replaces the envelope sender, so that SPF can still pass at the other end. Microsoft documents the normal form like this:</p>
 
       <div class="code-label">Format</div>
-      <pre><code>&lt;mailbox&gt;+SRS=&lt;hash&gt;=&lt;timestamp&gt;=&lt;sender domain&gt;=&lt;sender name&gt;@&lt;mailbox domain&gt;</code></pre>
+      <pre class="wrap-output"><code>&lt;mailbox&gt;+SRS=&lt;hash&gt;=&lt;timestamp&gt;=&lt;sender domain&gt;=&lt;sender name&gt;@&lt;mailbox domain&gt;</code></pre>
 
       <p>That address uses the domain of the mailbox, so it would not have caused a problem for us. The same page explains what happens when the part before the @ would be longer than 64 characters. Exchange Online then uses a shorter form, and that form is on the default domain of the tenant:</p>
 
       <div class="code-label">Format</div>
-      <pre><code>bounces+SRS=&lt;hash&gt;=&lt;timestamp&gt;@&lt;default accepted domain&gt;</code></pre>
+      <pre class="wrap-output"><code>bounces+SRS=&lt;hash&gt;=&lt;timestamp&gt;@&lt;default accepted domain&gt;</code></pre>
 
       <p>In this tenant the default domain was still the original onmicrosoft.com domain. Every forward with a sender address that was too long went out from that domain, and each one used up one of the 100 recipients. Once they were gone, the next forwards of this kind failed until the earlier ones were more than 24 hours old. That explained why the failures looked random and why they started later in the day.</p>
 
@@ -106,7 +106,7 @@ import { expYearsPlus } from '../../consts';
       <p>The next question was which senders had addresses that were too long. Much of the mail arriving in those mailboxes was sent by Salesforce itself, using our own domain in the From address. Those addresses were short. When I looked at the envelope sender, it was a different, much longer address. This example is invented, but it follows the format that Salesforce documents:</p>
 
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>Return-Path: name=example.com__0abc1234567890def@abc123.bnc.salesforce.com
+      <pre><code>Return-Path: name=example.com__0abc1234567890def@abc123.bnc.salesforce.com
 From: name@example.com</code></pre>
 
       <p>Salesforce creates that long address so that it can track bounces. Its help pages say that either of two settings is enough to turn it on: Activate bounce management, and Enable compliance with standard email security mechanisms. Both were on. So Salesforce sent an email with a long hidden address, a shared mailbox received it and forwarded it back to Salesforce, and Exchange Online had to use the onmicrosoft.com domain to do that.</p>
@@ -127,7 +127,7 @@ Get-AcceptedDomain | Format-Table DomainName, DomainType, Default -AutoSize</cod
       <p>This output comes from running the script on invented mailboxes:</p>
 
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>Default domain: yourtenant.onmicrosoft.com
+      <pre><code>Default domain: yourtenant.onmicrosoft.com
 This is an onmicrosoft.com domain, so forwards that fall back count toward the limit.
 Mailboxes that forward to an external address: 2
 
@@ -153,7 +153,7 @@ support@yourdomain.com           cases@example.com      True            42</code
       <p>This is what it looks like on invented data, with a fix made on the second day:</p>
 
       <div class="code-label">Output</div>
-      <pre class="scroll-output"><code>Failed messages found: 92
+      <pre><code>Failed messages found: 92
 
 DayUtc     Failed Limit AutomaticReply Other LookupFailed NotChecked
 ------     ------ ----- -------------- ----- ------------ ----------
