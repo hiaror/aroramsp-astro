@@ -68,234 +68,156 @@ import { expYears, expYearsPlus } from '../consts';
   }
   `}></script>
 
-  <section class="hero-page wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-id">
-          <picture>
-            <source srcset="/himanshu-arora.webp" type="image/webp" />
-            <img src="/himanshu-arora.png" alt="Himanshu Arora" class="hero-headshot" width="111" height="111" />
-          </picture>
-          <div class="eyebrow">Available worldwide · accepting new clients</div>
-        </div>
-        <h1 class="headline">
-          Microsoft 365 security, Intune, and Entra ID<br />
-          for businesses that run on Microsoft 365.
-        </h1>
-        <p class="hero-tag">real production experience, documented from the field, so you skip the trial and error.</p>
-        <p class="hero-lede">
-          Himanshu Arora has spent {expYearsPlus} years in the Microsoft ecosystem, from frontline
-          cloud support at a Microsoft vendor to delivering enterprise-grade M365 security,
-          Intune, and Entra ID projects for organisations globally. He documents everything:
-          the real fixes, the actual scripts, and the root causes that never make it into
-          the official docs.
-        </p>
-        <div class="cta-row">
-          <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" class="btn btn-primary" target="_blank" rel="noopener">Book a free 30-min call <span class="arrow">→</span></a>
-          <a href="/whatido" class="btn btn-ghost">What I do</a>
-        </div>
-        <div class="trust-row">
-          <span class="t">{expYearsPlus} yrs Microsoft ecosystem</span>
-          <span class="t">Fixed-fee consulting</span>
-          <span class="t">M365 / Intune / Entra ID</span>
-        </div>
-      </div>
-
-      <div>
-        <div class="hero-sample">
-          <div class="code-label">PowerShell</div>
-          <pre data-no-copy><code># run a tenant health check
-Connect-MgGraph -Scopes "Directory.Read.All"
-Invoke-AroraAudit -Scope All</code></pre>
-          <div class="code-label">Output</div>
-          <pre><code>auth ok · tenant: contoso.onmicrosoft.com
-
-✓ MFA enforced               100%
-! Legacy auth enabled        3 users
-! SPF/DKIM/DMARC incomplete  2 domains
-✓ Conditional access         12 policies
-! Unused E3 licenses         $4,320/yr
-
-generated report · 47 findings · 12 quick wins</code></pre>
-        </div>
-      </div>
+  <section class="hero wrap">
+    <div>
+      <h1>Microsoft 365 security, Intune, and Entra ID for your business.</h1>
+      <p>Real production experience, documented from the field, so you skip the trial and error.</p>
+      <a href="/contact/" class="btn btn-lg btn-work">Work with me</a>
     </div>
+    <picture class="hero-photo">
+      <source srcset="/himanshu-arora.webp" type="image/webp" />
+      <img src="/himanshu-arora.png" alt="Himanshu Arora" width="622" height="580" fetchpriority="high" />
+    </picture>
   </section>
 
-  <section class="stats-row wrap">
-    <div class="stat-card">
-      <div class="stat-number">{expYearsPlus}</div>
-      <div class="stat-label">Years in Microsoft ecosystem</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">4</div>
-      <div class="stat-label">Microsoft certifications</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">6</div>
-      <div class="stat-label">Open source tools published</div>
-    </div>
-  </section>
-
-  <div class="certs-row wrap">
-    <div class="cert-stat">
-      <img src="/badges/microsoft-certified-expert-badge.svg" alt="M365 Administrator Expert" class="cert-badge-stat" width="56" height="56" />
-      <div class="cert-stat-text">
-        <div class="cert-stat-name">M365 Certified</div>
-        <div class="cert-stat-title">Administrator Expert</div>
-      </div>
-    </div>
-    <div class="cert-stat">
-      <img src="/badges/microsoft-certified-associate-badge.svg" alt="Identity & Access Admin Associate" class="cert-badge-stat" width="56" height="56" />
-      <div class="cert-stat-text">
-        <div class="cert-stat-name">Microsoft Certified</div>
-        <div class="cert-stat-title">Identity & Access Admin</div>
-      </div>
-    </div>
-    <div class="cert-stat">
-      <img src="/badges/microsoft-certified-fundamentals-badge.svg" alt="Azure Fundamentals" class="cert-badge-stat" width="56" height="56" />
-      <div class="cert-stat-text">
-        <div class="cert-stat-name">Microsoft Certified</div>
-        <div class="cert-stat-title">Azure Fundamentals</div>
-      </div>
-    </div>
-    <div class="cert-stat">
-      <img src="/badges/microsoft-certified-expert-badge.svg" alt="MCSE Productivity Solutions Expert" class="cert-badge-stat" width="56" height="56" />
-      <div class="cert-stat-text">
-        <div class="cert-stat-name">MCSE</div>
-        <div class="cert-stat-title">Productivity Solutions Expert</div>
-      </div>
-    </div>
-  </div>
-
-  <section class="home-tools wrap">
+  <section class="home-section wrap">
     <div class="page-head">
-      <div class="sec-label">Tools</div>
-      <h2>Built from real production work.</h2>
-      <p>Open source PowerShell tools for Microsoft 365 administrators. Free to use, documented, and published on GitHub.</p>
+      <h2>What I do</h2>
+      <p>I come in, fix the problem, document everything, and hand it back to you in a state your team can maintain.</p>
     </div>
-    <div class="home-tool-card featured">
-      <span class="tool-badge free">Free</span>
-      <h3>Domain Tenant Lookup</h3>
-      <p>Shows which Microsoft 365 tenant has already claimed a domain when your own tenant will not let you add it. Works in your browser, with no sign-in.</p>
-      <div class="home-tool-actions">
-        <a href="/tools/domain-tenant-lookup" class="btn btn-sm btn-primary">Open the tool</a>
-        <a href="/blog/entra-domain-tenant-release" class="btn btn-sm btn-ghost">Read the post</a>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Entra ID and Conditional Access</h3>
+        <p>Access policies that let your staff work from anywhere while keeping everyone else out.</p>
+      </div>
+      <div class="card">
+        <h3>Intune deployment and management</h3>
+        <p>Every device that touches your data gets enrolled, managed, and kept compliant automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Exchange Online and email security</h3>
+        <p>Properly configured email authentication so your messages reach inboxes and nobody can send emails pretending to be you.</p>
+      </div>
+      <div class="card">
+        <h3>Windows LAPS</h3>
+        <p>Windows LAPS automatically rotates the local administrator password on every device and stores it securely in Entra ID.</p>
+      </div>
+      <div class="card">
+        <h3>PowerShell and Graph API automation</h3>
+        <p>Repetitive admin work replaced with scripts that run reliably and produce clear reports.</p>
+      </div>
+      <div class="card">
+        <h3>Hybrid Entra environments</h3>
+        <p>If your business still runs Active Directory <span class="whitespace-nowrap">on-premises</span> alongside Microsoft 365, the connection between them needs to be configured correctly.</p>
       </div>
     </div>
-    <div class="home-tools-grid">
-
-      <div class="home-tool-card">
-        <span class="tool-badge paid">Paid</span>
-        <h3>M365 Audit Toolkit</h3>
-        <p>Scans your entire Microsoft 365 tenant and produces a report showing security gaps, misconfigured policies, unused licences, and email security issues. No manual checks needed.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/m365-audit-toolkit" class="btn btn-sm btn-ghost">Read the post</a>
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Buy Now · USD 99</a>
-        </div>
-      </div>
-
-      <div class="home-tool-card">
-        <span class="tool-badge free">Free</span>
-        <h3>Mailbox Cleanup</h3>
-        <p>Finds and removes emails from specific senders across multiple Exchange Online mailboxes at once. Safe to run with a dry-run mode that shows what would be deleted before anything is touched.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/graph-mailbox-cleanup" class="btn btn-sm btn-ghost">Read the post</a>
-        </div>
-      </div>
-
-      <div class="home-tool-card">
-        <span class="tool-badge free">Free</span>
-        <h3>Mailbox Size Report</h3>
-        <p>Exports the size of every mailbox in your Exchange Online tenant into a sortable spreadsheet. Essential for planning migrations and identifying who is approaching their storage limit.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/exo-mailbox-size-report" class="btn btn-sm btn-ghost">Read the post</a>
-        </div>
-      </div>
-
-      <div class="home-tool-card">
-        <span class="tool-badge free">Free</span>
-        <h3>LAPS Fleet Audit</h3>
-        <p>Checks every Windows device in your organisation to confirm that the local admin password is being rotated correctly by Windows LAPS. Flags devices that are not protected.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/laps-fleet-audit-graph" class="btn btn-sm btn-ghost">Read the post</a>
-        </div>
-      </div>
-
-      <div class="home-tool-card">
-        <span class="tool-badge free">Free</span>
-        <h3>LAPS Hybrid Fix</h3>
-        <p>Fixes Windows devices that are joined to both on-premises Active Directory and Entra ID but are not showing up in the LAPS recovery portal. Diagnoses and repairs the registration automatically.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/laps-hybrid-registration-fix" class="btn btn-sm btn-ghost">Read the post</a>
-        </div>
-      </div>
-
-      <div class="home-tool-card">
-        <span class="tool-badge free">Free</span>
-        <h3>Windows 11 UEFI Upgrade</h3>
-        <p>Converts older devices from legacy BIOS to UEFI so they meet Windows 11 requirements without a full reinstall. Includes pre and post-upgrade checks and is tested for fleet-scale deployment via Intune.</p>
-        <div class="home-tool-actions">
-          <a href="/blog/windows11-uefi-upgrade" class="btn btn-sm btn-ghost">Read the post</a>
-        </div>
-      </div>
-
-    </div>
-    <a href="/tools" class="view-all">view all tools <span class="arrow">→</span></a>
+    <a href="/whatido/" class="more">More about what I do</a>
   </section>
 
-  <section class="home-posts wrap">
+  <section class="home-section wrap">
     <div class="page-head">
-      <div class="sec-label">Recent Posts</div>
-      <h2>From the blog.</h2>
+      <h2>Recent engagements</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card result">
+        <div class="post-meta">2025</div>
+        <p class="figure">Zero helpdesk calls</p>
+        <h3>Windows LAPS escrow failure</h3>
+        <p>340 devices silently failing to escrow LAPS passwords.</p>
+        <p>Outcome: full escrow restored, zero helpdesk calls after remediation.</p>
+      </div>
+      <div class="card result">
+        <div class="post-meta">2025</div>
+        <p class="figure">Under 20 minutes</p>
+        <h3>Autopilot deployment with custom LOB app packaging</h3>
+        <p>180 devices needing to move from manual imaging to fully automated Autopilot.</p>
+        <p>Outcome: completed in 3 weeks, zero reimaging, technician touchtime down from 3 hours to under 20 minutes per device.</p>
+      </div>
+      <div class="card result">
+        <div class="post-meta">2024</div>
+        <p class="figure">23% to 0%</p>
+        <h3>Legacy authentication eliminated before ISO audit</h3>
+        <p>500-seat tenant with 23% of <span class="whitespace-nowrap">sign-ins</span> still on basic auth.</p>
+        <p>Outcome: legacy auth reduced from 23% to 0% before the audit deadline.</p>
+      </div>
+    </div>
+    <div class="card cert-list">
+      <h3>{expYearsPlus} years in the Microsoft ecosystem, 4 Microsoft certifications</h3>
+      <ul>
+        <li><img src="/badges/microsoft-certified-expert-badge.svg" alt="" width="56" height="56" /><div>M365 Certified <strong>Administrator Expert</strong></div></li>
+        <li><img src="/badges/microsoft-certified-associate-badge.svg" alt="" width="56" height="56" /><div>Microsoft Certified <strong>Identity &amp; Access Admin</strong></div></li>
+        <li><img src="/badges/microsoft-certified-fundamentals-badge.svg" alt="" width="56" height="56" /><div>Microsoft Certified <strong>Azure Fundamentals</strong></div></li>
+        <li><img src="/badges/microsoft-certified-expert-badge.svg" alt="" width="56" height="56" /><div>MCSE <strong>Productivity Solutions Expert</strong></div></li>
+      </ul>
+    </div>
+    <a href="/about/" class="more">More about my work</a>
+  </section>
+
+  <section class="home-section wrap">
+    <div class="page-head">
+      <h2>How it works</h2>
+      <p>Every engagement is fixed fee. You know the cost before any work starts.</p>
+    </div>
+    <ol class="card steps">
+      <li>
+        <h3>Discovery call</h3>
+        <p>A 30-minute call at no charge. You will know within 30 minutes whether this engagement makes sense and what the next step costs.</p>
+      </li>
+      <li>
+        <h3>Tenant audit and scoped plan</h3>
+        <p>Read-only access to your tenant. You receive a findings document in plain English and a written scope document with fixed prices. Nothing proceeds without your written approval.</p>
+      </li>
+      <li>
+        <h3>Execution and handover</h3>
+        <p>I do the work against the agreed scope. A final handover call walks your team through what changed, why, and how to maintain it.</p>
+      </li>
+    </ol>
+    <a href="/process/" class="more">See the full process</a>
+  </section>
+
+  <section class="home-section wrap">
+    <div class="page-head">
+      <h2>Recent posts and a free tool</h2>
       <p>Field notes from real production work on Microsoft 365, Intune, and Entra ID. Short, practical, no marketing fluff.</p>
     </div>
-    <div class="post-list">
-      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card">
-        <div class="post-meta">
-          <span>2026-12-22</span>
-          <span class="dot"></span>
-          <span class="tag">exchange online · mail flow</span>
-          <span class="dot"></span>
-          <span>9 min read</span>
-        </div>
-        <h3>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h3>
-        <p>Customer emails that shared mailboxes forward to Salesforce started to fail with 550 5.7.236, although nobody was sending from our onmicrosoft.com domain. What the extended message trace showed, why Exchange Online rewrites the sender of a forward, the Salesforce settings behind the long addresses, and two read-only scripts to check your own tenant.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+    <div class="grid-3">
+      <a href="/blog/exchange-srs-onmicrosoft-limit/" class="post-card">
+        <div class="post-meta">Exchange Online · Mail flow<br />2026-12-22 · 9 min read</div>
+        <h3>Forwarded email failing with <span class="whitespace-nowrap">550 5.7.236</span>: why it counted against our onmicrosoft.com limit, and how we fixed it.</h3>
+        <span class="read">Read post</span>
       </a>
-
-      <a href="/blog/entra-domain-tenant-release" class="post-card">
-        <div class="post-meta">
-          <span>2026-10-10</span>
-          <span class="dot"></span>
-          <span class="tag">entra id · domains</span>
-          <span class="dot"></span>
-          <span>13 min read</span>
-        </div>
+      <a href="/blog/entra-domain-tenant-release/" class="post-card">
+        <div class="post-meta">Entra ID · Domains<br />2026-10-10 · 13 min read</div>
         <h3>Domain already added to another Microsoft 365 organisation: find the tenant and release it.</h3>
-        <p>A business domain would not verify because another tenant held it, and a free public lookup came back with my own name, on a tenant I set up in 2018 and forgot. Home realm discovery, the Microsoft Graph PowerShell release, a forceDelete that was accepted and still failed, and verification with no DNS change.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
-
-      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card">
-        <div class="post-meta">
-          <span>2026-05-31</span>
-          <span class="dot"></span>
-          <span class="tag">intune · bitlocker</span>
-          <span class="dot"></span>
-          <span>12 min read</span>
-        </div>
+      <a href="/blog/intune-bitlocker-entra-escrow/" class="post-card">
+        <div class="post-meta">Intune · BitLocker<br />2026-05-31 · 12 min read</div>
         <h3>BitLocker recovery keys missing from Entra ID after removing a third-party agent.</h3>
-        <p>The encryption stays active. The key is not in Entra ID. Clicking Sync does nothing. The two-path platform script approach and the IME timing fact that explains why scripts do not run when expected.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
-
-      <a href="/whatido" class="toolkit-promo">
-        <span class="badge">New</span>
-        <span>· <span class="promo-text">M365 Audit Toolkit: PowerShell scripts for tenant security and mailbox auditing</span></span>
-        <span class="arrow">→</span>
-      </a>
+      <div class="card tool-wide">
+        <div>
+          <div class="post-meta">Free tool</div>
+          <h3>Domain Tenant Lookup</h3>
+          <p>Shows which Microsoft 365 tenant has already claimed a domain when your own tenant will not let you add it. Works in your browser, with no sign-in.</p>
+        </div>
+        <div class="tool-wide-actions">
+          <a href="/tools/domain-tenant-lookup/" class="btn btn-ghost">Open the tool</a>
+          <a href="/blog/entra-domain-tenant-release/" class="more">Read the post</a>
+        </div>
+      </div>
     </div>
-    <a href="/blog" class="view-all">view all posts <span class="arrow">→</span></a>
+    <div class="more-row">
+      <a href="/blog/" class="more">View all posts</a>
+      <a href="/tools/" class="more">View all tools</a>
+    </div>
+  </section>
+
+  <section class="closing wrap">
+    <div class="card">
+      <h2>You will get a direct answer to what is wrong, a clear plan to fix it, and work done properly the first time.</h2>
+      <a href="/contact/" class="btn btn-lg btn-work">Work with me</a>
+    </div>
   </section>
 </Layout>

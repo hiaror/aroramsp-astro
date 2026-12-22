@@ -29,10 +29,24 @@ const {
 
 const canonicalUrl = canonical.endsWith("/") ? canonical : canonical + "/";
 const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
+
+// Links in the top bar and in the phone menu. All other pages are linked in the footer.
+const navLinks = [
+  ["services", "Services"],
+  ["blog", "Blog"],
+  ["tools", "Tools"],
+  ["about", "About"],
+  ["pricing", "Pricing"],
+];
+
+// Every visitor gets the light theme for now, and nothing is stored in the browser.
+// Set this to true to bring back the theme picker and the dark theme.
+const themePicker = false;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-theme-pref="light">
 <head>
+{themePicker && (
 <script is:inline>
   (function() {
     // Light is the default. The old key, "theme", is ignored on purpose:
@@ -46,8 +60,10 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
     document.documentElement.setAttribute('data-theme-pref', choice);
   })();
 </script>
+)}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f4f3ee" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />
@@ -82,16 +98,10 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
     <a href="/" class="brand" aria-label="AroraMSP home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="220" height="55" role="img" aria-label="AroraMSP, Microsoft 365 Consulting" style="display:inline-block;vertical-align:middle"><defs><radialGradient id="cF" cx="32%" cy="28%" r="82%"><stop offset="0%" stop-color="#3aa0e8"/><stop offset="55%" stop-color="#0078d4"/><stop offset="100%" stop-color="#0a4d8a"/></radialGradient><radialGradient id="cH" cx="30%" cy="22%" r="45%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient><linearGradient id="aF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#eef4fb"/><stop offset="100%" stop-color="#cdd9ea"/></linearGradient><linearGradient id="aS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#04223f" stop-opacity="0.35"/></linearGradient><linearGradient id="aT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="35%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient><filter id="ss" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/><feOffset dy="1.6"/><feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(4 -3)" filter="url(#ss)"><g class="logo-cloud"><path d="M 12,82 L 88,82 A 14,14 0 0 0 82,56 A 12,12 0 0 0 66,44 A 19,19 0 0 0 34,40 A 13,13 0 0 0 20,52 A 13,13 0 0 0 12,82 Z" fill="url(#cF)"/><path d="M 12,82 L 88,82 A 14,14 0 0 0 82,56 A 12,12 0 0 0 66,44 A 19,19 0 0 0 34,40 A 13,13 0 0 0 20,52 A 13,13 0 0 0 12,82 Z" fill="url(#cH)"/></g><g class="logo-a"><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#0a3a6b" transform="translate(1.2 1.2)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#0d4a86" transform="translate(1.0 1.0)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#125b9f" transform="translate(0.8 0.8)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#1d6db5" transform="translate(0.6 0.6)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#3a83c3" transform="translate(0.4 0.4)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="#94b5d6" transform="translate(0.2 0.2)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="url(#aF)"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="url(#aS)" opacity="0.7"/><path d="M 32,74 L 45.5,42 L 54.5,42 L 68,74 L 59,74 L 50,50 L 41,74 Z" fill="url(#aT)" opacity="0.9"/><circle cx="50" cy="42" r="6.5" fill="#22d3ee" fill-opacity="0.28"/><circle cx="50" cy="42" r="3.4" fill="#22d3ee"/><circle cx="49" cy="40.6" r="0.9" fill="#ffffff" fill-opacity="0.85"/></g></g><text x="112" y="58" class="logo-text-name">Arora<tspan class="logo-text-msp">MSP</tspan></text><text x="113" y="80" class="logo-text-tagline">MICROSOFT 365 CONSULTING</text></svg>
     </a>
-    <div class="nav-links" id="navLinks">
-      <a href="/whatido" data-page="whatido" aria-current={page === "whatido" ? "page" : undefined}>What I Do</a>
-      <a href="/services" data-page="services" aria-current={page === "services" ? "page" : undefined}>Services</a>
-      <a href="/blog" data-page="blog" aria-current={page === "blog" ? "page" : undefined}>Blog</a>
-      <a href="/tools" data-page="tools" aria-current={page === "tools" ? "page" : undefined}>Tools</a>
-      <a href="/resources" data-page="resources" aria-current={page === "resources" ? "page" : undefined}>Resources</a>
-      <a href="/about" data-page="about" aria-current={page === "about" ? "page" : undefined}>About</a>
-      <a href="/pricing" data-page="pricing" aria-current={page === "pricing" ? "page" : undefined}>Pricing</a>
-      <a href="/faq" data-page="faq" aria-current={page === "faq" ? "page" : undefined}>FAQ</a>
+    <div class="nav-links">
+      {navLinks.map(([id, label]) => <a href={`/${id}/`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
     </div>
+    {themePicker && (
     <div class="theme-picker" id="themePicker">
       <button class="theme-picker-btn" id="themePickerBtn" type="button" aria-label="Choose theme: Light" aria-expanded="false" aria-controls="themeDropdown">
         <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -115,20 +125,13 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
         </button>
       </div>
     </div>
-    <a href="/contact" class="nav-cta" data-page="contact" aria-current={page === "contact" ? "page" : undefined}>Contact →</a>
+    )}
+    <a href="/contact/" class="btn btn-work" aria-current={page === "contact" ? "page" : undefined}>Work with me</a>
     <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobileMenu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="nav-mobile-menu" id="navMobileMenu">
-  <a href="/whatido">What I Do</a>
-  <a href="/services">Services</a>
-  <a href="/blog">Blog</a>
-  <a href="/tools">Tools</a>
-  <a href="/resources">Resources</a>
-  <a href="/about">About</a>
-  <a href="/pricing">Pricing</a>
-  <a href="/faq">FAQ</a>
-  <a href="/contact">Contact</a>
+  {navLinks.map(([id, label]) => <a href={`/${id}/`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
 </div>
 <main>
   <slot />
@@ -136,44 +139,51 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-copy">
-        <div>© 2026 AroraMSP</div>
-        <div class="sm">Microsoft 365 consulting</div>
+      <div class="foot-col">
+        <div class="foot-name">Himanshu Arora · AroraMSP</div>
+        <div>Microsoft 365 consulting</div>
       </div>
-      <div class="foot-links">
-        <div class="foot-col">
-          <div class="foot-col-label">Services</div>
-          <a href="/services">Services</a>
-          <a href="/process">Process</a>
-          <a href="/pricing">Pricing</a>
-          <a href="/faq">FAQ</a>
+      <div class="foot-col">
+        <div class="foot-col-label">Contact</div>
+        <a href="mailto:himanshu@aroramsp.com">himanshu@aroramsp.com</a>
+        <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" target="_blank" rel="noopener">Book a free 30-minute call</a>
+        <a href="https://www.linkedin.com/in/himanshusac/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-label">Quick links</div>
+        <div class="foot-two">
+          <a href="/whatido/">What I Do</a>
+          <a href="/services/">Services</a>
+          <a href="/process/">Process</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/blog/">Blog</a>
+          <a href="/tools/">Tools</a>
+          <a href="/resources/">Resources</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
         </div>
-        <div class="foot-col">
-          <div class="foot-col-label">Explore</div>
-          <a href="/whatido">What I Do</a>
-          <a href="/blog">Blog</a>
-          <a href="/tools">Tools</a>
-          <a href="/resources">Resources</a>
-        </div>
-        <div class="foot-col">
-          <div class="foot-col-label">Company</div>
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms">Terms of Use</a>
-        </div>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-label">Legal</div>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="foot-sig">Himanshu Arora · AroraMSP</span>
-      <span class="foot-status"><span class="dot">●</span> all systems operational</span>
+      <span>© 2026 AroraMSP</span>
+      <span>AroraMSP is independent and is not affiliated with Microsoft.</span>
     </div>
   </div>
 </footer>
+{themePicker && (
 <script>
   // Theme picker. The choice is stored only when the visitor picks one.
   const root = document.documentElement;
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const picker = document.getElementById('themePicker');
+  const pickerBtn = document.getElementById('themePickerBtn');
 
   const showTheme = (choice) => {
     const dark = choice === 'dark' || (choice === 'system' && systemDark.matches);
@@ -186,35 +196,25 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
     });
     const name = choice.charAt(0).toUpperCase() + choice.slice(1);
     document.querySelector('.theme-label').textContent = name;
-    document.getElementById('themePickerBtn').setAttribute('aria-label', 'Choose theme: ' + name);
+    pickerBtn.setAttribute('aria-label', 'Choose theme: ' + name);
+  };
+  const setPicker = (open) => {
+    picker.classList.toggle('open', open);
+    pickerBtn.setAttribute('aria-expanded', String(open));
   };
 
   showTheme(root.getAttribute('data-theme-pref') || 'light');
   systemDark.addEventListener('change', () => {
     if (root.getAttribute('data-theme-pref') === 'system') showTheme('system');
   });
-
-  // Theme list and phone menu. Each opens from its button, and Escape closes it.
-  const picker = document.getElementById('themePicker');
-  const pickerBtn = document.getElementById('themePickerBtn');
-  const mobileMenu = document.getElementById('navMobileMenu');
-  const hamburger = document.getElementById('navHamburger');
-
-  const setPicker = (open) => {
-    picker.classList.toggle('open', open);
-    pickerBtn.setAttribute('aria-expanded', String(open));
-  };
-  const setMenu = (open) => {
-    mobileMenu.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-
   pickerBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     setPicker(!picker.classList.contains('open'));
   });
   document.addEventListener('click', () => setPicker(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && picker.classList.contains('open')) { setPicker(false); pickerBtn.focus(); }
+  });
   document.querySelectorAll('.theme-option').forEach((option) => {
     option.addEventListener('click', () => {
       showTheme(option.dataset.themeValue);
@@ -223,16 +223,23 @@ const ogImageUrl = new URL(ogImage, "https://aroramsp.com/").href;
       pickerBtn.focus();
     });
   });
-
+</script>
+)}
+<script>
+  // Phone menu. It opens from its button, and Escape closes it.
+  const mobileMenu = document.getElementById('navMobileMenu');
+  const hamburger = document.getElementById('navHamburger');
+  const setMenu = (open) => {
+    mobileMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
   hamburger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
   mobileMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
   });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (picker.classList.contains('open')) { setPicker(false); pickerBtn.focus(); }
-    if (mobileMenu.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); hamburger.focus(); }
   });
 
   // Copy buttons, on command blocks only. The label in front of a block says what it is:
