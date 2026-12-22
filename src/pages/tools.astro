@@ -1,5 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// The paid toolkit comes first, the free tools follow.
+const [toolkit, ...free] = [
+  {
+    name: "AroraMSP M365 Audit Toolkit",
+    text: "PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.",
+    points: ["Tenant security audit across 5 categories", "Mailbox size report with quota tracking", "Certificate-based app-only auth", "Export to PDF and CSV", "Zero external dependencies"],
+    repo: "https://github.com/hiaror/aroramsp-audit-scripts",
+    post: "/blog/m365-audit-toolkit/",
+  },
+  {
+    name: "Graph Exchange Mailbox Cleanup",
+    text: "PowerShell automation for Exchange Online mailbox cleanup using Microsoft Graph. CSV-driven, dry-run supported.",
+    points: ["Microsoft Graph message search by sender", "Dry-run mode before deletion", "Multi-pass execution", "Detailed CSV audit report", "Throttling and error handling"],
+    repo: "https://github.com/hiaror/graph-exchange-mailbox-cleanup",
+    post: "/blog/graph-mailbox-cleanup/",
+  },
+  {
+    name: "EXO Mailbox Size Report",
+    text: "PowerShell script to export Exchange Online mailbox and archive sizes using CSV input. Migration-ready output.",
+    points: ["Primary and archive mailbox statistics", "Numeric GB column for sorting", "CSV-driven UPN input", "Per-mailbox error handling", "Migration batch planning ready"],
+    repo: "https://github.com/hiaror/exo-mailbox-size-report",
+    post: "/blog/exo-mailbox-size-report/",
+  },
+  {
+    name: "Intune LAPS Fleet Audit",
+    text: "Microsoft Graph PowerShell audit for Windows LAPS at fleet scale. Identifies WLapsAdmin vs Administrator account name discrepancies.",
+    points: ["Fleet-scale LAPS account name audit", "OS eligibility cross-reference", "Per-device account name lookup", "Graph-based bulk query", "CSV export"],
+    repo: "https://github.com/hiaror/intune-laps-fleet-audit-graph",
+    post: "/blog/laps-fleet-audit-graph/",
+  },
+  {
+    name: "Intune LAPS Hybrid Registration Fix",
+    text: "Fixes Windows LAPS hybrid device registration failures for AD-joined devices not appearing in Entra ID.",
+    points: ["Diagnoses hybrid join failures", "Repairs device registration", "Validates LAPS eligibility post-fix", "PowerShell based", "No third-party dependencies"],
+    repo: "https://github.com/hiaror/intune-laps-hybrid-registration-fix",
+    post: "/blog/laps-hybrid-registration-fix/",
+  },
+  {
+    name: "Windows 11 UEFI Upgrade Guide",
+    text: "Step-by-step guide and scripts for upgrading legacy BIOS devices to UEFI to meet Windows 11 TPM and Secure Boot requirements.",
+    points: ["BIOS to UEFI conversion scripts", "TPM and Secure Boot validation", "Intune deployment ready", "Pre and post-upgrade checks", "Fleet-scale tested"],
+    repo: "https://github.com/hiaror/windows11-uefi-upgrade-guide",
+    post: "/blog/windows11-uefi-upgrade/",
+  },
+  {
+    name: "Domain Tenant Lookup",
+    text: "Web tool that shows which Microsoft Entra tenant holds a custom domain, using Microsoft's public home realm discovery endpoints. No sign-in required.",
+    points: ["Managed, federated or unclaimed status", "Tenant ID, cloud and region", "Same-tenant check for two domains", "Identity provider host for federated domains", "PowerShell version on GitHub"],
+    repo: "https://github.com/hiaror/entra-domain-tenant-release",
+    post: "/blog/entra-domain-tenant-release/",
+    open: "/tools/domain-tenant-lookup/",
+  },
+];
+const github = '<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>';
+const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" };
 ---
 <Layout
   title="Tools | AroraMSP"
@@ -16,169 +72,34 @@ import Layout from '../layouts/Layout.astro';
       <p>Open source PowerShell tools for Microsoft 365 administrators. Built from real production work, documented, and published.</p>
     </div>
 
-    <div class="tools-grid">
-      <div class="tool-card featured reveal reveal-delay-1">
-        <span class="tool-badge paid">Paid</span>
-        <h3>AroraMSP M365 Audit Toolkit</h3>
-        <p>PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.</p>
-        <ul class="tool-caps">
-          <li>Tenant security audit across 5 categories</li>
-          <li>Mailbox size report with quota tracking</li>
-          <li>Certificate-based app-only auth</li>
-          <li>Export to PDF and CSV</li>
-          <li>Zero external dependencies</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/aroramsp-audit-scripts" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/m365-audit-toolkit" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary">Buy Now · USD 99 <span class="arrow">→</span></a>
+    <div class="card tool-paid">
+      <div>
+        <div class="post-meta">Paid</div>
+        <h2>{toolkit.name}</h2>
+        <p>{toolkit.text}</p>
+        <div class="card-actions">
+          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary">Buy now · USD 99</a>
+          <a href={toolkit.repo} target="_blank" rel="noopener" class="btn btn-ghost"><svg {...icon} set:html={github} />View on GitHub</a>
+          <a href={toolkit.post} class="more">Read the post</a>
         </div>
       </div>
+      <ul class="points">{toolkit.points.map((point) => <li>{point}</li>)}</ul>
+    </div>
 
-      <div class="tool-card reveal reveal-delay-2">
-        <span class="tool-badge free">Free</span>
-        <h3>Graph Exchange Mailbox Cleanup</h3>
-        <p>PowerShell automation for Exchange Online mailbox cleanup using Microsoft Graph. CSV-driven, dry-run supported.</p>
-        <ul class="tool-caps">
-          <li>Microsoft Graph message search by sender</li>
-          <li>Dry-run mode before deletion</li>
-          <li>Multi-pass execution</li>
-          <li>Detailed CSV audit report</li>
-          <li>Throttling and error handling</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/graph-exchange-mailbox-cleanup" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/graph-mailbox-cleanup" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
+    <div class="grid-3 tools">
+      {free.map((tool) => (
+        <div class="card">
+          <div class="post-meta">Free</div>
+          <h2>{tool.name}</h2>
+          <p>{tool.text}</p>
+          <ul class="points">{tool.points.map((point) => <li>{point}</li>)}</ul>
+          <div class="card-actions">
+            {tool.open && <a href={tool.open} class="btn btn-primary">Open the tool</a>}
+            <a href={tool.repo} target="_blank" rel="noopener" class="btn btn-ghost"><svg {...icon} set:html={github} />View on GitHub</a>
+            <a href={tool.post} class="more">Read the post</a>
+          </div>
         </div>
-      </div>
-
-      <div class="tool-card reveal reveal-delay-3">
-        <span class="tool-badge free">Free</span>
-        <h3>EXO Mailbox Size Report</h3>
-        <p>PowerShell script to export Exchange Online mailbox and archive sizes using CSV input. Migration-ready output.</p>
-        <ul class="tool-caps">
-          <li>Primary and archive mailbox statistics</li>
-          <li>Numeric GB column for sorting</li>
-          <li>CSV-driven UPN input</li>
-          <li>Per-mailbox error handling</li>
-          <li>Migration batch planning ready</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/exo-mailbox-size-report" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/exo-mailbox-size-report" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-        </div>
-      </div>
-
-      <div class="tool-card reveal reveal-delay-4">
-        <span class="tool-badge free">Free</span>
-        <h3>Intune LAPS Fleet Audit</h3>
-        <p>Microsoft Graph PowerShell audit for Windows LAPS at fleet scale. Identifies WLapsAdmin vs Administrator account name discrepancies.</p>
-        <ul class="tool-caps">
-          <li>Fleet-scale LAPS account name audit</li>
-          <li>OS eligibility cross-reference</li>
-          <li>Per-device account name lookup</li>
-          <li>Graph-based bulk query</li>
-          <li>CSV export</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/intune-laps-fleet-audit-graph" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/laps-fleet-audit-graph" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-        </div>
-      </div>
-
-      <div class="tool-card reveal reveal-delay-1">
-        <span class="tool-badge free">Free</span>
-        <h3>Intune LAPS Hybrid Registration Fix</h3>
-        <p>Fixes Windows LAPS hybrid device registration failures for AD-joined devices not appearing in Entra ID.</p>
-        <ul class="tool-caps">
-          <li>Diagnoses hybrid join failures</li>
-          <li>Repairs device registration</li>
-          <li>Validates LAPS eligibility post-fix</li>
-          <li>PowerShell based</li>
-          <li>No third-party dependencies</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/intune-laps-hybrid-registration-fix" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/laps-hybrid-registration-fix" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-        </div>
-      </div>
-
-      <div class="tool-card reveal reveal-delay-2">
-        <span class="tool-badge free">Free</span>
-        <h3>Windows 11 UEFI Upgrade Guide</h3>
-        <p>Step-by-step guide and scripts for upgrading legacy BIOS devices to UEFI to meet Windows 11 TPM and Secure Boot requirements.</p>
-        <ul class="tool-caps">
-          <li>BIOS to UEFI conversion scripts</li>
-          <li>TPM and Secure Boot validation</li>
-          <li>Intune deployment ready</li>
-          <li>Pre and post-upgrade checks</li>
-          <li>Fleet-scale tested</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="https://github.com/hiaror/windows11-uefi-upgrade-guide" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/windows11-uefi-upgrade" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-        </div>
-      </div>
-
-      <div class="tool-card reveal reveal-delay-3">
-        <span class="tool-badge free">Free</span>
-        <h3>Domain Tenant Lookup</h3>
-        <p>Web tool that shows which Microsoft Entra tenant holds a custom domain, using Microsoft's public home realm discovery endpoints. No sign-in required.</p>
-        <ul class="tool-caps">
-          <li>Managed, federated or unclaimed status</li>
-          <li>Tenant ID, cloud and region</li>
-          <li>Same-tenant check for two domains</li>
-          <li>Identity provider host for federated domains</li>
-          <li>PowerShell version on GitHub</li>
-        </ul>
-        <div class="tool-actions">
-          <a href="/tools/domain-tenant-lookup" class="btn btn-primary">Open the tool <span class="arrow">→</span></a>
-          <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="/blog/entra-domain-tenant-release" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Read the post
-          </a>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 </Layout>

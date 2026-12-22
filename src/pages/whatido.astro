@@ -13,20 +13,23 @@ import Layout from '../layouts/Layout.astro';
 
   <section class="page wrap">
     <div class="page-head">
-      <div class="sec-label">What I Do</div>
+      <div class="sec-label">What I do</div>
       <h1>Your Microsoft 365 is probably not working as well as it should.</h1>
       <p>Most businesses are paying for Microsoft 365 but only using a fraction of what it can do. The rest is either misconfigured, switched off by default, or quietly creating security gaps nobody has noticed yet. I go in, find what is wrong, fix it, and make sure it stays fixed.</p>
     </div>
 
-    <div class="layout-2col">
-      <div class="service-list">
-
-        <div class="service-card reveal reveal-delay-1">
-          <span class="tag">identity and access</span>
-          <div class="service-problem">The wrong people have access. Or the right people cannot get in.</div>
-          <h3>Entra ID and Conditional Access</h3>
-          <p class="service-plain">Access policies that let your staff work from anywhere while keeping everyone else out. Former employees lose access the moment they leave. MFA works without frustrating your team every time they open their laptop.</p>
-          <ul>
+    <div class="with-aside">
+      <div class="stack">
+        <div class="card service">
+          <div>
+            <div class="post-meta">Identity and access</div>
+            <p class="problem">The wrong people have access. Or the right people cannot get in.</p>
+          </div>
+          <div>
+            <h2>Entra ID and Conditional Access</h2>
+            <p>Access policies that let your staff work from anywhere while keeping everyone else out. Former employees lose access the moment they leave. MFA works without frustrating your team every time they open their laptop.</p>
+          </div>
+          <ul class="points">
             <li>Conditional Access policy design and implementation</li>
             <li>MFA enforcement and authentication strength policies</li>
             <li>Privileged Identity Management and role assignments</li>
@@ -34,13 +37,16 @@ import Layout from '../layouts/Layout.astro';
             <li>Break-glass account configuration and monitoring</li>
           </ul>
         </div>
-
-        <div class="service-card reveal reveal-delay-2">
-          <span class="tag">endpoint management</span>
-          <div class="service-problem">You have no idea which devices are accessing your business data.</div>
-          <h3>Intune Deployment and Management</h3>
-          <p class="service-plain">Every device that touches your data gets enrolled, managed, and kept compliant automatically. Your staff do not need to do anything. You get full visibility into what is on your network and what is not.</p>
-          <ul>
+        <div class="card service">
+          <div>
+            <div class="post-meta">Endpoint management</div>
+            <p class="problem">You have no idea which devices are accessing your business data.</p>
+          </div>
+          <div>
+            <h2>Intune deployment and management</h2>
+            <p>Every device that touches your data gets enrolled, managed, and kept compliant automatically. Your staff do not need to do anything. You get full visibility into what is on your network and what is not.</p>
+          </div>
+          <ul class="points">
             <li>Device compliance policies for Windows, iOS, Android, macOS</li>
             <li>App protection policies for managed and unmanaged devices</li>
             <li>Autopilot enrollment and zero-touch provisioning</li>
@@ -48,13 +54,16 @@ import Layout from '../layouts/Layout.astro';
             <li>Defender for Endpoint integration and baseline policies</li>
           </ul>
         </div>
-
-        <div class="service-card reveal reveal-delay-3">
-          <span class="tag">email and collaboration</span>
-          <div class="service-problem">Your emails land in spam. Or someone is impersonating your domain.</div>
-          <h3>Exchange Online and Email Security</h3>
-          <p class="service-plain">Properly configured email authentication so your messages reach inboxes and nobody can send emails pretending to be you. Anti-phishing policies that protect your staff from the attacks that actually work.</p>
-          <ul>
+        <div class="card service">
+          <div>
+            <div class="post-meta">Email and collaboration</div>
+            <p class="problem">Your emails land in spam. Or someone is impersonating your domain.</p>
+          </div>
+          <div>
+            <h2>Exchange Online and email security</h2>
+            <p>Properly configured email authentication so your messages reach inboxes and nobody can send emails pretending to be you. Anti-phishing policies that protect your staff from the attacks that actually work.</p>
+          </div>
+          <ul class="points">
             <li>SPF, DKIM, DMARC configuration and verification</li>
             <li>Anti-phishing, anti-spam, and safe links policies</li>
             <li>Shared mailbox governance and licence optimization</li>
@@ -62,13 +71,16 @@ import Layout from '../layouts/Layout.astro';
             <li>External forwarding controls and audit logging</li>
           </ul>
         </div>
-
-        <div class="service-card reveal reveal-delay-4">
-          <span class="tag">endpoint security</span>
-          <div class="service-problem">Every Windows device shares the same local admin password. Nobody has changed it in years.</div>
-          <h3>Windows LAPS</h3>
-          <p class="service-plain">Windows LAPS automatically rotates the local administrator password on every device and stores it securely in Entra ID. If one machine gets compromised, it cannot be used to access the rest of your fleet.</p>
-          <ul>
+        <div class="card service">
+          <div>
+            <div class="post-meta">Endpoint security</div>
+            <p class="problem">Every Windows device shares the same local admin password. Nobody has changed it in years.</p>
+          </div>
+          <div>
+            <h2>Windows LAPS</h2>
+            <p>Windows LAPS automatically rotates the local administrator password on every device and stores it securely in Entra ID. If one machine gets compromised, it cannot be used to access the rest of your fleet.</p>
+          </div>
+          <ul class="points">
             <li>LAPS policy deployment via Intune</li>
             <li>Entra ID LAPS escrow configuration</li>
             <li>Hybrid Entra registration troubleshooting</li>
@@ -76,13 +88,16 @@ import Layout from '../layouts/Layout.astro';
             <li>Post-deployment escrow verification via Graph</li>
           </ul>
         </div>
-
-        <div class="service-card reveal reveal-delay-1">
-          <span class="tag">automation</span>
-          <div class="service-problem">Admin tasks take hours. Reports are done manually. Things fall through the cracks.</div>
-          <h3>PowerShell and Graph API Automation</h3>
-          <p class="service-plain">Repetitive admin work replaced with scripts that run reliably and produce clear reports. Licence audits, mailbox reviews, user onboarding and offboarding, all automated so nothing gets missed and nothing takes longer than it should.</p>
-          <ul>
+        <div class="card service">
+          <div>
+            <div class="post-meta">Automation</div>
+            <p class="problem">Admin tasks take hours. Reports are done manually. Things fall through the cracks.</p>
+          </div>
+          <div>
+            <h2>PowerShell and Graph API automation</h2>
+            <p>Repetitive admin work replaced with scripts that run reliably and produce clear reports. Licence audits, mailbox reviews, user onboarding and offboarding, all automated so nothing gets missed and nothing takes longer than it should.</p>
+          </div>
+          <ul class="points">
             <li>Microsoft Graph PowerShell automation scripts</li>
             <li>Tenant health audit and reporting scripts</li>
             <li>Mailbox storage and quota reporting</li>
@@ -90,13 +105,16 @@ import Layout from '../layouts/Layout.astro';
             <li>Scheduled automation via Azure Automation or Logic Apps</li>
           </ul>
         </div>
-
-        <div class="service-card reveal reveal-delay-2">
-          <span class="tag">hybrid infrastructure</span>
-          <div class="service-problem">Your on-premises systems and Microsoft 365 are not talking to each other properly.</div>
-          <h3>Hybrid Entra Environments</h3>
-          <p class="service-plain">If your business still runs Active Directory on-premises alongside Microsoft 365, the connection between them needs to be configured correctly. When it is, your staff get one login that works everywhere. When it is not, you get sync errors, broken access, and devices that cannot enrol in Intune.</p>
-          <ul>
+        <div class="card service">
+          <div>
+            <div class="post-meta">Hybrid infrastructure</div>
+            <p class="problem">Your on-premises systems and Microsoft&nbsp;365 are not talking to each other properly.</p>
+          </div>
+          <div>
+            <h2>Hybrid Entra environments</h2>
+            <p>If your business still runs Active Directory on-premises alongside Microsoft 365, the connection between them needs to be configured correctly. When it is, your staff get one login that works everywhere. When it is not, you get sync errors, broken access, and devices that cannot enrol in Intune.</p>
+          </div>
+          <ul class="points">
             <li>Entra Connect installation and configuration</li>
             <li>Hybrid Entra join troubleshooting and remediation</li>
             <li>Password hash sync and seamless SSO setup</li>
@@ -104,20 +122,18 @@ import Layout from '../layouts/Layout.astro';
             <li>AD Connect health monitoring and alerting</li>
           </ul>
         </div>
-
-        <div class="service-outcome reveal">
-          <h3>What your business looks like after the work is done</h3>
+        <div class="card outcome">
+          <h2>What your business looks like after the work is done</h2>
           <p>Your staff sign in once and get access to everything they need. Devices are managed and compliant without anyone having to think about it. Former employees lose access the moment they leave. Your email reaches inboxes. Security policies run in the background. And when something needs attention, you hear about it before it becomes a problem.</p>
           <p>That is what Microsoft 365 is supposed to deliver. Getting there does not require a full-time IT department. It requires the right configuration, done once, done properly.</p>
         </div>
-
       </div>
 
-      <aside class="toolkit-aside reveal">
-        <div class="sec-label">Get the Toolkit</div>
-        <h3>AroraMSP M365 Audit Toolkit</h3>
-        <div class="price"><span class="currency">USD</span>99</div>
-        <ul class="includes-list">
+      <aside class="card toolkit">
+        <div class="post-meta">Get the toolkit</div>
+        <h2>AroraMSP M365 Audit Toolkit</h2>
+        <p class="price"><small>USD</small> 99</p>
+        <ul class="points">
           <li>M365 tenant security audit script (20 checks)</li>
           <li>Mailbox storage and quota report script</li>
           <li>Full app registration setup guide</li>
@@ -125,15 +141,13 @@ import Layout from '../layouts/Layout.astro';
           <li>PowerShell 5.1 and 7 compatible</li>
           <li>Certificate-based authentication, no password prompts</li>
         </ul>
-        <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-primary" style="width:100%" target="_blank" rel="noopener">
-          Buy Now · USD 99
-        </a>
-        <div class="sample-links">
-          <a href="/blog/samples/M365-Audit-Report-Sample" class="sample-link" target="_blank" rel="noopener">View sample audit report <span class="arrow">→</span></a>
-          <a href="/blog/samples/Mailbox-Report-Sample" class="sample-link" target="_blank" rel="noopener">View sample mailbox report <span class="arrow">→</span></a>
+        <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-primary" target="_blank" rel="noopener">Buy now · USD 99</a>
+        <div class="toolkit-samples">
+          <a href="/blog/samples/M365-Audit-Report-Sample/" class="more" target="_blank" rel="noopener">View sample audit report</a>
+          <a href="/blog/samples/Mailbox-Report-Sample/" class="more" target="_blank" rel="noopener">View sample mailbox report</a>
         </div>
-        <div class="consult-box reveal">
-          <div class="consult-label">included with every purchase</div>
+        <div class="toolkit-note">
+          <h3>Included with every purchase</h3>
           <p>Every purchase includes a free 30-minute onboarding call. We set up the app registration together, run the scripts against your tenant, and confirm the output is correct.</p>
           <p>Book via Microsoft Bookings after purchase. Link provided in your download.</p>
         </div>

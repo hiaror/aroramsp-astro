@@ -284,6 +284,51 @@ const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewB
     });
     label.appendChild(copyBtn);
   });
+
+  // A slim scroll bar under every code block with a line that is too long. Phones and some desktop
+  // browsers hide their own bar until you scroll, so the page draws one that is always there.
+  document.querySelectorAll('pre').forEach((pre) => {
+    const bar = document.createElement('div');
+    const track = bar.appendChild(document.createElement('div'));
+    const thumb = track.appendChild(document.createElement('span'));
+    bar.className = 'code-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    pre.after(bar);
+
+    const rest = () => pre.scrollWidth - pre.clientWidth;
+    const place = () => {
+      const width = Math.max(40, track.clientWidth * pre.clientWidth / pre.scrollWidth);
+      thumb.style.width = width + 'px';
+      thumb.style.transform = `translateX(${(track.clientWidth - width) * pre.scrollLeft / rest()}px)`;
+    };
+    const check = () => {
+      const long = rest() > 1;
+      pre.classList.toggle('has-bar', long);
+      bar.hidden = !long;
+      if (long) { pre.tabIndex = 0; place(); } else pre.removeAttribute('tabindex');
+    };
+    pre.addEventListener('scroll', place, { passive: true });
+    new ResizeObserver(check).observe(pre);
+    check();
+
+    // Drag the bar, or press beside it to jump there.
+    let grip = null;
+    const drag = (e) => {
+      if (grip === null) return;
+      const free = track.clientWidth - thumb.offsetWidth;
+      pre.scrollLeft = (e.clientX - track.getBoundingClientRect().left - grip) / free * rest();
+    };
+    bar.addEventListener('pointerdown', (e) => {
+      const box = thumb.getBoundingClientRect();
+      const onThumb = e.clientX >= box.left && e.clientX <= box.right;
+      grip = onThumb ? e.clientX - box.left : box.width / 2;
+      bar.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      drag(e);
+    });
+    bar.addEventListener('pointermove', drag);
+    ['pointerup', 'pointercancel'].forEach((type) => bar.addEventListener(type, () => { grip = null; }));
+  });
 </script>
 </body>
 </html>
