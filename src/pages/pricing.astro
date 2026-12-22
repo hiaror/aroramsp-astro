@@ -1,42 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Questions from '../components/Questions.astro';
+
+const questions = [
+  {
+    q: "Do you sell or resell Microsoft licences?",
+    a: "No. I take no commissions from Microsoft or any vendor. My only income is the fixed fee you agree to upfront. That means my advice is based entirely on what is right for you, including telling you where you are overpaying and how to reduce your costs.",
+  },
+  {
+    q: "How does fixed-fee pricing work if the scope changes?",
+    a: "You approve the full cost in writing before any work starts. If something material changes during the project, we discuss it and agree on it before any extra work happens. No surprise invoices, ever.",
+  },
+  {
+    q: "Do you offer ongoing support after the project ends?",
+    a: "Every project includes full documentation you own and 30 days of post-launch support. After that, your environment is documented so your own team, or any future IT provider, can maintain it without depending on me. If you ever need additional help down the line, I am available for follow-on work on the same fixed-fee basis.",
+  },
+  {
+    q: "What is included in the discovery call?",
+    a: "A free 30-minute call where I ask about your current environment and what is not working. You get an honest view of whether I can help and what it would cost. No sales pitch, no obligation. If I am not the right fit, I will say so and point you somewhere that is.",
+  },
+];
 ---
 <Layout
   title="Pricing · AroraMSP"
-  description="Fixed-fee Microsoft 365 consulting. Tenant Health Check at $1,500. Migration and rebuild projects from $4,500. You know the cost before work begins."
+  description="Fixed-fee Microsoft 365 consulting. Tenant Health Audit at USD 1,500. Fix, build or migrate projects from USD 4,500. You know the cost before work begins."
   page="pricing"
   canonical="https://aroramsp.com/pricing"
   ogTitle="Pricing - AroraMSP"
-  ogDescription="Fixed-fee Microsoft 365 consulting. Tenant Health Check at $1,500. Migration and rebuild projects from $4,500. You know the cost before work begins."
+  ogDescription="Fixed-fee Microsoft 365 consulting. Tenant Health Audit at USD 1,500. Fix, build or migrate projects from USD 4,500. You know the cost before work begins."
 >
   <section class="page wrap">
     <div class="page-head">
       <div class="sec-label">Pricing</div>
       <h1>Fixed-fee projects. You know the cost before work begins.</h1>
-      <p>Every engagement is scoped and priced upfront. You approve the cost in writing before any work starts. No hourly billing, no change orders, no invoices for work you did not explicitly approve.</p>
+      <p>Every engagement is scoped and priced upfront. You approve the cost in writing before any work starts. No hourly billing, no invoices for work you did not explicitly approve.</p>
     </div>
 
     <nav class="card price-list" aria-label="Prices">
-      <a href="#audit"><span class="name">Tenant Health Check</span> <span class="price">$1,500</span></a>
-      <a href="#project"><span class="name">Migration or rebuild</span> <span class="price"><small>from</small> $4,500</span></a>
+      <a href="#audit"><span class="name">Tenant Health Audit</span> <span class="price"><small>USD</small> 1,500</span></a>
+      <a href="#project"><span class="name">Fix, build or migrate</span> <span class="price"><small>From USD</small> 4,500</span></a>
     </nav>
 
     <div class="offers">
       <div class="card offer" id="audit">
         <div class="post-meta">Audit</div>
-        <h2>Tenant Health Check</h2>
-        <p>A complete read-only audit of your Microsoft 365 tenant with a prioritized action plan, written in plain English for both technical and non-technical stakeholders.</p>
+        <h2>Tenant Health Audit</h2>
+        <p>A complete read-only audit of your Microsoft 365 tenant with a prioritised action plan, written in plain English for both technical and non-technical stakeholders.</p>
         <div class="offer-price">
-          <p class="price">$1,500 <small>· fixed fee</small></p>
-          <p>USD · delivered in 5 business days from access grant</p>
+          <p class="price"><small>USD</small> 1,500 <small>· fixed fee</small></p>
+          <p>Delivered in 5 business days from access grant</p>
         </div>
         <ul class="points">
           <li>Security posture and identity review</li>
           <li>Conditional Access and MFA gap analysis</li>
-          <li>License utilization map by user and SKU</li>
+          <li>Licence utilisation map by user and SKU</li>
           <li>Mail flow, DNS, and email security review</li>
           <li>Admin role and privileged access audit</li>
-          <li>Prioritized findings document in plain English</li>
+          <li>Prioritised findings document in plain English</li>
           <li>60-minute walkthrough call with your team</li>
         </ul>
         <a href="/contact/" class="btn btn-ghost">Start with an audit</a>
@@ -44,17 +64,17 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="card offer" id="project">
         <div class="post-meta">Project <span class="pill">Most popular</span></div>
-        <h2>Migration or rebuild</h2>
+        <h2>Fix, build or migrate</h2>
         <p>End-to-end Microsoft 365 migration or tenant rebuild. Scoped after the audit so the price reflects your actual environment, not a generic estimate.</p>
         <div class="offer-price">
-          <p class="price"><small>from</small> $4,500</p>
-          <p>Scoped after audit · most projects fall between $4,500 and $18,000</p>
+          <p class="price"><small>From USD</small> 4,500</p>
+          <p>Scoped after audit · most projects fall between USD 4,500 and USD 18,000</p>
         </div>
         <ul class="points">
-          <li>Everything included in the Health Check</li>
+          <li>Everything included in the Tenant Health Audit</li>
           <li>Full migration or clean tenant rebuild</li>
           <li>Security baseline and Conditional Access policies</li>
-          <li>Intune device enrollment and compliance</li>
+          <li>Intune device enrolment and compliance</li>
           <li>SPF, DKIM, DMARC, and MTA-STS enforced</li>
           <li>Configuration documentation you own</li>
           <li>Team training and handover session</li>
@@ -70,36 +90,7 @@ import Layout from '../layouts/Layout.astro';
 
     <div class="page-section">
       <div class="page-head"><h2>Common questions</h2></div>
-      <div class="question-buttons">
-        <button class="more" type="button" data-open="true">Expand all</button>
-        <button class="more" type="button" data-open="false">Collapse all</button>
-      </div>
-      <div class="card questions">
-        <details>
-          <summary><h3>Do you sell or resell Microsoft licenses?</h3></summary>
-          <p>No. I take no commissions from Microsoft or any vendor. My only income is the fixed fee you agree to upfront. That means my advice is based entirely on what is right for you, including telling you where you are overpaying and how to reduce your costs.</p>
-        </details>
-        <details>
-          <summary><h3>How does fixed-fee pricing work if the scope changes?</h3></summary>
-          <p>You approve the full cost in writing before any work starts. If something material changes during the project, we discuss it and agree on it before any extra work happens. No surprise invoices, ever.</p>
-        </details>
-        <details>
-          <summary><h3>Do you offer ongoing support after the project ends?</h3></summary>
-          <p>Every project includes full documentation you own and 30 days of post-launch support. After that, your environment is documented so your own team, or any future IT provider, can maintain it without depending on me. If you ever need additional help down the line, I am available for follow-on work on the same fixed-fee basis.</p>
-        </details>
-        <details>
-          <summary><h3>What is included in the discovery call?</h3></summary>
-          <p>A free 30-minute call where I ask about your current environment and what is not working. You get an honest view of whether I can help and what it would cost. No sales pitch, no obligation. If I am not the right fit, I will say so and point you somewhere that is.</p>
-        </details>
-      </div>
+      <Questions items={questions} />
     </div>
   </section>
-
-  <script>
-    document.querySelectorAll('.question-buttons button').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.questions details').forEach((item) => { item.open = button.dataset.open === 'true'; });
-      });
-    });
-  </script>
 </Layout>

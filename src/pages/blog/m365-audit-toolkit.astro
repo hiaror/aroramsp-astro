@@ -103,7 +103,7 @@ if ($legacyBlock) {"{"}
         'No enabled Conditional Access policy blocks legacy authentication.' `
         'Create a CA policy targeting Exchange ActiveSync and Other clients with grant control = Block.'
 {"}"}</code></pre>
-      <p>This checks your Conditional Access policies for one that targets both <code>exchangeActiveSync</code> and <code>other</code> client app types with a block grant control. If none exists, the report flags it as a FAIL with the exact remediation step. The same pattern applies to all 20 checks across the four categories.</p>
+      <p>This checks your Conditional Access policies for one that targets both <code>exchangeActiveSync</code> and <code>other</code> client app types with a block grant control. If none exists, the report flags it as a FAIL with the exact remediation step. The same pattern applies to all 20 checks across the 5 categories.</p>
 
       <h2>The DMARC check as another example</h2>
       <p>Email security checks query DNS directly for each verified domain in your tenant. The DMARC check resolves the <code>_dmarc.yourdomain.com</code> TXT record and grades the policy level:</p>
@@ -143,10 +143,13 @@ switch ($policy) {"{"}
         <li>Apps holding high-privilege Graph permissions</li>
         <li>App registrations with no owners assigned</li>
       </ul>
-      <p><strong>Endpoint and Licensing:</strong></p>
+      <p><strong>Endpoint:</strong></p>
       <ul>
         <li>Intune compliance policies deployed</li>
         <li>App protection policies deployed</li>
+      </ul>
+      <p><strong>Licensing:</strong></p>
+      <ul>
         <li>Unassigned licences by SKU</li>
         <li>Shared mailboxes with paid licences</li>
       </ul>
@@ -163,10 +166,10 @@ switch ($policy) {"{"}
       <p>Both scripts use certificate-based app-only authentication. No interactive login prompts. No browser windows. Set up an app registration once, run the scripts with three parameters, and the reports generate automatically. Full setup documentation is included covering every step of the app registration, certificate creation, and permission assignment.</p>
 
       <h2>Get the toolkit</h2>
-      <p>Available at <a href="/whatido/">aroramsp.com/whatido</a>. Includes both scripts, full setup guide, prerequisites documentation, and sample reports so you know exactly what the output looks like before you run anything. USD 99 one-time payment.</p>
+      <p>The scripts and the setup guide are free on <a href="https://github.com/hiaror/aroramsp-audit-scripts" target="_blank" rel="noopener">GitHub</a>. USD 99, a one-time payment, pays for guided setup: the packaged download and a 30-minute call where we set up the app registration, run the scripts and confirm the output. Sample reports are at <a href="/whatido/">aroramsp.com/whatido</a>, so you know exactly what the output looks like before you run anything.</p>
 
       <div class="post-cta">
-        <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy now · USD 99</a>
+        <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy guided setup · USD 99</a>
       </div>
 
       <div class="post-foot">

@@ -12,90 +12,74 @@ import Layout from '../layouts/Layout.astro';
   <section class="page wrap">
     <div class="page-head">
       <div class="sec-label">Contact</div>
-      <h1>Get in Touch</h1>
-      <h2>Let's scope your tenant.</h2>
+      <h1>Get in touch</h1>
+      <p class="sub">Let's scope your tenant.</p>
       <p>Tell me where it hurts. I'll reply within one business day, usually faster. Discovery calls are free and have no deck.</p>
     </div>
 
-    <div class="contact-grid">
-      <form class="form reveal" id="contactForm" action="https://formspree.io/f/xpqbjpln" method="POST">
-        <div class="field row">
-          <div class="field">
-            <label>Name</label>
-            <input type="text" name="name" required placeholder="Jane Doe" />
-          </div>
-          <div class="field">
-            <label>Company</label>
-            <input type="text" name="company" placeholder="Acme Legal" />
-          </div>
+    <div class="with-aside">
+      <form class="card contact-form" id="contactForm" action="https://formspree.io/f/xpqbjpln" method="POST">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jane Doe" />
         </div>
-        <div class="field">
-          <label>Work email</label>
-          <input type="email" name="email" required placeholder="jane@acmelegal.com" />
+        <div>
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" autocomplete="organization" placeholder="Acme Legal" />
         </div>
-        <div class="field row">
-          <div class="field">
-            <label>Users</label>
-            <select name="users">
-              <option>1 to 10</option>
-              <option>11 to 25</option>
-              <option selected>26 to 50</option>
-              <option>51 to 100</option>
-              <option>101 to 250</option>
-              <option>250+</option>
-            </select>
+        <div class="full">
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" spellcheck="false" placeholder="jane@acmelegal.com" />
+        </div>
+        <div>
+          <label for="users">Users</label>
+          <select id="users" name="users">
+            <option>1 to 10</option>
+            <option>11 to 25</option>
+            <option selected>26 to 50</option>
+            <option>51 to 100</option>
+            <option>101 to 250</option>
+            <option>250+</option>
+          </select>
+        </div>
+        <div>
+          <label for="need">Need</label>
+          <select id="need" name="need">
+            <option>Tenant Health Audit</option>
+            <option>Migration</option>
+            <option>Security hardening</option>
+            <option>Licensing optimisation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="msg">What's going on?</label>
+          <textarea id="msg" name="msg" rows="6" placeholder="Our Exchange to M365 migration stalled and our last IT provider ghosted us..."></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <div aria-live="polite">
+            <p class="sent" id="formMsg">Sent. I'll reply within one business day.</p>
+            <p class="sent err" id="formErr">Something went wrong. Please email himanshu@aroramsp.com directly.</p>
           </div>
-          <div class="field">
-            <label>Need</label>
-            <select name="need">
-              <option>Tenant audit</option>
-              <option>Migration</option>
-              <option>Security hardening</option>
-              <option>Licensing optimization</option>
-              <option>Other</option>
-            </select>
-          </div>
+          <p class="reply-time">I respond to all enquiries within one business day.</p>
         </div>
-        <div class="field">
-          <label>What's going on?</label>
-          <textarea name="msg" placeholder="Our Exchange to M365 migration stalled and our last IT provider ghosted us..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Send message <span class="arrow">→</span></button>
-        <div class="form-msg" id="formMsg">✓ Sent. I'll reply within one business day.</div>
-        <div class="form-msg err" id="formErr">Something went wrong. Please email himanshu@aroramsp.com directly.</div>
-        <p class="response-line">I respond to all enquiries within one business day.</p>
       </form>
 
-      <div class="contact-side">
-        <a class="cside reveal reveal-delay-1" href="mailto:himanshu@aroramsp.com">
-          <div class="icon">@</div>
-          <div>
-            <div class="k">email</div>
-            <div class="v">himanshu@<span class="hl">aroramsp.com</span></div>
+      <div class="stack">
+        <div class="card">
+          <div class="post-meta">Book · 30 min</div>
+          <h2>30 min discovery call</h2>
+          <p>In 30 minutes we cover three things: what your current M365 environment looks like, where the most critical gaps are, and whether a formal engagement makes sense. You will leave with a clear picture of your risk areas regardless of whether we work together. No sales pitch, no obligation.</p>
+          <div class="card-actions">
+            <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" class="btn btn-ghost" target="_blank" rel="noopener">Microsoft Bookings</a>
           </div>
-        </a>
-        <a class="cside reveal reveal-delay-1" href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" target="_blank" rel="noopener">
-          <div class="icon">↗</div>
-          <div>
-            <div class="k">book · 30 min</div>
-            <div class="v">Microsoft Bookings · <span class="hl">30 min discovery call</span></div>
-          </div>
-        </a>
-        <p class="cside-note">In 30 minutes we cover three things: what your current M365 environment looks like, where the most critical gaps are, and whether a formal engagement makes sense. You will leave with a clear picture of your risk areas regardless of whether we work together. No sales pitch, no obligation.</p>
-        <a class="cside reveal reveal-delay-1" href="https://www.linkedin.com/in/himanshusac/" target="_blank" rel="noopener noreferrer">
-          <div class="icon">in</div>
-          <div>
-            <div class="k">linkedin</div>
-            <div class="v"><span class="hl">/in/</span>himanshusac</div>
-          </div>
-        </a>
-        <a class="cside reveal reveal-delay-1" href="#">
-          <div class="icon">☏</div>
-          <div>
-            <div class="k">phone</div>
-            <div class="v">Available on request · <span class="hl">email first</span></div>
-          </div>
-        </a>
+        </div>
+        <dl class="card facts">
+          <div><dt>Email</dt><dd><a href="mailto:himanshu@aroramsp.com" class="more">himanshu@aroramsp.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/himanshusac/" class="more" target="_blank" rel="noopener noreferrer">/in/himanshusac</a></dd></div>
+          <div><dt>Phone</dt><dd>Available on request · email first</dd></div>
+        </dl>
       </div>
     </div>
   </section>

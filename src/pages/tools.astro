@@ -1,12 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// The paid toolkit comes first, the free tools follow.
+// The toolkit with its paid guided setup comes first, the other free tools follow.
 const [toolkit, ...free] = [
   {
     name: "AroraMSP M365 Audit Toolkit",
     text: "PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.",
-    points: ["Tenant security audit across 5 categories", "Mailbox size report with quota tracking", "Certificate-based app-only auth", "Export to PDF and CSV", "Zero external dependencies"],
+    points: ["Tenant security audit across 5 categories", "Mailbox size report with quota tracking", "Certificate-based app-only auth", "Export to PDF and CSV", "Runs on your own computer"],
     repo: "https://github.com/hiaror/aroramsp-audit-scripts",
     post: "/blog/m365-audit-toolkit/",
   },
@@ -59,26 +59,27 @@ const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewB
 ---
 <Layout
   title="Tools | AroraMSP"
-  description="Open source PowerShell tools for Microsoft 365 administrators. Built from real production work, documented, and published on GitHub."
+  description="Free tools for Microsoft 365 administrators, built from real production work, documented, and published on GitHub. Paid guided setup is available for the audit toolkit."
   page="tools"
   canonical="https://aroramsp.com/tools"
   ogTitle="Tools - AroraMSP"
-  ogDescription="Open source PowerShell tools for Microsoft 365 administrators. Built from real production work, documented, and published on GitHub."
+  ogDescription="Free tools for Microsoft 365 administrators, built from real production work, documented, and published on GitHub. Paid guided setup is available for the audit toolkit."
 >
   <section class="page wrap">
     <div class="page-head">
       <div class="sec-label">Tools</div>
-      <h1>Free M365 tools, built from the field.</h1>
-      <p>Open source PowerShell tools for Microsoft 365 administrators. Built from real production work, documented, and published.</p>
+      <h1>M365 tools, built from the field.</h1>
+      <p>Free tools for Microsoft 365 administrators, built from real production work, documented, and published on GitHub. Paid guided setup is available for the audit toolkit.</p>
     </div>
 
     <div class="card tool-paid">
       <div>
-        <div class="post-meta">Paid</div>
+        <div class="post-meta">Free scripts, paid setup</div>
         <h2>{toolkit.name}</h2>
         <p>{toolkit.text}</p>
+        <p>The scripts and the setup guide are free on GitHub. USD 99 pays for guided setup: the packaged download and a 30-minute call where we set up the app registration, run the scripts and confirm the output.</p>
         <div class="card-actions">
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary">Buy now · USD 99</a>
+          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary">Buy guided setup · USD 99</a>
           <a href={toolkit.repo} target="_blank" rel="noopener" class="btn btn-ghost"><svg {...icon} set:html={github} />View on GitHub</a>
           <a href={toolkit.post} class="more">Read the post</a>
         </div>

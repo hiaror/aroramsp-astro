@@ -2,7 +2,7 @@
 # Fixed-fee M365 consulting for businesses that run on Microsoft 365
 # https://aroramsp.com
 
-> Himanshu Arora, independent Microsoft 365 consultant with 12+ years of Microsoft experience. Fixed-fee project-based engagements covering security hardening, identity, hybrid infrastructure, and license optimization.
+> Himanshu Arora, independent Microsoft 365 consultant with 12+ years of Microsoft experience. Fixed-fee project-based engagements covering security hardening, identity, hybrid infrastructure, and licence optimisation.
 
 ## Services
 - [What I Do](https://aroramsp.com/whatido)

@@ -1,14 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Certificates from '../components/Certificates.astro';
 import { expYears, expYearsPlus } from '../consts';
 ---
 <Layout
   title="Himanshu Arora | AroraMSP · M365 Security & Entra ID"
-  description={`Microsoft 365 security, Intune, and Entra ID for enterprise IT teams. Real production experience, documented from the field. Scripts, fixes, and root causes from ${expYearsPlus} years in the Microsoft ecosystem.`}
+  description={`Microsoft 365 security, Intune, and Entra ID for small and mid-sized businesses. Real production experience, documented from the field. Scripts, fixes, and root causes from ${expYearsPlus} years in the Microsoft ecosystem.`}
   page="home"
   canonical="https://aroramsp.com/"
   ogTitle="AroraMSP - Microsoft 365 Consulting"
-  ogDescription="Independent Microsoft 365 consulting. Tenant security audits, Entra ID, Conditional Access, Exchange Online, and Intune for organizations globally."
+  ogDescription="Independent Microsoft 365 consulting. Tenant security audits, Entra ID, Conditional Access, Exchange Online, and Intune for organisations globally."
 >
   <script type="application/ld+json" slot="head" set:html={`
   {
@@ -31,7 +32,7 @@ import { expYears, expYearsPlus } from '../consts';
           "Windows LAPS",
           "Tenant security audits",
           "Hybrid identity",
-          "AD Connect"
+          "Entra Connect"
         ],
         "sameAs": [
           "https://linkedin.com/in/himanshusac",
@@ -143,12 +144,7 @@ import { expYears, expYearsPlus } from '../consts';
     </div>
     <div class="card cert-list">
       <h3>{expYearsPlus} years in the Microsoft ecosystem, 4 Microsoft certifications</h3>
-      <ul>
-        <li><img src="/badges/microsoft-certified-expert-badge.svg" alt="" width="56" height="56" /><div>M365 Certified <strong>Administrator Expert</strong></div></li>
-        <li><img src="/badges/microsoft-certified-associate-badge.svg" alt="" width="56" height="56" /><div>Microsoft Certified <strong>Identity &amp; Access Admin</strong></div></li>
-        <li><img src="/badges/microsoft-certified-fundamentals-badge.svg" alt="" width="56" height="56" /><div>Microsoft Certified <strong>Azure Fundamentals</strong></div></li>
-        <li><img src="/badges/microsoft-certified-expert-badge.svg" alt="" width="56" height="56" /><div>MCSE <strong>Productivity Solutions Expert</strong></div></li>
-      </ul>
+      <Certificates />
     </div>
     <a href="/about/" class="more">More about my work</a>
   </section>
@@ -164,7 +160,7 @@ import { expYears, expYearsPlus } from '../consts';
         <p>A 30-minute call at no charge. You will know within 30 minutes whether this engagement makes sense and what the next step costs.</p>
       </li>
       <li>
-        <h3>Tenant audit and scoped plan</h3>
+        <h3>Tenant Health Audit and scoped plan</h3>
         <p>Read-only access to your tenant. You receive a findings document in plain English and a written scope document with fixed prices. Nothing proceeds without your written approval.</p>
       </li>
       <li>
@@ -208,11 +204,13 @@ import { expYears, expYearsPlus } from '../consts';
         </div>
       </div>
       <div class="card">
-        <div class="post-meta">Paid tool</div>
+        <div class="post-meta">Free scripts, paid setup</div>
         <h3>AroraMSP M365 Audit Toolkit</h3>
         <p>PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.</p>
+        <p>The scripts and the setup guide are free on GitHub. USD 99 pays for guided setup: the packaged download and a 30-minute call where we set up the app registration, run the scripts and confirm the output.</p>
         <div class="card-actions">
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy now · USD 99</a>
+          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy guided setup · USD 99</a>
+          <a href="https://github.com/hiaror/aroramsp-audit-scripts" class="more" target="_blank" rel="noopener">View on GitHub</a>
           <a href="/blog/m365-audit-toolkit/" class="more">Read the post</a>
         </div>
       </div>

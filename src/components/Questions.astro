@@ -1,0 +1,29 @@
+---
+// A list of questions that open and close. Used on FAQ and Pricing.
+interface Props {
+  items: { q: string; a: string }[];
+  heading?: "h2" | "h3";
+  firstOpen?: boolean;
+}
+const { items, heading: Heading = "h3", firstOpen = false } = Astro.props;
+---
+<div class="question-buttons">
+  <button class="more" type="button" data-open="true">Expand all</button>
+  <button class="more" type="button" data-open="false">Collapse all</button>
+</div>
+<div class="card questions">
+  {items.map(({ q, a }, i) => (
+    <details open={firstOpen && i === 0}>
+      <summary><Heading>{q}</Heading></summary>
+      <p>{a}</p>
+    </details>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.question-buttons button').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll<HTMLDetailsElement>('.questions details').forEach((item) => { item.open = button.dataset.open === 'true'; });
+    });
+  });
+</script>
