@@ -4,7 +4,7 @@ import { expYearsPlus } from '../../consts';
 ---
 <Layout
   title="How I Built a PowerShell Toolkit That Audits Your Entire Microsoft 365 Tenant in Minutes · AroraMSP"
-  description="Two PowerShell scripts that audit Microsoft 365 tenant security and mailbox storage. Certificate-based app authentication, self-contained HTML reports, no third-party agents."
+  description="Two PowerShell scripts that audit Microsoft 365 tenant security and mailbox storage. Certificate-based app authentication, HTML reports, no third-party agents."
   page="blog"
   canonical="https://aroramsp.com/blog/m365-audit-toolkit"
   ogTitle="How I Built a PowerShell Toolkit That Audits Your Microsoft 365 Tenant in Minutes"
@@ -17,7 +17,7 @@ import { expYearsPlus } from '../../consts';
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "How I Built a PowerShell Toolkit That Audits Your Entire Microsoft 365 Tenant in Minutes",
-      "description": "Two PowerShell scripts that audit Microsoft 365 tenant security and mailbox storage. Certificate-based app authentication, self-contained HTML reports, no third-party tools.",
+      "description": "Two PowerShell scripts that audit Microsoft 365 tenant security and mailbox storage. Certificate-based app authentication, HTML reports, no third-party tools.",
       "url": "https://aroramsp.com/blog/m365-audit-toolkit",
       "datePublished": "2026-05-09",
       "dateModified": "2026-05-09",
@@ -84,7 +84,7 @@ import { expYearsPlus } from '../../consts';
     -TenantId     "your-tenant-id" `
     -ClientId     "your-app-client-id" `
     -CertificateThumbprint "your-cert-thumbprint"</code></pre>
-      <p>The script connects to Microsoft Graph and Exchange Online using the certificate stored in your local certificate store, runs all checks, and writes a self-contained HTML report to the output directory. No data leaves your machine except the Graph and Exchange API calls to your own tenant.</p>
+      <p>The script connects to Microsoft Graph and Exchange Online using the certificate stored in your local certificate store, runs all checks, and writes an HTML report to the output directory. No data leaves your machine except the Graph and Exchange API calls to your own tenant.</p>
 
       <h2>What a check looks like under the hood</h2>
       <p>Each check follows the same pattern: query the API, evaluate the result, emit a PASS, WARNING, or FAIL with a remediation recommendation. Here is the legacy authentication check:</p>
@@ -166,10 +166,10 @@ switch ($policy) {"{"}
       <p>Both scripts use certificate-based app-only authentication. No interactive login prompts. No browser windows. Set up an app registration once, run the scripts with three parameters, and the reports generate automatically. Full setup documentation is included covering every step of the app registration, certificate creation, and permission assignment.</p>
 
       <h2>Get the toolkit</h2>
-      <p>The scripts and the setup guide are free on <a href="https://github.com/hiaror/aroramsp-audit-scripts" target="_blank" rel="noopener">GitHub</a>. USD 99, a one-time payment, pays for guided setup: the packaged download and a 30-minute call where we set up the app registration, run the scripts and confirm the output. Sample reports are at <a href="/whatido/">aroramsp.com/whatido</a>, so you know exactly what the output looks like before you run anything.</p>
+      <p>The scripts and the setup guide are free on <a href="https://github.com/hiaror/aroramsp-audit-scripts" target="_blank" rel="noopener">GitHub</a>. USD 99 pays for a 30-minute call where we set up the app registration, run the scripts and confirm the output. You receive an invoice after we agree a time. Sample reports are at <a href="/whatido/">aroramsp.com/whatido</a>, so you know exactly what the output looks like before you run anything.</p>
 
       <div class="post-cta">
-        <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy guided setup · USD 99</a>
+        <a href="/contact/?need=guided-setup" class="btn btn-ghost">Request guided setup · USD 99</a>
       </div>
 
       <div class="post-foot">

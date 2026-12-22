@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 const [toolkit, ...free] = [
   {
     name: "AroraMSP M365 Audit Toolkit",
-    text: "PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.",
+    text: "PowerShell suite producing HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.",
     points: ["Tenant security audit across 5 categories", "Mailbox size report with quota tracking", "Certificate-based app-only auth", "Export to PDF and CSV", "Runs on your own computer"],
     repo: "https://github.com/hiaror/aroramsp-audit-scripts",
     post: "/blog/m365-audit-toolkit/",
@@ -41,7 +41,7 @@ const [toolkit, ...free] = [
   {
     name: "Windows 11 UEFI Upgrade Guide",
     text: "Step-by-step guide and scripts for upgrading legacy BIOS devices to UEFI to meet Windows 11 TPM and Secure Boot requirements.",
-    points: ["BIOS to UEFI conversion scripts", "TPM and Secure Boot validation", "Intune deployment ready", "Pre and post-upgrade checks", "Fleet-scale tested"],
+    points: ["BIOS to UEFI conversion scripts", "TPM and Secure Boot validation", "Intune deployment ready", "Pre and post-upgrade checks"],
     repo: "https://github.com/hiaror/windows11-uefi-upgrade-guide",
     post: "/blog/windows11-uefi-upgrade/",
   },
@@ -77,9 +77,9 @@ const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewB
         <div class="post-meta">Free scripts, paid setup</div>
         <h2>{toolkit.name}</h2>
         <p>{toolkit.text}</p>
-        <p>The scripts and the setup guide are free on GitHub. USD 99 pays for guided setup: the packaged download and a 30-minute call where we set up the app registration, run the scripts and confirm the output.</p>
+        <p>The scripts and the setup guide are free on GitHub. USD 99 pays for a 30-minute call where we set up the app registration, run the scripts and confirm the output. You receive an invoice after we agree a time.</p>
         <div class="card-actions">
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary">Buy guided setup · USD 99</a>
+          <a href="/contact/?need=guided-setup" class="btn btn-primary">Request guided setup · USD 99</a>
           <a href={toolkit.repo} target="_blank" rel="noopener" class="btn btn-ghost"><svg {...icon} set:html={github} />View on GitHub</a>
           <a href={toolkit.post} class="more">Read the post</a>
         </div>

@@ -49,6 +49,7 @@ import Layout from '../layouts/Layout.astro';
             <option>Migration</option>
             <option>Security hardening</option>
             <option>Licensing optimisation</option>
+            <option>Guided setup</option>
             <option>Other</option>
           </select>
         </div>
@@ -86,6 +87,10 @@ import Layout from '../layouts/Layout.astro';
 
   <script>
     const form = document.getElementById('contactForm') as HTMLFormElement | null;
+    // The guided setup buttons link to /contact/?need=guided-setup.
+    const need = document.getElementById('need') as HTMLSelectElement | null;
+    if (need && new URLSearchParams(location.search).get('need') === 'guided-setup') need.value = 'Guided setup';
+
     const success = document.getElementById('formMsg');
     const error = document.getElementById('formErr');
     if (form && success && error) {
