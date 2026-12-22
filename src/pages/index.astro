@@ -177,7 +177,7 @@ import { expYears, expYearsPlus } from '../consts';
 
   <section class="home-section wrap">
     <div class="page-head">
-      <h2>Recent posts and a free tool</h2>
+      <h2>Recent posts and tools</h2>
       <p>Field notes from real production work on Microsoft 365, Intune, and Entra ID. Short, practical, no marketing fluff.</p>
     </div>
     <div class="grid-3">
@@ -193,18 +193,27 @@ import { expYears, expYearsPlus } from '../consts';
       </a>
       <a href="/blog/intune-bitlocker-entra-escrow/" class="post-card">
         <div class="post-meta">Intune · BitLocker<br />2026-05-31 · 12 min read</div>
-        <h3>BitLocker recovery keys missing from Entra ID after removing a third-party agent.</h3>
+        <h3>BitLocker recovery keys missing from Entra ID after removing a <span class="whitespace-nowrap">third-party</span> agent.</h3>
         <span class="read">Read post</span>
       </a>
-      <div class="card tool-wide">
-        <div>
-          <div class="post-meta">Free tool</div>
-          <h3>Domain Tenant Lookup</h3>
-          <p>Shows which Microsoft 365 tenant has already claimed a domain when your own tenant will not let you add it. Works in your browser, with no sign-in.</p>
-        </div>
-        <div class="tool-wide-actions">
+    </div>
+    <div class="tool-pair">
+      <div class="card">
+        <div class="post-meta">Free tool</div>
+        <h3>Domain Tenant Lookup</h3>
+        <p>Shows which Microsoft 365 tenant has already claimed a domain when your own tenant will not let you add it. Works in your browser, with no sign-in.</p>
+        <div class="card-actions">
           <a href="/tools/domain-tenant-lookup/" class="btn btn-ghost">Open the tool</a>
           <a href="/blog/entra-domain-tenant-release/" class="more">Read the post</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="post-meta">Paid tool</div>
+        <h3>AroraMSP M365 Audit Toolkit</h3>
+        <p>PowerShell suite producing self-contained HTML reports for Microsoft 365 tenant security and Exchange Online mailbox storage.</p>
+        <div class="card-actions">
+          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" class="btn btn-ghost" target="_blank" rel="noopener">Buy Now · USD 99</a>
+          <a href="/blog/m365-audit-toolkit/" class="more">Read the post</a>
         </div>
       </div>
     </div>

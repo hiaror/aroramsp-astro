@@ -30,7 +30,7 @@
 
   --good: #0f6b43;
   --warn: #6b5a00;
-  --red: #b42318;
+  --red: #ad1f2d;
 
   /* Fonts that are already on the visitor's device. Nothing is loaded. */
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -295,11 +295,9 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
 .btn-lg { min-height: 54px; padding: 13px 28px; font-size: 18px; }
 .nav .btn { flex-shrink: 0; min-height: 44px; padding-block: 8px; white-space: nowrap; }
 
-/* The main action. The second selector is the "Work with me" button in the older posts. */
-.btn-work,
-.callout .btn[href="/contact"] { background: var(--action); border-color: var(--action); color: #ffffff; }
-.btn-work:hover,
-.callout .btn[href="/contact"]:hover { background: var(--action-hover); border-color: var(--action-hover); }
+/* The main action */
+.btn-work { background: var(--action); border-color: var(--action); color: #ffffff; }
+.btn-work:hover { background: var(--action-hover); border-color: var(--action-hover); }
 
 .btn-ghost { background: var(--card); border-color: var(--link); color: var(--link); }
 .btn-ghost:hover { background: var(--link-soft); border-color: var(--link-hover); color: var(--link-hover); }
@@ -318,16 +316,15 @@ pre, code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break
   color: var(--text);
 }
 .card h3,
-.post-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.post-card :is(h2, h3) { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
 .card p,
 .post-card p { margin: 0; color: var(--text-soft); }
 
 .post-card { display: flex; flex-direction: column; align-items: flex-start; }
 .post-card:hover { border-color: var(--link); }
-.post-card p { max-width: 70ch; }
 .post-card .read { margin-top: auto; padding-top: 14px; }
-.post-list { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
-.post-list .post-card h3 { font-size: 22px; }
+.post-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 960px) { .post-list { grid-template-columns: 1fr; gap: 16px; } }
 .post-meta {
   display: flex;
   flex-wrap: wrap;
@@ -391,7 +388,7 @@ footer {
   grid-template-columns: minmax(0, 1fr) 380px;
   align-items: center;
   gap: clamp(32px, 7vw, 104px);
-  padding-block: clamp(56px, 7vw, 104px) clamp(40px, 5vw, 72px);
+  padding-block: clamp(56px, 5.25vw, 78px) clamp(40px, 3.75vw, 54px);
 }
 .hero h1 {
   margin: 0 0 20px;
@@ -413,7 +410,7 @@ footer {
 }
 .hero-photo img { position: absolute; top: -1%; left: -17%; width: 135%; max-width: none; height: auto; }
 
-.home-section { padding-block: clamp(32px, 4vw, 52px); }
+.home-section { padding-block: clamp(32px, 3vw, 39px); }
 .home-section .page-head { margin-bottom: 28px; }
 .home-section > .more { margin-top: 28px; }
 
@@ -444,12 +441,13 @@ footer {
   font-weight: 600;
 }
 
-.tool-wide { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; grid-column: 1 / -1; }
-.tool-wide p { max-width: 66ch; }
-.tool-wide-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.tool-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.tool-pair .card { display: flex; flex-direction: column; align-items: flex-start; }
+.tool-pair p { text-wrap: pretty; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: auto; padding-top: 24px; }
 .more-row { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 28px; }
 
-.closing { padding-block: clamp(32px, 4vw, 52px) clamp(56px, 7vw, 96px); }
+.closing { padding-block: clamp(32px, 3vw, 39px) clamp(56px, 5.25vw, 72px); }
 .closing .card { display: grid; justify-items: center; gap: 28px; padding: clamp(36px, 5vw, 64px) clamp(22px, 4vw, 56px); text-align: center; }
 .closing h2 { margin: 0; font-size: clamp(23px, 2.2vw, 29px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
 
@@ -462,25 +460,24 @@ footer {
   .steps li { display: grid; grid-template-columns: 40px 1fr; column-gap: 20px; padding: 24px 0; }
   .steps li::before { grid-row: 1 / span 2; }
   .steps li + li { border-top: 1px solid var(--border); border-left: none; }
-  .tool-wide { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 640px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 36px 32px; }
   .hero-photo { order: -1; width: 112px; border-radius: 20px; }
   .grid-3 { grid-template-columns: 1fr; gap: 16px; }
+  .tool-pair { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
   .cert-list { margin-top: 16px; }
   .cert-list ul { grid-template-columns: 1fr; }
   .steps { padding: 6px 22px; }
 }
 
 /* === Articles === */
-/* A white reading area on the page colour. Text lines hold about 70 characters.
-   Code blocks use the full 760px, so that sample output keeps its columns. */
+/* A white reading area on the page colour. Text and code blocks share one 632px column:
+   a line of text holds about 73 characters, a line of code 76. */
 .article {
-  --text-width: 584px;
   --sheet-pad: clamp(28px, 5vw, 64px);
   width: 100%;
-  max-width: calc(760px + 2 * var(--sheet-pad) + 2px);
+  max-width: calc(632px + 2 * var(--sheet-pad) + 2px);
   margin-inline: auto;
   padding: clamp(28px, 4.5vw, 56px) var(--sheet-pad);
   border: 1px solid var(--border);
@@ -500,7 +497,7 @@ footer {
 .article h3 { margin: 32px 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
 .article p,
 .article ul,
-.article ol { max-width: var(--text-width); margin: 0 0 18px; font-size: 18px; line-height: 1.6; }
+.article ol { margin: 0 0 18px; font-size: 18px; line-height: 1.6; }
 .article .lede { margin-bottom: 40px; font-size: 20px; line-height: 1.6; color: var(--text-soft); }
 .article ul { padding-left: 1.3em; list-style: disc; }
 .article ol { padding-left: 1.5em; list-style: decimal; }
@@ -516,7 +513,8 @@ footer {
 .article a:not(.btn):hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 
 .article .post-meta { margin-bottom: 16px; }
-.article .post-meta .back { flex-basis: 100%; margin-bottom: 10px; }
+.article .post-meta :is(.back, .author) { flex-basis: 100%; }
+.article .post-meta .back { margin-bottom: 10px; }
 
 /* Code in a sentence: same colour as the text, on a light grey background. */
 .article :not(pre) > code {
@@ -526,11 +524,13 @@ footer {
   color: inherit;
   font-size: .875em;
   font-weight: 350;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 .article :is(h1, h2, h3, strong) code { font-weight: inherit; }
-@media (min-width: 601px) { .article :not(pre) > code { white-space: nowrap; } }
+/* It stays in one piece. Names too long for a small phone (.long) may break up to 768px, and two web addresses (.address) at any width. */
+.article :not(pre) > code:not(.address) { white-space: nowrap; }
+@media (max-width: 768px) { .article :not(pre) > code.long { white-space: normal; } }
+/* The layout script puts parameters and cmdlets in .name: they move to the next line in one piece. */
+.article code.long .name { display: inline-block; max-width: calc(100% - .7em); }
 
 /* Code blocks: a header line (.code-label) that joins the block under it.
    The layout script adds the copy button to the header of command blocks. */
@@ -540,7 +540,7 @@ footer {
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  padding: 6px 7px 6px 16px;
+  padding: 6px 7px 6px 14px;
   border: 1px solid var(--border);
   border-radius: 12px 12px 0 0;
   background: var(--tint-2);
@@ -550,7 +550,7 @@ footer {
 }
 pre {
   margin: 0 0 24px;
-  padding: 14px 16px;
+  padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--tint);
@@ -560,6 +560,16 @@ pre {
   line-height: 1.6;
 }
 .code-label + pre { border-top: none; border-radius: 0 0 12px 12px; }
+@media (min-width: 641px) { .article pre { font-size: 13.5px; } }
+/* Output in columns keeps them: on phones it scrolls sideways, a wide table does so everywhere. */
+.wide-output,
+.wide-output code { white-space: pre; word-break: normal; }
+@media (max-width: 768px) {
+  .scroll-output,
+  .scroll-output code { white-space: pre; word-break: normal; }
+}
+/* A note that belongs to the block under it */
+.article .block-note { margin-bottom: 8px; }
 .copy-btn {
   display: inline-flex;
   align-items: center;
@@ -590,13 +600,24 @@ pre {
   border-radius: var(--radius);
   background: var(--tint);
 }
-/* Same box width as the code blocks, same line length as the text around it. */
-.article .callout { padding-right: max(20px, calc(100% - var(--text-width) - 26px)); }
+.article .callout { font-size: 18px; }
 .callout.warn { border-color: var(--warn); }
 .callout strong { font-weight: 600; }
 .callout p { margin: 0 0 16px; }
 .callout > p:last-child { margin-bottom: 0; }
 .callout .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* A table that is wider than the column scrolls inside its frame. */
+.table-scroll { overflow-x: auto; margin: 0 0 24px; border: 1px solid var(--border); border-radius: 12px; }
+.test-matrix { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.test-matrix :is(th, td) { padding: 11px 6px; text-align: left; }
+.test-matrix :is(th, td):first-child { padding-left: 14px; }
+.test-matrix :is(th, td):last-child { padding-right: 14px; }
+.test-matrix th { background: var(--tint-2); color: var(--text-soft); font-weight: 600; vertical-align: bottom; }
+.test-matrix td { border-top: 1px solid var(--border); white-space: nowrap; }
+.test-matrix .pass { color: var(--good); font-weight: 600; }
+.test-matrix .fail { color: var(--red); font-weight: 600; }
+.test-matrix .none { color: var(--text-mute); }
 
 .post-foot {
   display: flex;
@@ -631,12 +652,8 @@ pre {
 
 /* The photo on the About page */
 .hero-headshot { display: block; width: 88px; height: 88px; border: 1px solid var(--border); border-radius: 50%; object-fit: cover; }
-/* === Pages that still have their older styles === */
 
-/* Status words inside the code blocks of older posts */
-.article pre .m { color: var(--fg-mute); }
-.article pre .ok { color: var(--good); }
-.article pre .w { color: var(--warn); }
+/* === Pages that still have their older styles === */
 
 /* === What I Do page styles (ported from aroramsp-website/whatido.html inline <style>) === */
 .layout-2col {
@@ -839,48 +856,10 @@ pre {
 .toolkit-aside .consult-box p:last-child {
   color: var(--fg-mute); font-size: 11.5px; margin: 0;
 }
-.toolkit-aside .download-pdf { margin-top: 18px; }
 .toolkit-aside .download-note,
 .toolkit-aside .buy-note {
   margin: 8px 0 0; font-size: 11.5px; color: var(--fg-mute);
   text-align: center; line-height: 1.5;
-}
-
-/* Test matrix table (used by powershell-auth-clash post) */
-.table-scroll { overflow-x: auto; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); }
-.test-matrix {
-  width: 100%; min-width: 720px;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.test-matrix thead th {
-  font-family: var(--mono); font-size: 10.5px;
-  color: var(--fg-mute); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .04em;
-  text-align: left; padding: 12px 12px;
-  border-bottom: 1px solid var(--line-2);
-  background: var(--bg-2);
-}
-.test-matrix tbody td {
-  padding: 10px 12px; vertical-align: middle;
-  border-bottom: 1px solid var(--line);
-  color: var(--fg-dim);
-}
-.test-matrix tbody tr:last-child td { border-bottom: none; }
-.test-matrix tbody tr:hover td { background: var(--bg-2); }
-.test-matrix td.num {
-  font-family: var(--mono); color: var(--fg-mute); width: 36px;
-}
-.test-matrix td.shell, .test-matrix td.order, .test-matrix td.auth {
-  font-family: var(--mono); font-size: 12px;
-}
-.test-matrix td.pass { color: var(--good); font-weight: 600; }
-.test-matrix td.fail { color: var(--red); font-weight: 600; }
-.test-matrix td.na { color: var(--fg-mute); }
-.test-matrix td.unk { color: var(--fg-mute); font-style: italic; }
-.test-matrix td.result {
-  font-family: var(--mono); font-size: 12px;
-  letter-spacing: .04em;
 }
 
 /* === About page styles === */

@@ -58,20 +58,16 @@ import { expYearsPlus } from '../../consts';
 
   <section class="page wrap">
     <article class="article">
-      <div class="post-meta reveal">
-        <a href="/blog">&larr; all posts</a>
-        <span class="dot"></span>
-        <span class="post-author">
-          By <a href="/about" rel="author">Himanshu Arora</a>
-          &nbsp;&middot;&nbsp;{expYearsPlus} yrs Microsoft ecosystem
-          &nbsp;&middot;&nbsp;<a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
-          &nbsp;&middot;&nbsp;<a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
-          &nbsp;&middot;&nbsp;
+      <div class="post-meta">
+        <a href="/blog/" class="back">← All posts</a>
+        <span class="author">
+          By <a href="/about/" rel="author">Himanshu Arora</a>
+          · {expYearsPlus} yrs Microsoft ecosystem
+          · <a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
+          · <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
         </span>
         <span>2026-04-25</span>
-        <span class="dot"></span>
-        <span class="tag">laps &middot; entra hybrid &middot; intune</span>
-        <span class="dot"></span>
+        <span class="tag">LAPS · Entra hybrid · Intune</span>
         <span>12 min read</span>
       </div>
 
@@ -85,7 +81,7 @@ import { expYearsPlus } from '../../consts';
         itself. Then you wait 15 hours and do nothing. Here is the full chain.
       </p>
 
-      <h2>why this matters</h2>
+      <h2>Why this matters</h2>
       <p>
         Hybrid Entra registration is a two-stage process. Most engineers only ever see
         Stage 1.
@@ -115,15 +111,16 @@ import { expYearsPlus } from '../../consts';
         asks why the recovery portal has no entry for that machine.
       </p>
 
-      <h2>what the broken state actually looks like</h2>
+      <h2>What the broken state actually looks like</h2>
       <p>
         On the device, <code>dsregcmd /status</code> tells you the truth in three lines:
       </p>
-      <div class="code-label">// output (dsregcmd /status excerpt)</div>
-      <pre><code><span class="m">  AzureAdJoined    : YES</span>
-<span class="m">  DomainJoined     : YES</span>
-<span class="w">  DeviceAuthStatus : FAILED. Device is either disabled or deleted</span>
-<span class="ok">  KeySignTest      : PASSED</span></code></pre>
+      <p class="block-note"><code>dsregcmd /status</code> excerpt</p>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  AzureAdJoined    : YES
+  DomainJoined     : YES
+  DeviceAuthStatus : FAILED. Device is either disabled or deleted
+  KeySignTest      : PASSED</code></pre>
       <p>
         <strong>What this means line by line:</strong>
       </p>
@@ -136,10 +133,11 @@ import { expYearsPlus } from '../../consts';
       <p>
         Look in the LAPS event log for the matching rejection message. It usually reads:
       </p>
-      <div class="code-label">// output (LAPS event log excerpt)</div>
-      <pre><code><span class="w">  Server ErrorSubCode : error_missing_device</span>
-<span class="w">  Https Status        : 400</span>
-<span class="w">  Server Message      : The device object by the given id is not found.</span></code></pre>
+      <p class="block-note">LAPS event log excerpt</p>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  Server ErrorSubCode : error_missing_device
+  Https Status        : 400
+  Server Message      : The device object by the given id is not found.</code></pre>
       <p>
         <strong>What this means in plain English:</strong> the device id <em>does</em>
         exist in Entra. The portal will happily show it. But the cryptographic keys the
@@ -148,23 +146,23 @@ import { expYearsPlus } from '../../consts';
         registration. As far as Entra is concerned, this device is a stranger.
       </p>
 
-      <h2>the diagnostic signal</h2>
+      <h2>The diagnostic signal</h2>
       <p>
         There is exactly one field that confirms this state, and the Entra portal does not
         display it. You have to query Microsoft Graph beta:
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">$u = "https://graph.microsoft.com/beta/devices/$objectId" + `</span>
-<span class="c">     "?`$select=displayName,trustType,registrationDateTime," + `</span>
-<span class="c">     "alternativeSecurityIds,accountEnabled,createdDateTime"</span>
-<span class="c">Invoke-MgGraphRequest -Method GET -Uri $u</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  displayName            : CORP-PC-001</span>
-<span class="m">  trustType              : ServerAd</span>
-<span class="m">  createdDateTime        : 4/15/2026 10:29:34 AM</span>
-<span class="w">  registrationDateTime   : (empty)</span>
-<span class="w">  alternativeSecurityIds : (empty)</span>
-<span class="m">  accountEnabled         : True</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>$u = "https://graph.microsoft.com/beta/devices/$objectId" + `
+     "?`$select=displayName,trustType,registrationDateTime," + `
+     "alternativeSecurityIds,accountEnabled,createdDateTime"
+Invoke-MgGraphRequest -Method GET -Uri $u</code></pre>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  displayName            : CORP-PC-001
+  trustType              : ServerAd
+  createdDateTime        : 4/15/2026 10:29:34 AM
+  registrationDateTime   : (empty)
+  alternativeSecurityIds : (empty)
+  accountEnabled         : True</code></pre>
       <p>
         Two empty fields. Object enabled, trust type correct, created recently, but never
         registered and no security identifiers. Compare against a healthy hybrid device:
@@ -172,7 +170,7 @@ import { expYearsPlus } from '../../consts';
         have seen it twice.
       </p>
 
-      <h2>before you touch anything</h2>
+      <h2>Before you touch anything</h2>
       <ul>
         <li><strong>Confirm the device is on a supported Windows 11 build.</strong> 23H2 (<code>10.0.22631</code>) at minimum. 24H2 (<code>10.0.26100</code>) for full Automatic Account Management. Pre-production builds are not LAPS-eligible.</li>
         <li><strong>Confirm the AD computer object is healthy.</strong> Right OU, <code>userCertificate</code> populated, member of the MDM enrolment GPO security group. If it is in <code>CN=Computers</code>, AADC may not be syncing it at all.</li>
@@ -180,39 +178,39 @@ import { expYearsPlus } from '../../consts';
         <li><strong>Have local admin on the affected device</strong>, ideally during a maintenance window. The procedure requires two restarts.</li>
       </ul>
 
-      <h2>step 1 &middot; find the broken devices via Graph</h2>
+      <h2>Step 1 &middot; Find the broken devices via Graph</h2>
       <p>
         Pull all Entra devices with pagination, then for each device-in-scope check
         <code>registrationDateTime</code> and <code>alternativeSecurityIds</code>. The
         beta endpoint surfaces both. The v1.0 endpoint does not surface
         <code>alternativeSecurityIds</code> at all.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">$all = @()</span>
-<span class="c">$u = "https://graph.microsoft.com/v1.0/devices"</span>
-<span class="c">do &#123;</span>
-<span class="c">    $r = Invoke-MgGraphRequest -Method GET -Uri $u</span>
-<span class="c">    $all += $r.value</span>
-<span class="c">    $u = $r.'@odata.nextLink'</span>
-<span class="c">&#125; while ($u)</span>
-<span class="c">$all.Count</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="ok">  2676</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>$all = @()
+$u = "https://graph.microsoft.com/v1.0/devices"
+do &#123;
+    $r = Invoke-MgGraphRequest -Method GET -Uri $u
+    $all += $r.value
+    $u = $r.'@odata.nextLink'
+&#125; while ($u)
+$all.Count</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  2676</code></pre>
       <p>
         Then for each device name on the broken list, get the detail and inspect:
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">$targets = @("CORP-PC-001","CORP-PC-002","CORP-PC-003","CORP-PC-004","CORP-PC-005")</span>
-<span class="c">$matching = $all | Where-Object &#123; $_['displayName'] -in $targets &#125;</span>
-<span class="c">foreach ($d in $matching) &#123; Get-EntraDeviceDetail -ObjectId $d['id'] &#125;</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  Name         TrustType  Registered    HasAltSec  Enabled</span>
-<span class="m">  ----         ---------  ----------    ---------  -------</span>
-<span class="w">  CORP-PC-001  ServerAd   NO-PENDING    NO         True</span>
-<span class="w">  CORP-PC-002  ServerAd   NO-PENDING    NO         True</span>
-<span class="w">  CORP-PC-003  ServerAd   NO-PENDING    NO         True</span>
-<span class="w">  CORP-PC-004  ServerAd   NO-PENDING    NO         True</span>
-<span class="w">  CORP-PC-005  ServerAd   NO-PENDING    NO         True</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>$targets = @("CORP-PC-001",<wbr>"CORP-PC-002",<wbr>"CORP-PC-003",<wbr>"CORP-PC-004",<wbr>"CORP-PC-005")
+$matching = $all | Where-Object &#123; $_['displayName'] -in $targets &#125;
+foreach ($d in $matching) &#123; Get-EntraDeviceDetail -ObjectId $d['id'] &#125;</code></pre>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  Name         TrustType  Registered    HasAltSec  Enabled
+  ----         ---------  ----------    ---------  -------
+  CORP-PC-001  ServerAd   NO-PENDING    NO         True
+  CORP-PC-002  ServerAd   NO-PENDING    NO         True
+  CORP-PC-003  ServerAd   NO-PENDING    NO         True
+  CORP-PC-004  ServerAd   NO-PENDING    NO         True
+  CORP-PC-005  ServerAd   NO-PENDING    NO         True</code></pre>
       <p>
         Five devices, identical signature. The remediation is the same for all of them.
       </p>
@@ -225,7 +223,7 @@ import { expYearsPlus } from '../../consts';
         else.
       </div>
 
-      <h2>step 2 &middot; the two-restart fix on the device</h2>
+      <h2>Step 2 &middot; The <span class="whitespace-nowrap">two-restart</span> fix on the device</h2>
       <p>
         The fix is to wipe the local registration state and force the
         <code>Automatic-Device-Join</code> task to start from scratch.
@@ -242,23 +240,25 @@ import { expYearsPlus } from '../../consts';
         first ends the session that was using the broken state, the second lets the
         background <code>Automatic-Device-Join</code> task start fresh.
       </p>
-      <div class="code-label">// run this (as local administrator)</div>
-      <pre><code><span class="c">dsregcmd /leave</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  Successfully left.</span></code></pre>
+      <p class="block-note">As local administrator</p>
+      <div class="code-label">PowerShell</div>
+      <pre><code>dsregcmd /leave</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  Successfully left.</code></pre>
       <p>
         Restart the device. Sign in normally. Then run:
       </p>
-      <div class="code-label">// run this (as local administrator)</div>
-      <pre><code><span class="c">dsregcmd /join</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  Computer is pre-joined to Azure AD.</span>
-<span class="m">  Join completed: 0x00000000</span></code></pre>
+      <p class="block-note">As local administrator</p>
+      <div class="code-label">PowerShell</div>
+      <pre><code>dsregcmd /join</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  Computer is pre-joined to Azure AD.
+  Join completed: 0x00000000</code></pre>
       <p>
         Restart the device one more time. Done.
       </p>
 
-      <h2>step 3 &middot; do nothing for 15 to 24 hours</h2>
+      <h2>Step 3 &middot; Do nothing for 15 to 24 hours</h2>
       <p>
         This is the bit that catches people out. After the second restart,
         <code>dsregcmd /status</code> will show <code>AzureAdJoined: NO</code>. The error
@@ -272,10 +272,12 @@ import { expYearsPlus } from '../../consts';
         Re-running <code>dsregcmd /leave + /join</code> resets that retry clock and
         delays recovery.
       </p>
-      <div class="code-label">// run this (immediately after /join + restart, on the device)</div>
-      <pre><code><span class="c">dsregcmd /status</span></code></pre>
-      <div class="code-label">// output (this is normal, walk away)</div>
-      <pre><code><span class="w">  AzureAdJoined : NO</span></code></pre>
+      <p class="block-note">Immediately after <code>/join</code> + restart, on the device</p>
+      <div class="code-label">PowerShell</div>
+      <pre><code>dsregcmd /status</code></pre>
+      <p class="block-note">This is normal, walk away</p>
+      <div class="code-label">Output</div>
+      <pre><code>  AzureAdJoined : NO</code></pre>
 
       <div class="callout warn">
         <strong>Do not re-run the procedure.</strong> Every time you re-run leave plus
@@ -284,35 +286,35 @@ import { expYearsPlus } from '../../consts';
         uninterrupted time to complete.
       </div>
 
-      <h2>step 4 &middot; verify the next morning</h2>
+      <h2>Step 4 &middot; Verify the next morning</h2>
       <p>
         From the admin workstation, against Graph, check whether the device is now
         escrowing. The device name appearing in the escrow list with a recent
         <code>lastBackupDateTime</code> is the only proof you need.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">$response = Invoke-MgGraphRequest -Method GET `</span>
-<span class="c">    -Uri "https://graph.microsoft.com/v1.0/directory/deviceLocalCredentials"</span>
-<span class="c">$response.value | Where-Object &#123; $_['deviceName'] -eq 'CORP-PC-001' &#125;</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  deviceName        : CORP-PC-001</span>
-<span class="ok">  lastBackupDateTime: 4/22/2026 1:10:23 AM</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>$response = Invoke-MgGraphRequest -Method GET `
+    -Uri "https://graph.microsoft.com/v1.0/directory/deviceLocalCredentials"
+$response.value | Where-Object &#123; $_['deviceName'] -eq 'CORP-PC-001' &#125;</code></pre>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  deviceName        : CORP-PC-001
+  lastBackupDateTime: 4/22/2026 1:10:23 AM</code></pre>
       <p>
         Confirmed. The Entra portal will also now show the device as hybrid joined with a
         populated <code>registrationDateTime</code>. Same diagnostic query as step 1, but
         the two empty fields are now populated.
       </p>
 
-      <h2>common gotchas</h2>
+      <h2>Common gotchas</h2>
       <ul>
         <li><strong>You re-ran the leave-join sequence because it "did not work".</strong> Already covered above, worth saying again here. <strong>Why it matters:</strong> every re-run resets the background retry clock. <strong>Fix:</strong> run the procedure once, then leave it alone. Verify 15 to 24 hours later. A fix that should take 15 hours ends up taking three days when you keep retrying.</li>
         <li><strong>Multiple Entra objects share the same display name.</strong> Usually an old <code>Workplace</code> (BYOD-style) or pure <code>AzureAd</code> (cloud-only) registration coexisting with the correct <code>ServerAd</code> (hybrid) one. <strong>Why it matters:</strong> the leave-join sequence will not help while stale objects exist; they keep blocking registration. <strong>Fix:</strong> identify duplicates first using a duplicate detection script, delete the stale ones in the Entra portal, then run the leave-join sequence.</li>
         <li><strong>Your "all devices" pull returns ~100 results.</strong> <strong>Why it happens:</strong> you forgot <code>@odata.nextLink</code>. <strong>Fix:</strong> follow the pagination link in a loop until it stops returning. Anything you build on a partial result is unreliable.</li>
         <li><strong>You trust the Entra portal more than it deserves.</strong> The portal shows the device object whether or not it is properly registered. <strong>Why it matters:</strong> the portal cannot tell you that the device cannot authenticate. <strong>Fix:</strong> check <code>alternativeSecurityIds</code> via the Graph beta endpoint as shown in Step 1. That is the only field that confirms registration is complete.</li>
-        <li><strong>Connect-MgGraph prompts you for credentials twice.</strong> <strong>Why it happens:</strong> WAM (Web Account Manager) is enabled by default on PowerShell 5.1 and adds an extra prompt step. <strong>Fix:</strong> run <code>Set-MgGraphOption -DisableLoginByWAM $true</code> once, then <code>Connect-MgGraph</code> at session start with every scope you will need.</li>
+        <li><strong>Connect-MgGraph prompts you for credentials twice.</strong> <strong>Why it happens:</strong> WAM (Web Account Manager) is enabled by default on PowerShell 5.1 and adds an extra prompt step. <strong>Fix:</strong> run <code class="long">Set-MgGraphOption -DisableLoginByWAM $true</code> once, then <code>Connect-MgGraph</code> at session start with every scope you will need.</li>
       </ul>
 
-      <h2>when not to use this fix</h2>
+      <h2>When not to use this fix</h2>
       <p>
         The leave-join procedure only fixes broken registration. Use a different approach if
         any of these apply:
@@ -324,7 +326,7 @@ import { expYearsPlus } from '../../consts';
         <li><strong>No devices in the tenant are escrowing at all.</strong> Tenant-level toggle problem. <strong>Fix:</strong> in the Entra portal, go to <strong>Devices &gt; Device settings</strong> and turn on "Local administrator password solution (LAPS)". That is a one-click fix; no device-side work will help until that toggle is on.</li>
       </ul>
 
-      <h2>error messages and what they mean</h2>
+      <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
           <h3>DeviceAuthStatus: FAILED. Device is either disabled or deleted</h3>
@@ -336,24 +338,24 @@ import { expYearsPlus } from '../../consts';
         </div>
         <div class="troubleshoot-item">
           <h3>alternativeSecurityIds is empty on the Entra device object</h3>
-          <p>This field is not visible in the Entra portal UI. You can only read it via the Graph beta endpoint: <code>https://graph.microsoft.com/beta/devices/$objectId</code>. An empty <code>alternativeSecurityIds</code> array means Stage 2 of hybrid join never completed. The device cannot authenticate to Entra and cannot escrow LAPS passwords until this is fixed.</p>
+          <p>This field is not visible in the Entra portal UI. You can only read it via the Graph beta endpoint: <code class="long">https://graph.microsoft.com/beta/devices/$objectId</code>. An empty <code>alternativeSecurityIds</code> array means Stage 2 of hybrid join never completed. The device cannot authenticate to Entra and cannot escrow LAPS passwords until this is fixed.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>AzureAdJoined: NO immediately after dsregcmd /join</h3>
-          <p>This is expected and normal after the leave-join procedure. The Automatic-Device-Join scheduled task needs to run and Entra Connect needs to sync before the join completes. Do not re-run the repair procedure during this window. Wait 15 to 24 hours and then verify using <code>dsregcmd /status</code> and the Graph diagnostic script.</p>
+          <p>This is expected and normal after the leave-join procedure. The <span class="whitespace-nowrap">Automatic-Device-Join</span> scheduled task needs to run and Entra Connect needs to sync before the join completes. Do not re-run the repair procedure during this window. Wait 15 to 24 hours and then verify using <code>dsregcmd /status</code> and the Graph diagnostic script.</p>
         </div>
       </div>
 
       <div class="callout">
-        <p>Hybrid Entra is full of these "everything looks fine, nothing works" failure modes. The diagnostic toolset for this specific one is sanitized and ready to run. If you would rather hand the diagnostic and remediation to someone who has done it on a live tenant, <a href="/contact">book a 30-minute call</a> and we can talk through the right approach for your environment.</p>
+        <p>Hybrid Entra is full of these "everything looks fine, nothing works" failure modes. The diagnostic toolset for this specific one is sanitized and ready to run. If you would rather hand the diagnostic and remediation to someone who has done it on a live tenant, <a href="/contact/">book a 30-minute call</a> and we can talk through the right approach for your environment.</p>
         <div class="btn-row">
-          <a href="https://github.com/hiaror/intune-laps-hybrid-registration-fix" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
-          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+          <a href="https://github.com/hiaror/intune-laps-hybrid-registration-fix" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/contact/" class="btn btn-work">Work with me</a>
         </div>
       </div>
 
-      <div class="post-foot reveal">
-        <a href="/blog">&larr; all posts</a>
+      <div class="post-foot">
+        <a href="/blog/">← All posts</a>
         <span>Himanshu Arora · AroraMSP</span>
       </div>
     </article>

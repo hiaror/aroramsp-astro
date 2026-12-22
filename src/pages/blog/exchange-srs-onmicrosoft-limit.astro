@@ -59,9 +59,7 @@ import { expYearsPlus } from '../../consts';
           · {expYearsPlus} yrs Microsoft ecosystem
         </span>
         <span>2026-12-22</span>
-        <span class="dot"></span>
         <span class="tag">Exchange Online · Mail flow</span>
-        <span class="dot"></span>
         <span>9 min read</span>
       </div>
 
@@ -246,11 +244,3 @@ Get-MgDomain | Format-Table Id, AuthenticationType, IsVerified, IsDefault, IsIni
     </article>
   </section>
 </Layout>
-
-<style>
-  /* Output keeps its columns on phones and scrolls sideways. */
-  @media (max-width: 768px) {
-    .scroll-output,
-    .scroll-output code { white-space: pre; word-break: normal; }
-  }
-</style>

@@ -58,20 +58,16 @@ import { expYearsPlus } from '../../consts';
 
   <section class="page wrap">
     <article class="article">
-      <div class="post-meta reveal">
-        <a href="/blog">← all posts</a>
-        <span class="dot"></span>
-        <span class="post-author">
-          By <a href="/about" rel="author">Himanshu Arora</a>
-          &nbsp;&middot;&nbsp;{expYearsPlus} yrs Microsoft ecosystem
-          &nbsp;&middot;&nbsp;<a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
-          &nbsp;&middot;&nbsp;<a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
-          &nbsp;&middot;&nbsp;
+      <div class="post-meta">
+        <a href="/blog/" class="back">← All posts</a>
+        <span class="author">
+          By <a href="/about/" rel="author">Himanshu Arora</a>
+          · {expYearsPlus} yrs Microsoft ecosystem
+          · <a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
+          · <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
         </span>
         <span>2026-05-07</span>
-        <span class="dot"></span>
-        <span class="tag">windows · endpoint</span>
-        <span class="dot"></span>
+        <span class="tag">Windows · Endpoint</span>
         <span>11 min read</span>
       </div>
 
@@ -86,7 +82,7 @@ import { expYearsPlus } from '../../consts';
         machine to actually boot afterwards.
       </p>
 
-      <h2>why this matters</h2>
+      <h2>Why this matters</h2>
       <p>
         Windows 11 has three minimum requirements that are not negotiable:
       </p>
@@ -108,29 +104,29 @@ import { expYearsPlus } from '../../consts';
         whole job. No reinstall, no rebuilding the user profile.
       </p>
 
-      <h2>before you touch anything</h2>
+      <h2>Before you touch anything</h2>
       <ul>
         <li><strong>Take a full image backup.</strong> This procedure is reversible in theory and unforgiving in practice.</li>
         <li><strong>Confirm the hardware actually supports UEFI and TPM 2.0.</strong> Run <code>tpm.msc</code> and check the firmware setup. If TPM is "discrete" and disabled, enable it. On Intel, look for PTT; on AMD, fTPM.</li>
         <li><strong>Note the current boot drive layout.</strong> <code>MBR2GPT</code> needs the OS disk to be MBR with at most three primary partitions, the system partition active, and no dynamic disk.</li>
-        <li><strong>Suspend BitLocker first.</strong> Conversion will trip the recovery prompt on next boot otherwise. <code>manage-bde -protectors -disable C: -RebootCount 2</code> buys you two reboots.</li>
+        <li><strong>Suspend BitLocker first.</strong> Conversion will trip the recovery prompt on next boot otherwise. <code class="long">manage-bde -protectors -disable C: -RebootCount 2</code> buys you two reboots.</li>
       </ul>
 
-      <h2>step 1 · validate the disk</h2>
+      <h2>Step 1 · Validate the disk</h2>
       <p>
         Open an elevated PowerShell. <code>MBR2GPT</code> ships in-box; you don't need to download
         anything. The validate flag is read-only and will tell you exactly why a disk isn't
         eligible.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">mbr2gpt /validate /allowFullOS</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  MBR2GPT: Attempting to validate disk 0</span>
-<span class="m">  MBR2GPT: Retrieving layout of disk</span>
-<span class="m">  MBR2GPT: Validating layout, disk sector size is: 512 bytes</span>
-<span class="ok">  MBR2GPT: Validation completed successfully</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>mbr2gpt /validate /allowFullOS</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  MBR2GPT: Attempting to validate disk 0
+  MBR2GPT: Retrieving layout of disk
+  MBR2GPT: Validating layout, disk sector size is: 512 bytes
+  MBR2GPT: Validation completed successfully</code></pre>
       <p>
-        If you see <code>Disk layout validation failed</code>, three causes account for
+        If you see <code class="long">Disk layout validation failed</code>, three causes account for
         almost all failures. None of them needs a wipe and reinstall.
       </p>
       <ul>
@@ -139,29 +135,29 @@ import { expYearsPlus } from '../../consts';
         <li><strong>Cause: the system reserved partition is missing.</strong> Rare, mostly happens on PCs built from custom images. <strong>Fix:</strong> re-create it with <code>bcdboot</code>, or take the image-and-restore route to a fresh layout.</li>
       </ul>
 
-      <h2>step 2 · convert MBR to GPT</h2>
+      <h2>Step 2 · Convert MBR to GPT</h2>
       <p>
         Same command, swap <code>/validate</code> for <code>/convert</code>. The tool shrinks
         the existing system partition, carves out a 100 MB EFI System Partition, drops a
         UEFI boot loader into it, and rewrites the partition table. It takes under a minute
         on SSD and the OS keeps running.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">mbr2gpt /convert /allowFullOS</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  MBR2GPT will now attempt to convert disk 0</span>
-<span class="m">  Creating the EFI system partition</span>
-<span class="m">  Installing the new boot files</span>
-<span class="m">  Performing the layout conversion</span>
-<span class="m">  Migrating default boot entry</span>
-<span class="ok">  Conversion completed successfully</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>mbr2gpt /convert /allowFullOS</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  MBR2GPT will now attempt to convert disk 0
+  Creating the EFI system partition
+  Installing the new boot files
+  Performing the layout conversion
+  Migrating default boot entry
+  Conversion completed successfully</code></pre>
       <div class="callout warn">
         <strong>Don't reboot yet.</strong> The disk is now GPT, but the firmware is still in
         Legacy mode. If you reboot before flipping the firmware, the box will sit at a black
         screen looking for an MBR boot sector that no longer exists.
       </div>
 
-      <h2>step 3 · flip the firmware</h2>
+      <h2>Step 3 · Flip the firmware</h2>
       <p>
         Reboot into the firmware setup (usually <code>F2</code>, <code>F10</code>, <code>Del</code>,
         or hold Shift while clicking Restart and choose UEFI Firmware Settings). What you're
@@ -177,19 +173,19 @@ import { expYearsPlus } from '../../consts';
         if you used <code>-RebootCount 2</code>, and the upgrade gates are now open.
       </p>
 
-      <h2>step 4 · verify before you upgrade</h2>
+      <h2>Step 4 · Verify before you upgrade</h2>
       <p>
         Two quick checks confirm the conversion stuck:
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">Confirm-SecureBootUEFI</span>
-<span class="c">Get-Disk | Select Number, FriendlyName, PartitionStyle</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="ok">  True</span>
+      <div class="code-label">PowerShell</div>
+      <pre><code>Confirm-SecureBootUEFI
+Get-Disk | Select Number, FriendlyName, PartitionStyle</code></pre>
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>  True
 
-<span class="m">  Number  FriendlyName                  PartitionStyle</span>
-<span class="m">  ------  ------------                  --------------</span>
-<span class="ok">  0       Samsung SSD 870 EVO 500GB     GPT</span></code></pre>
+  Number  FriendlyName                  PartitionStyle
+  ------  ------------                  --------------
+  0       Samsung SSD 870 EVO 500GB     GPT</code></pre>
       <p>
         If both come back clean, run the PC Health Check app once. It should now report the
         machine eligible for Windows 11. If it still complains about the CPU, that's a
@@ -197,7 +193,7 @@ import { expYearsPlus } from '../../consts';
         the supported list.
       </p>
 
-      <h2>step 5 · upgrade to 25H2</h2>
+      <h2>Step 5 · Upgrade to 25H2</h2>
       <p>
         Windows 11 25H2 ships as a small <strong>enablement package</strong> layered on top
         of 24H2. In plain terms: 24H2 and 25H2 share the same underlying code. The 25H2
@@ -205,13 +201,13 @@ import { expYearsPlus } from '../../consts';
         current 24H2 build, the upgrade takes minutes instead of an hour.
       </p>
       <ol>
-        <li>Patch fully on the existing OS first. <code>Settings → Windows Update → Check for updates</code>, install everything, reboot.</li>
+        <li>Patch fully on the existing OS first. <code class="long">Settings → Windows Update → Check for updates</code>, install everything, reboot.</li>
         <li>If the device is on Windows 10, run the <strong>Installation Assistant</strong> or mount the 25H2 ISO and run <code>setup.exe</code> with <code>/Compat IgnoreWarning</code> only if you've already validated the hardware.</li>
         <li>If the device is already on Windows 11 24H2, <code>Settings → Windows Update</code> will offer 25H2 as an enablement package. One reboot.</li>
-        <li>After the upgrade, re-enable BitLocker if it didn't resume itself: <code>manage-bde -protectors -enable C:</code>.</li>
+        <li>After the upgrade, re-enable BitLocker if it didn't resume itself: <code class="long">manage-bde -protectors -enable C:</code>.</li>
       </ol>
 
-      <h2>common gotchas</h2>
+      <h2>Common gotchas</h2>
       <ul>
         <li><strong>Four primary partitions on a prebuilt PC.</strong> Most OEM images have System, OS, Recovery, and a vendor utility partition. That is one too many for <code>MBR2GPT</code>. <strong>Fix:</strong> delete the vendor utility partition, or the OEM recovery if you have install media to fall back on, before running <code>mbr2gpt</code>.</li>
         <li><strong>Third-party disk encryption.</strong> Symantec PGP, McAfee Drive Encryption, and similar products do not survive a partition table change. <strong>Fix:</strong> fully decrypt the drive first, then convert.</li>
@@ -220,7 +216,7 @@ import { expYearsPlus } from '../../consts';
         <li><strong>Virtual machines on Hyper-V Gen 1 or VMware BIOS firmware.</strong> The firmware type is set when the VM is created and cannot be changed afterwards. <strong>Fix:</strong> rebuild the VM as Hyper-V Gen 2 or VMware EFI. If neither is an option, stay on Windows 10 with Extended Security Updates (ESU) until the VM is retired.</li>
       </ul>
 
-      <h2>when to skip this and just rebuild</h2>
+      <h2>When to skip this and just rebuild</h2>
       <p>
         If the device is older than a 2017 chipset, has a failing disk, or carries seven years
         of accumulated user-installed software cruft, an in-place upgrade is technically
@@ -230,11 +226,11 @@ import { expYearsPlus } from '../../consts';
         preserving and the hardware has plenty of life left.
       </p>
 
-      <h2>error messages and what they mean</h2>
+      <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
           <h3>MBR2GPT: Disk layout validation failed</h3>
-          <p>The disk does not meet the requirements for GPT conversion. Common causes: more than three primary partitions exist on the disk (MBR2GPT requires space for the EFI system partition), the disk has unallocated space in an incompatible location, or the OS partition is not the active partition. Run <code>mbr2gpt /validate /allowFullOS</code> first and read the full output to identify which check failed before attempting conversion.</p>
+          <p>The disk does not meet the requirements for GPT conversion. Common causes: more than three primary partitions exist on the disk (MBR2GPT requires space for the EFI system partition), the disk has unallocated space in an incompatible location, or the OS partition is not the active partition. Run <code class="long">mbr2gpt /validate /allowFullOS</code> first and read the full output to identify which check failed before attempting conversion.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>Secure Boot will not enable after switching from CSM to UEFI in firmware</h3>
@@ -242,24 +238,24 @@ import { expYearsPlus } from '../../consts';
         </div>
         <div class="troubleshoot-item">
           <h3>PC boots to a blank screen or BIOS after switching to UEFI mode</h3>
-          <p>The boot entry was not updated before the firmware switch, or the EFI System Partition was not created correctly during MBR2GPT conversion. Boot from Windows installation media, open a command prompt, and run <code>bcdboot C:\Windows /s S: /f UEFI</code> where S: is the EFI partition. This recreates the boot files for UEFI mode.</p>
+          <p>The boot entry was not updated before the firmware switch, or the EFI System Partition was not created correctly during MBR2GPT conversion. Boot from Windows installation media, open a command prompt, and run <code class="long">bcdboot C:\Windows /s S: /f UEFI</code> where S: is the EFI partition. This recreates the boot files for UEFI mode.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>manage-bde: The drive is locked and cannot be unlocked error before MBR2GPT conversion</h3>
-          <p>BitLocker must be suspended before disk format conversion, not just unlocked. Run <code>manage-bde -protectors -disable C: -RebootCount 2</code> to suspend BitLocker for two reboots. Do not fully decrypt the drive, that takes hours and is not necessary. After conversion and UEFI switch, BitLocker re-enables automatically on the next boot.</p>
+          <p>BitLocker must be suspended before disk format conversion, not just unlocked. Run <code class="long">manage-bde -protectors -disable C: -RebootCount 2</code> to suspend BitLocker for two reboots. Do not fully decrypt the drive, that takes hours and is not necessary. After conversion and UEFI switch, BitLocker re-enables automatically on the next boot.</p>
         </div>
       </div>
 
       <div class="callout">
-        <p>Need this done across a fleet rather than one box at a time? That's most of what I do. <a href="/contact">Book a 30-minute call</a> and we can talk through the right approach for your environment.</p>
+        <p>Need this done across a fleet rather than one box at a time? That's most of what I do. <a href="/contact/">Book a 30-minute call</a> and we can talk through the right approach for your environment.</p>
         <div class="btn-row">
-          <a href="https://github.com/hiaror/windows11-uefi-upgrade-guide" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
-          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+          <a href="https://github.com/hiaror/windows11-uefi-upgrade-guide" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/contact/" class="btn btn-work">Work with me</a>
         </div>
       </div>
 
-      <div class="post-foot reveal">
-        <a href="/blog">← all posts</a>
+      <div class="post-foot">
+        <a href="/blog/">← All posts</a>
         <span>Himanshu Arora · AroraMSP</span>
       </div>
     </article>

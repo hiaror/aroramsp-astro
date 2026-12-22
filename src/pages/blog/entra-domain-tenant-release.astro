@@ -53,15 +53,13 @@ import { expYearsPlus } from '../../consts';
   <section class="page wrap">
     <article class="article">
       <div class="post-meta">
-        <a href="/blog" class="back">← blog</a>
+        <a href="/blog/" class="back">← Blog</a>
         <span class="author">
           <a href="https://github.com/hiaror" target="_blank" rel="noopener">Himanshu Arora</a>
           · {expYearsPlus} yrs Microsoft ecosystem
         </span>
         <span>2026-10-10</span>
-        <span class="dot"></span>
-        <span class="tag">entra id · domains</span>
-        <span class="dot"></span>
+        <span class="tag">Entra ID · Domains</span>
         <span>13 min read</span>
       </div>
 
@@ -79,11 +77,11 @@ import { expYearsPlus } from '../../consts';
 
       <p>Two public Microsoft endpoints tell you almost everything about where a domain lives, and neither needs a sign-in or a module. The first is the user realm lookup, which you can call with any address on the domain, because the address itself does not need to exist:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Invoke-RestMethod "https://login.microsoftonline.com/getuserrealm.srf?login=test@yourdomain.com&amp;json=1"</code></pre>
 
-      <div class="code-label">// output</div>
-      <pre><code>State                  : 4
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>State                  : 4
 UserState              : 1
 Login                  : test@yourdomain.com
 NameSpaceType          : Managed
@@ -96,26 +94,26 @@ CloudInstanceIssuerUri : urn:federation:MicrosoftOnline</code></pre>
 
       <p>The second endpoint is the tenant's OpenID configuration document, which you can request by domain name. Its issuer URL contains the tenant ID, and it also tells you which cloud the tenant lives in:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$cfg = Invoke-RestMethod "https://login.microsoftonline.com/yourdomain.com/v2.0/.well-known/openid-configuration"
 $cfg.issuer              # contains the holding tenant GUID
 $cfg.cloud_instance_name # microsoftonline.com for the worldwide commercial cloud
 $cfg.tenant_region_scope # for example NA, EU, AS</code></pre>
 
-      <div class="code-label">// output</div>
-      <pre><code>https://login.microsoftonline.com/11111111-1111-1111-1111-111111111111/v2.0
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>https://login.microsoftonline.com/11111111-1111-1111-1111-111111111111/v2.0
 microsoftonline.com
 NA</code></pre>
 
       <p>The GUID between the host name and <code>/v2.0</code> is the holding tenant ID, and it is what you connect to later. If you run the same two lookups against a domain you know is in your own tenant and the GUIDs differ, the domain sits in a separate directory and you have found the tenant holding it.</p>
 
-      <p>I later turned these lookups into a free web tool, the <a href="/tools/domain-tenant-lookup">Domain Tenant Lookup</a>, which works in your browser with no PowerShell and no sign-in, and can also compare two domains to tell you whether they share a tenant. If you prefer to stay in PowerShell, <code>Get-DomainTenant.ps1</code> in the <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener">GitHub repository</a> runs both lookups in one step.</p>
+      <p>I later turned these lookups into a free web tool, the <a href="/tools/domain-tenant-lookup/">Domain Tenant Lookup</a>, which works in your browser with no PowerShell and no sign-in, and can also compare two domains to tell you whether they share a tenant. If you prefer to stay in PowerShell, <code>Get-DomainTenant.ps1</code> in the <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener">GitHub repository</a> runs both lookups in one step.</p>
 
       <h2>Managed or unmanaged, and why it decides your route</h2>
 
       <p>Before changing anything, it is worth knowing what kind of tenant holds the domain, because the answer decides which route is open to you. An unmanaged tenant is one that Microsoft created automatically when someone signed up for a service with an address on the domain, and no administrator was ever appointed. Because nobody runs it, Microsoft lets the owner of the domain take it over from their own tenant through external admin takeover, which is a domain verify call with <code>forceTakeover</code> set to <code>true</code>:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Connect-MgGraph -TenantId &lt;DESTINATION_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All" -ContextScope Process
 
 $body = @&#123; forceTakeover = $true &#125; | ConvertTo-Json
@@ -127,7 +125,7 @@ Invoke-MgGraphRequest -Method POST `
 
       <p>A managed tenant has a real administrator, and external takeover does not move a domain out of it. The <code>Managed</code> value in the realm lookup does not settle this, because it describes how sign-in is handled rather than whether anyone administers the tenant, but two other signals do, and I saw both. The admin centre had already shown a masked administrator for the other organisation, which an unmanaged tenant would not have. The <code>forceTakeover</code> call, made with the expected TXT record live in DNS, came back with HTTP 400, the code <code>Request_BadRequest</code> and this message:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>Invalid cross-cloud verification code</code></pre>
 
       <p>Both tenants were in the same worldwide commercial cloud, so the wording is misleading. Microsoft does not document this error, and I saw it against a managed tenant, so I treat it as one more sign of a managed tenant rather than as evidence of a cloud mismatch. My forgotten tenant was managed, and it was mine, so the route was to release the domain from inside it as its administrator.</p>
@@ -140,8 +138,8 @@ Invoke-MgGraphRequest -Method POST `
 
       <p>Use the tenant ID from the OpenID lookup, and sign in with an account whose user name is not on the domain you are removing, because Microsoft notes that you cannot delete a domain your own sign-in name uses. I connect with <code>-ContextScope Process</code> so that the sign-in lasts for this PowerShell session only, since Microsoft Graph PowerShell otherwise caches the sign-in across sessions, and a cached session pointed at the wrong tenant is the most expensive mistake available here.</p>
 
-      <div class="code-label">// run this</div>
-      <pre><code>Connect-MgGraph -TenantId &lt;HOLDING_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All","Directory.Read.All" -ContextScope Process
+      <div class="code-label">PowerShell</div>
+      <pre><code>Connect-MgGraph -TenantId &lt;HOLDING_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All",<wbr>"Directory.Read.All" -ContextScope Process
 Get-MgContext | Select-Object TenantId, Account | Format-List</code></pre>
 
       <p>The <code>TenantId</code> must match the holding tenant ID exactly before you go any further.</p>
@@ -150,7 +148,7 @@ Get-MgContext | Select-Object TenantId, Account | Format-List</code></pre>
 
       <p>The domain must not be the default domain of the tenant, and Microsoft documents that a domain cannot be deleted while any object still depends on it, so the next job is to find out what those objects are:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Get-MgDomain | Select-Object Id, IsVerified, IsDefault, IsInitial | Format-Table -AutoSize
 
 $refs = Get-MgDomainNameReference -DomainId "yourdomain.com" -All
@@ -164,8 +162,8 @@ $refs | ForEach-Object &#123;
     &#125;
 &#125; | Format-Table -AutoSize</code></pre>
 
-      <div class="code-label">// output</div>
-      <pre><code>References found: 1
+      <div class="code-label">Output</div>
+      <pre class="wide-output"><code>References found: 1
 
 Id                                   Type                  Name        UPN
 --                                   ----                  ----        ---
@@ -177,17 +175,17 @@ Id                                   Type                  Name        UPN
 
       <p>With that reference list in front of me, I tried forceDelete next, the Graph operation that renames everything still using a domain to the initial onmicrosoft.com domain and then deletes the domain. I set <code>disableUserAccounts</code> to <code>false</code>, because it defaults to <code>true</code> and disables every account it renames:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$body = @&#123; disableUserAccounts = $false &#125; | ConvertTo-Json
 Invoke-MgGraphRequest -Method POST -Uri "https://graph.microsoft.com/v1.0/domains/yourdomain.com/forceDelete" -Body $body -ContentType "application/json"</code></pre>
 
       <p>The call was accepted without any error. My checks of the tenant list and the realm lookup over the next few minutes showed nothing wrong either, because neither of them reads the domain state. The failure was first seen when I read that state a few minutes later, with the reason sitting inside the status string itself:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$state = (Get-MgDomain -DomainId "yourdomain.com").State
 $state | Select-Object Operation, Status | Format-List</code></pre>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>Operation : ForceDelete
 Status    : Failed. Reason = Cannot delete the domain currently referenced by at least 1 objects. Conflicting object User/33333333-3333-3333-3333-333333333333.</code></pre>
 
@@ -199,14 +197,14 @@ Status    : Failed. Reason = Cannot delete the domain currently referenced by at
 
       <p>That left the account for me to deal with directly. Renaming it off the domain is the non-destructive route, and the repository describes it, but I did not test it. My account was stale, carried nothing I needed and had no licence, so I deleted it. Deleting a user needs more than the scopes used so far, so I disconnected, reconnected with the user scopes added, and checked the tenant again:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Disconnect-MgGraph
-Connect-MgGraph -TenantId &lt;HOLDING_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All","Directory.Read.All","User.ReadWrite.All","User.DeleteRestore.All" -ContextScope Process
+Connect-MgGraph -TenantId &lt;HOLDING_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All",<wbr>"Directory.Read.All",<wbr>"User.ReadWrite.All",<wbr>"User.DeleteRestore.All" -ContextScope Process
 Get-MgContext | Select-Object TenantId, Account | Format-List</code></pre>
 
       <p>A single <code>Remove-MgUser</code> moves the account to the recycle bin, where Microsoft keeps it with all of its properties for 30 days so that it can be restored, and while it sits there it can still block the domain. I deleted it from the recycle bin straight away, so I never tested whether it would have blocked, but the second delete settles the question either way:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Remove-MgUser -UserId &lt;OBJECT_ID&gt;
 Start-Sleep -Seconds 30
 Remove-MgDirectoryDeletedItem -DirectoryObjectId &lt;OBJECT_ID&gt;</code></pre>
@@ -215,17 +213,17 @@ Remove-MgDirectoryDeletedItem -DirectoryObjectId &lt;OBJECT_ID&gt;</code></pre>
 
       <p>With the account removed properly, recycle bin included, the reference count was zero and the normal removal went through:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$count = (Get-MgDomainNameReference -DomainId "yourdomain.com" -All | Measure-Object).Count
 "References found: $count"
 if ($count -eq 0) &#123; Remove-MgDomain -DomainId "yourdomain.com" &#125;</code></pre>
 
       <p>Within about a minute the domain had left the old tenant and the realm lookup returned <code>Unknown</code>. This is what the script reports for a domain that no tenant claims:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>.\scripts\Get-DomainTenant.ps1 -Domain yourdomain.com</code></pre>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>Domain          : yourdomain.com
 NameSpaceType   : Unknown
 FederationBrand :
@@ -240,15 +238,15 @@ No tenant claims this domain. It is free to verify.</code></pre>
 
       <p>Once the realm lookup returns <code>Unknown</code> and the OpenID lookup returns no tenant, the domain is free. After working in the holding tenant it is easy to still be connected to it, so I disconnected, connected to my own tenant and confirmed the tenant ID before verifying:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Disconnect-MgGraph
 Connect-MgGraph -TenantId &lt;DESTINATION_TENANT_ID&gt; -Scopes "Domain.ReadWrite.All" -ContextScope Process
 Get-MgContext | Select-Object TenantId, Account | Format-List
 Invoke-MgGraphRequest -Method POST -Uri "https://graph.microsoft.com/v1.0/domains/yourdomain.com/verify"
 Get-MgDomain -DomainId "yourdomain.com" | Select-Object Id, IsVerified, IsDefault | Format-Table -AutoSize</code></pre>
 
-      <div class="code-label">// output</div>
-      <pre><code>Id             IsVerified IsDefault
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>Id             IsVerified IsDefault
 --             ---------- ---------
 yourdomain.com       True     False</code></pre>
 
@@ -283,11 +281,11 @@ yourdomain.com       True     False</code></pre>
         <li><a href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands" target="_blank" rel="noopener">Microsoft Graph PowerShell authentication commands</a></li>
       </ul>
 
-      <h2>error messages and what they mean</h2>
+      <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
           <h3>Domain already added to another Microsoft 365 organisation</h3>
-          <p>Another tenant has verified the domain, and a domain can be verified in only one tenant at a time. The exact message varies by admin centre and language, and it may not say which tenant holds the domain, as in my case. Run the realm lookup and the OpenID lookup, or the <a href="/tools/domain-tenant-lookup">Domain Tenant Lookup</a>, to get the organisation name, the tenant ID and the cloud, then decide whether the tenant is managed or unmanaged.</p>
+          <p>Another tenant has verified the domain, and a domain can be verified in only one tenant at a time. The exact message varies by admin centre and language, and it may not say which tenant holds the domain, as in my case. Run the realm lookup and the OpenID lookup, or the <a href="/tools/domain-tenant-lookup/">Domain Tenant Lookup</a>, to get the organisation name, the tenant ID and the cloud, then decide whether the tenant is managed or unmanaged.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>Failed. Reason = Cannot delete the domain currently referenced by at least 1 objects. Conflicting object User/&lt;OBJECT_ID&gt;.</h3>
@@ -306,9 +304,9 @@ yourdomain.com       True     False</code></pre>
       <div class="callout">
         <p>The scripts, the five step-by-step docs and the sanitised logs from the real run are in the GitHub repository, and the lookup itself is free to use in your browser.</p>
         <div class="btn-row">
-          <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
-          <a href="/tools/domain-tenant-lookup" class="btn btn-ghost">Open the lookup tool</a>
-          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+          <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/tools/domain-tenant-lookup/" class="btn btn-ghost">Open the lookup tool</a>
+          <a href="/contact/" class="btn btn-work">Work with me</a>
         </div>
       </div>
 

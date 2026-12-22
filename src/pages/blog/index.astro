@@ -21,141 +21,121 @@ import Layout from '../../layouts/Layout.astro';
   </script>
 
   <section class="page wrap">
-    <div class="page-head reveal">
+    <div class="page-head">
       <div class="sec-label">Blog</div>
       <h1>Field notes.</h1>
       <p>Short, practical write-ups from real client work. Migrations, security hardening, licensing fixes, and the occasional Windows fleet headache.</p>
     </div>
 
     <div class="post-list">
-      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card reveal reveal-delay-1">
+      <a href="/blog/exchange-srs-onmicrosoft-limit/" class="post-card">
         <div class="post-meta">
           <span>2026-12-22</span>
-          <span class="dot"></span>
-          <span class="tag">exchange online · mail flow</span>
-          <span class="dot"></span>
+          <span class="tag">Exchange Online · Mail flow</span>
           <span>9 min read</span>
         </div>
-        <h3>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h3>
-        <p>Customer emails that shared mailboxes forward to Salesforce started to fail with 550 5.7.236, although nobody was sending from our onmicrosoft.com domain. What the extended message trace showed, why Exchange Online rewrites the sender of a forward, the Salesforce settings behind the long addresses, and two read-only scripts to check your own tenant.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <h2>Forwarded email failing with <span class="whitespace-nowrap">550 5.7.236</span>: why it counted against our onmicrosoft.com limit, and how we fixed it.</h2>
+        <p>Customer emails that shared mailboxes forward to Salesforce started to fail with <span class="whitespace-nowrap">550 5.7.236</span>, although nobody was sending from our onmicrosoft.com domain. What the extended message trace showed, why Exchange Online rewrites the sender of a forward, the Salesforce settings behind the long addresses, and two read-only scripts to check your own tenant.</p>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/entra-domain-tenant-release" class="post-card reveal reveal-delay-1">
+      <a href="/blog/entra-domain-tenant-release/" class="post-card">
         <div class="post-meta">
           <span>2026-10-10</span>
-          <span class="dot"></span>
-          <span class="tag">entra id · domains</span>
-          <span class="dot"></span>
+          <span class="tag">Entra ID · Domains</span>
           <span>13 min read</span>
         </div>
-        <h3>Domain already added to another Microsoft 365 organisation: find the tenant and release it.</h3>
+        <h2>Domain already added to another Microsoft 365 organisation: find the tenant and release it.</h2>
         <p>A business domain would not verify because another tenant held it, and a free public lookup came back with my own name, on a tenant I set up in 2018 and forgot. Home realm discovery, the Microsoft Graph PowerShell release, a forceDelete that was accepted and still failed, and verification with no DNS change.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card reveal reveal-delay-1">
+      <a href="/blog/intune-bitlocker-entra-escrow/" class="post-card">
         <div class="post-meta">
           <span>2026-05-31</span>
-          <span class="dot">·</span>
-          <span class="tag">intune · bitlocker</span>
-          <span class="dot">·</span>
+          <span class="tag">Intune · BitLocker</span>
           <span>12 min read</span>
         </div>
-        <h3>BitLocker recovery keys missing from Entra ID after removing a third-party agent.</h3>
+        <h2>BitLocker recovery keys missing from Entra ID after removing a <span class="whitespace-nowrap">third-party</span> agent.</h2>
         <p>The encryption stays active. The key is not in Entra ID. Clicking Sync does nothing. The two-path platform script approach and the IME timing fact that explains why scripts do not run when expected.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/powershell-auth-clash" class="post-card reveal reveal-delay-1">
+      <a href="/blog/powershell-auth-clash/" class="post-card">
         <div class="post-meta">
           <span>2026-05-10</span>
-          <span class="dot"></span>
-          <span class="tag">powershell · m365 · exchange online · microsoft graph</span>
-          <span class="dot"></span>
+          <span class="tag">PowerShell · M365 · Exchange Online · Microsoft Graph</span>
           <span>8 min read</span>
         </div>
-        <h3>Microsoft 365 PowerShell authentication failures: three bugs, one fix.</h3>
+        <h2>Microsoft 365 PowerShell authentication failures: three bugs, one fix.</h2>
         <p>The Graph SDK and Exchange Online module fight each other in three different ways: an MSAL assembly clash on PowerShell 5.1, a Graph SDK module load failure when the order is reversed, and a confirmed SDK bug (#3495) where v2.34+ device-code tokens cache as null and break the next cmdlet. A test matrix across PS 5.1 and PS 7, and the certificate-based fix that works in every order.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/m365-audit-toolkit" class="post-card reveal reveal-delay-2">
+      <a href="/blog/m365-audit-toolkit/" class="post-card">
         <div class="post-meta">
           <span>2026-05-09</span>
-          <span class="dot"></span>
-          <span class="tag">powershell · m365 · security</span>
-          <span class="dot"></span>
+          <span class="tag">PowerShell · M365 · Security</span>
           <span>7 min read</span>
         </div>
-        <h3>How I Built a PowerShell Toolkit That Audits Your Entire Microsoft 365 Tenant in Minutes</h3>
+        <h2>How I Built a PowerShell Toolkit That Audits Your Entire Microsoft 365 Tenant in Minutes</h2>
         <p>Two PowerShell scripts that connect to your tenant via certificate-based app authentication and produce self-contained HTML reports. Tenant audit covers identity, email, endpoint, app registrations, and licensing. Mailbox report shows per-mailbox storage with quota tracking. No agents, no SaaS, no monthly fees.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/laps-fleet-audit-graph" class="post-card reveal reveal-delay-3">
+      <a href="/blog/laps-fleet-audit-graph/" class="post-card">
         <div class="post-meta">
           <span>2026-05-08</span>
-          <span class="dot"></span>
-          <span class="tag">laps · graph</span>
-          <span class="dot"></span>
+          <span class="tag">LAPS · Graph</span>
           <span>11 min read</span>
         </div>
-        <h3>WLapsAdmin or Administrator? Auditing Windows LAPS at fleet scale.</h3>
+        <h2>WLapsAdmin or Administrator? Auditing Windows LAPS at fleet scale.</h2>
         <p>The reason some devices show Administrator instead of WLapsAdmin in the recovery portal is one Windows 11 build number nobody talks about. The end-to-end Microsoft Graph PowerShell audit, with cross-reference, OS eligibility, and the per-device account name lookup Microsoft blocks in bulk.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/windows11-uefi-upgrade" class="post-card reveal reveal-delay-4">
+      <a href="/blog/windows11-uefi-upgrade/" class="post-card">
         <div class="post-meta">
           <span>2026-05-07</span>
-          <span class="dot"></span>
-          <span class="tag">windows · endpoint</span>
-          <span class="dot"></span>
+          <span class="tag">Windows · Endpoint</span>
           <span>11 min read</span>
         </div>
-        <h3>Legacy BIOS to UEFI, then on to Windows 11 25H2, without nuking the disk.</h3>
+        <h2>Legacy BIOS to UEFI, then on to Windows 11 25H2, without nuking the disk.</h2>
         <p>A non-destructive upgrade path for the boxes still running CSM. MBR2GPT, the firmware switch, and the actual 25H2 install, including the gotchas that brick the boot loader if you skip a step.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/graph-mailbox-cleanup" class="post-card reveal reveal-delay-1">
+      <a href="/blog/graph-mailbox-cleanup/" class="post-card">
         <div class="post-meta">
           <span>2026-05-06</span>
-          <span class="dot"></span>
-          <span class="tag">graph · exchange</span>
-          <span class="dot"></span>
+          <span class="tag">Graph · Exchange</span>
           <span>9 min read</span>
         </div>
-        <h3>Bulk mailbox cleanup with Microsoft Graph: CSV-driven, dry-run first, throttle-aware.</h3>
+        <h2>Bulk mailbox cleanup with Microsoft Graph: <span class="whitespace-nowrap">CSV-driven</span>, <span class="whitespace-nowrap">dry-run</span> first, throttle-aware.</h2>
         <p>When legal asks you to remove specific senders from two hundred mailboxes by Friday. App-only Graph, a sender allowlist, multi-pass deletes, and the per-mailbox transient ceiling that stops one bad mailbox stalling a six-hour run.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/exo-mailbox-size-report" class="post-card reveal reveal-delay-2">
+      <a href="/blog/exo-mailbox-size-report/" class="post-card">
         <div class="post-meta">
           <span>2026-05-05</span>
-          <span class="dot"></span>
-          <span class="tag">exchange · migration</span>
-          <span class="dot"></span>
+          <span class="tag">Exchange · Migration</span>
           <span>7 min read</span>
         </div>
-        <h3>Sortable mailbox size reports, without the Excel cleanup ritual.</h3>
+        <h2>Sortable mailbox size reports, without the Excel cleanup ritual.</h2>
         <p>Get-MailboxStatistics returns sizes as text and Excel sorts them lexically. A small PowerShell script that does the byte-string conversion in PowerShell where it belongs and hands you a real numeric GB column for migration planning.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
 
-      <a href="/blog/laps-hybrid-registration-fix" class="post-card reveal reveal-delay-3">
+      <a href="/blog/laps-hybrid-registration-fix/" class="post-card">
         <div class="post-meta">
           <span>2026-04-25</span>
-          <span class="dot"></span>
-          <span class="tag">laps · entra</span>
-          <span class="dot"></span>
+          <span class="tag">LAPS · Entra</span>
           <span>12 min read</span>
         </div>
-        <h3>When LAPS silently refuses to escrow on hybrid Entra devices.</h3>
+        <h2>When LAPS silently refuses to escrow on hybrid Entra devices.</h2>
         <p>Five compliant Intune-enrolled PCs that quietly refused to escrow LAPS passwords. The diagnostic field the Entra portal never shows. The two-restart fix that takes 15 hours to confirm, and the one thing you must not do during the wait.</p>
-        <span class="read">read post <span class="arrow">→</span></span>
+        <span class="read">Read post</span>
       </a>
     </div>
   </section>

@@ -58,24 +58,20 @@ import { expYearsPlus } from '../../consts';
 
   <section class="page wrap">
     <article class="article">
-      <div class="post-meta reveal">
-        <a href="/blog">← all posts</a>
-        <span class="dot"></span>
-        <span class="post-author">
-          By <a href="/about" rel="author">Himanshu Arora</a>
-          &nbsp;&middot;&nbsp;{expYearsPlus} yrs Microsoft ecosystem
-          &nbsp;&middot;&nbsp;<a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
-          &nbsp;&middot;&nbsp;<a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
-          &nbsp;&middot;&nbsp;
+      <div class="post-meta">
+        <a href="/blog/" class="back">← All posts</a>
+        <span class="author">
+          By <a href="/about/" rel="author">Himanshu Arora</a>
+          · {expYearsPlus} yrs Microsoft ecosystem
+          · <a href="https://linkedin.com/in/himanshusac" target="_blank" rel="noopener">LinkedIn</a>
+          · <a href="https://github.com/hiaror" target="_blank" rel="noopener">GitHub</a>
         </span>
         <span>2026-05-06</span>
-        <span class="dot"></span>
-        <span class="tag">graph · exchange</span>
-        <span class="dot"></span>
+        <span class="tag">Graph · Exchange</span>
         <span>9 min read</span>
       </div>
 
-      <h1>Bulk mailbox cleanup with Microsoft Graph: CSV-driven, dry-run first, throttle-aware.</h1>
+      <h1>Bulk mailbox cleanup with Microsoft Graph: <span class="whitespace-nowrap">CSV-driven</span>, <span class="whitespace-nowrap">dry-run</span> first, throttle-aware.</h1>
       <p class="lede">
         This script deletes messages matching a sender list across any number of mailboxes using Microsoft Graph app-only authentication. It runs a dry run first, retries on throttling, caps per-mailbox deletion to prevent a noisy mailbox stalling the run, and writes a timestamped CSV of every action taken.
         Legal asks you to remove every message from a handful of senders, across two hundred
@@ -86,7 +82,7 @@ import { expYearsPlus } from '../../consts';
         retry logic for throttling, and a built-in safety valve for noisy mailboxes.
       </p>
 
-      <h2>why this matters</h2>
+      <h2>Why this matters</h2>
       <p>
         Compliance Search plus <code>New-ComplianceSearchAction</code> is the official way
         to bulk-delete email across mailboxes. It works. It also has limits that bite when
@@ -107,7 +103,7 @@ import { expYearsPlus } from '../../consts';
         because in any tenant of consequence, it will.
       </p>
 
-      <h2>before you touch anything</h2>
+      <h2>Before you touch anything</h2>
       <ul>
         <li><strong>An app registration with application permissions.</strong> In Entra, create an app registration and grant it the <code>Mail.ReadWrite</code> Graph permission as an <em>application</em> permission (not delegated). Application permissions act as the app itself rather than a signed-in user, which is what you need for unattended bulk operations. Click "Grant admin consent" after adding the permission.</li>
         <li><strong>Scope the consent.</strong> Application permissions hit every mailbox in the tenant by default. Attach an <strong>Application Access Policy</strong> if you can, so the app can only touch the mailboxes you actually want it to. This is a separate setup step in Exchange Online PowerShell and limits the blast radius if anything goes wrong.</li>
@@ -115,45 +111,45 @@ import { expYearsPlus } from '../../consts';
         <li><strong>Always start with a dry run.</strong> Same parameters, just set <code>-DeleteItems N</code>. The report tells you exactly which messages would have been touched, with no actual deletes.</li>
       </ul>
 
-      <h2>step 1 · stage the inputs</h2>
+      <h2>Step 1 · Stage the inputs</h2>
       <p>
         Two flat CSVs, no headers beyond the one column each. The shape is intentionally
         boring so you can hand it to a non-engineer and get it back uncorrupted.
       </p>
-      <div class="code-label">// example CSV inputs</div>
-      <pre><code><span class="m"># Mailboxes.csv</span>
-<span class="c">UPN</span>
-<span class="c">itops@northshore.example</span>
-<span class="c">hr@northshore.example</span>
-<span class="c">shared-admin@northshore.example</span>
+      <div class="code-label">CSV</div>
+      <pre><code># Mailboxes.csv
+UPN
+itops@northshore.example
+hr@northshore.example
+shared-admin@northshore.example
 
-<span class="m"># Senders.csv</span>
-<span class="c">Sender</span>
-<span class="c">ceo@northshore.example</span>
-<span class="c">cfo@northshore.example</span>
-<span class="c">executive.office@northshore.example</span></code></pre>
+# Senders.csv
+Sender
+ceo@northshore.example
+cfo@northshore.example
+executive.office@northshore.example</code></pre>
 
-      <h2>step 2 · dry run, every time</h2>
+      <h2>Step 2 · Dry run, every time</h2>
       <p>
         First pass is read-only. The script enumerates each mailbox, runs a Graph
         <code>$search="from:&lt;sender&gt;"</code> for every entry in the senders CSV,
         de-duplicates by message id, and writes a row per match into the timestamped report.
         Nothing is deleted.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">.\Cleanup-MailboxItemsBySender-Graph.ps1 `</span>
-<span class="c">    -TenantId "00000000-0000-0000-0000-000000000000" `</span>
-<span class="c">    -AppId    "00000000-0000-0000-0000-000000000000" `</span>
-<span class="c">    -AppSecret "&lt;secret&gt;" `</span>
-<span class="c">    -MailboxesCsv .\Mailboxes.csv `</span>
-<span class="c">    -SendersCsv   .\Senders.csv `</span>
-<span class="c">    -DeleteItems N `</span>
-<span class="c">    -MaxPasses 1</span></code></pre>
-      <div class="code-label">// output</div>
-      <pre><code><span class="m">  Total mailboxes loaded: 214</span>
-<span class="m">  Total senders loaded  : 6</span>
-<span class="m">  DeleteItems           : N</span>
-<span class="ok">  PASS 1 complete. Total matched this pass: 11,847</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>.\Cleanup-MailboxItemsBySender-Graph.ps1 `
+    -TenantId "00000000-0000-0000-0000-000000000000" `
+    -AppId    "00000000-0000-0000-0000-000000000000" `
+    -AppSecret "&lt;secret&gt;" `
+    -MailboxesCsv .\Mailboxes.csv `
+    -SendersCsv   .\Senders.csv `
+    -DeleteItems N `
+    -MaxPasses 1</code></pre>
+      <div class="code-label">Output</div>
+      <pre><code>  Total mailboxes loaded: 214
+  Total senders loaded  : 6
+  DeleteItems           : N
+  PASS 1 complete. Total matched this pass: 11,847</code></pre>
       <p>
         Open the report in Excel, sort by mailbox, sanity-check the subjects against what
         legal actually asked for. If a sender on the list is generating false-positives,
@@ -161,39 +157,39 @@ import { expYearsPlus } from '../../consts';
         senders CSV and re-run. Cheaper to fix the input than the explanation later.
       </p>
 
-      <h2>step 3 · soft delete vs permanent delete</h2>
+      <h2>Step 3 · Soft delete vs permanent delete</h2>
       <p>
         Two delete paths, and the difference matters.
       </p>
       <ul>
         <li><strong><code>DELETE /messages/&#123;id&#125;</code></strong>: the soft delete. Item moves to Deleted Items, then to Recoverable Items, and the user can pull it back from "Recover deleted items" until retention runs. This is the right default if there's any chance you've got a false-positive.</li>
-        <li><strong><code>POST /messages/&#123;id&#125;/permanentDelete</code></strong>: bypasses Recoverable Items entirely. Use it when legal has explicitly asked for an unrecoverable purge and you're confident in the matches. Once it runs, the item is gone short of an eDiscovery hold pulling it from Purges.</li>
+        <li><strong><code class="long">POST /messages/&#123;id&#125;/permanentDelete</code></strong>: bypasses Recoverable Items entirely. Use it when legal has explicitly asked for an unrecoverable purge and you're confident in the matches. Once it runs, the item is gone short of an eDiscovery hold pulling it from Purges.</li>
       </ul>
       <p>
         The script flips between the two with a single switch. It does not let you toggle
         mid-run.
       </p>
-      <div class="code-label">// run this</div>
-      <pre><code><span class="c">.\Cleanup-MailboxItemsBySender-Graph.ps1 `</span>
-<span class="c">    -TenantId  "..." -AppId "..." -AppSecret "..." `</span>
-<span class="c">    -MailboxesCsv .\Mailboxes.csv `</span>
-<span class="c">    -SendersCsv   .\Senders.csv `</span>
-<span class="c">    -DeleteItems Y `</span>
-<span class="c">    -UsePermanentDelete Y `</span>
-<span class="c">    -MaxPasses 10 `</span>
-<span class="c">    -WaitSecondsBetweenPasses 300</span></code></pre>
+      <div class="code-label">PowerShell</div>
+      <pre><code>.\Cleanup-MailboxItemsBySender-Graph.ps1 `
+    -TenantId  "..." -AppId "..." -AppSecret "..." `
+    -MailboxesCsv .\Mailboxes.csv `
+    -SendersCsv   .\Senders.csv `
+    -DeleteItems Y `
+    -UsePermanentDelete Y `
+    -MaxPasses 10 `
+    -WaitSecondsBetweenPasses 300</code></pre>
 
-      <h2>step 4 · why multi-pass exists</h2>
+      <h2>Step 4 · Why multi-pass exists</h2>
       <p>
         Graph's <code>$search</code> is fast but eventually-consistent. After a delete pass,
         a re-run against the same mailbox can still surface a handful of items that the index
         hadn't caught up on yet. Compounded across two hundred mailboxes, "almost zero" is
-        not "zero." <code>-MaxPasses 10 -WaitSecondsBetweenPasses 300</code> tells the script
+        not "zero." <code class="long">-MaxPasses 10 -WaitSecondsBetweenPasses 300</code> tells the script
         to keep going until a pass returns zero matches, with a five-minute cool-off between
         runs. Each pass appends to the same report, so you get a complete trail.
       </p>
 
-      <h2>step 5 · the per-mailbox transient ceiling</h2>
+      <h2>Step 5 · The <span class="whitespace-nowrap">per-mailbox</span> transient ceiling</h2>
       <p>
         <strong>What is throttling?</strong> When you call Graph too often, or hit one
         mailbox too hard, Microsoft pushes back. The Graph response comes back as HTTP 429
@@ -204,17 +200,18 @@ import { expYearsPlus } from '../../consts';
         The trap: a single noisy mailbox, usually one that has been a busy distribution
         target for years, can sit on 429s for the entire run window and starve the rest of
         the fleet. The script counts these transient errors (429, 500, 502, 503, 504) per
-        mailbox. When it crosses <code>-MaxTransientErrorsPerMailbox</code> (default 40),
+        mailbox. When it crosses <code class="long">-MaxTransientErrorsPerMailbox</code> (default 40),
         the script gives up on that mailbox, marks it skipped, and moves on. The run keeps
         going for everyone else.
       </p>
-      <div class="code-label">// output (sample log)</div>
-      <pre><code><span class="m">  Transient error 429. Retry 3/8 in 6s</span>
-<span class="m">  Transient error 503. Retry 4/8 in 8s</span>
-<span class="m">  Transient error 429. Retry 5/8 in 10s</span>
-<span class="w">  ERROR in mailbox archive-2014@northshore.example:</span>
-<span class="w">      MailboxTransientThresholdExceeded transientCount=41 lastCode=429</span>
-<span class="m">  ===== Processing mailbox: hr@northshore.example =====</span></code></pre>
+      <p class="block-note">Sample log</p>
+      <div class="code-label">Output</div>
+      <pre><code>  Transient error 429. Retry 3/8 in 6s
+  Transient error 503. Retry 4/8 in 8s
+  Transient error 429. Retry 5/8 in 10s
+  ERROR in mailbox archive-2014@northshore.example:
+      MailboxTransientThresholdExceeded transientCount=41 lastCode=429
+  ===== Processing mailbox: hr@northshore.example =====</code></pre>
       <p>
         The skipped mailbox lands in the report as a <code>MailboxSkipped</code> row, so
         nothing gets silently lost.
@@ -235,17 +232,17 @@ import { expYearsPlus } from '../../consts';
         It's the audit trail.
       </div>
 
-      <h2>common gotchas</h2>
+      <h2>Common gotchas</h2>
       <ul>
         <li><strong>HTTP 403 on the very first mailbox.</strong> You wired up the app registration with <em>delegated</em> permissions instead of application. Delegated permissions act as the signed-in user, who almost certainly does not own all the target mailboxes. <strong>Fix:</strong> change the permission type to Application in the app registration, re-grant admin consent, and try again.</li>
-        <li><strong>Application Access Policy seems to do nothing.</strong> A new <code>New-ApplicationAccessPolicy</code> can take up to an hour to propagate. <strong>Fix:</strong> test with <code>Test-ApplicationAccessPolicy</code> before assuming the scope is enforced. If Test confirms the policy applies, give it the time it needs.</li>
+        <li><strong>Application Access Policy seems to do nothing.</strong> A new <code class="long">New-ApplicationAccessPolicy</code> can take up to an hour to propagate. <strong>Fix:</strong> test with <code class="long">Test-ApplicationAccessPolicy</code> before assuming the scope is enforced. If Test confirms the policy applies, give it the time it needs.</li>
         <li><strong>The 250-result page limit on <code>$search</code>.</strong> Graph caps a single search response at 250 items, even if you ask for 1000. <strong>Fix:</strong> the script already paginates correctly using <code>@odata.nextLink</code>. Do not try to "fix" the page size up to 1000 yourself; Graph silently clamps it and you just rate-limit yourself faster.</li>
         <li><strong>Distribution lists in the senders CSV.</strong> They will not match anything. The Graph <code>from:</code> filter resolves to the actual sender header on each message, which is the user mailbox, not the DL. <strong>Fix:</strong> put the real sending mailboxes in the senders list, not the distribution list addresses.</li>
         <li><strong>Recoverable Items quota fills up.</strong> A soft-delete-heavy run on a small mailbox can fill the recoverable items dumpster. <strong>Fix:</strong> process those mailboxes with permanent delete instead, or wait for the dumpster retention to roll items out before re-running.</li>
         <li><strong>Items still appear after delete on hold mailboxes.</strong> If a mailbox is on Litigation Hold or In-Place Hold, deleted items stay in the Purges folder regardless of which delete option you used. <strong>This is by design</strong> for compliance, not a fix you can apply: the items are not user-visible and they will not return to the inbox. They cannot be removed without an eDiscovery action by a compliance officer.</li>
       </ul>
 
-      <h2>when to skip this and use Compliance Search</h2>
+      <h2>When to skip this and use Compliance Search</h2>
       <p>
         If the request is "find every message containing this phrase tenant-wide and purge
         it," that's Compliance Search territory: content search syntax, hold-aware,
@@ -255,7 +252,7 @@ import { expYearsPlus } from '../../consts';
         right shape.
       </p>
 
-      <h2>error messages and what they mean</h2>
+      <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
           <h3>Graph DELETE /messages returns 403 Forbidden</h3>
@@ -263,11 +260,11 @@ import { expYearsPlus } from '../../consts';
         </div>
         <div class="troubleshoot-item">
           <h3>Transient error 429 Too Many Requests during deletion loop</h3>
-          <p>Exchange Online Graph throttles bulk message operations per mailbox. The script handles this with exponential backoff retry logic, retrying up to 8 times with increasing wait intervals. If you see sustained 429s across many mailboxes, increase the <code>-WaitSecondsBetweenPasses</code> parameter or reduce the batch size. Do not remove the retry logic.</p>
+          <p>Exchange Online Graph throttles bulk message operations per mailbox. The script handles this with exponential backoff retry logic, retrying up to 8 times with increasing wait intervals. If you see sustained 429s across many mailboxes, increase the <code class="long">-WaitSecondsBetweenPasses</code> parameter or reduce the batch size. Do not remove the retry logic.</p>
         </div>
         <div class="troubleshoot-item">
-          <h3>MailboxTransientThresholdExceeded: transientCount=41 lastCode=429</h3>
-          <p>The script hit the per-mailbox transient error ceiling (default 40) before completing cleanup on that mailbox. This is a safety valve to prevent one noisy mailbox from stalling the entire run. The mailbox is skipped and logged as <code>MailboxSkipped</code> in the report. Re-run the script targeting only that mailbox with a higher <code>-MaxTransientErrorsPerMailbox</code> value or during off-peak hours.</p>
+          <h3>MailboxTransient<wbr>ThresholdExceeded: transientCount=41 lastCode=429</h3>
+          <p>The script hit the per-mailbox transient error ceiling (default 40) before completing cleanup on that mailbox. This is a safety valve to prevent one noisy mailbox from stalling the entire run. The mailbox is skipped and logged as <code>MailboxSkipped</code> in the report. Re-run the script targeting only that mailbox with a higher <code class="long">-MaxTransientErrorsPerMailbox</code> value or during off-peak hours.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>Distribution list addresses in the senders CSV return zero matches</h3>
@@ -276,15 +273,15 @@ import { expYearsPlus } from '../../consts';
       </div>
 
       <div class="callout">
-        <p>Got a similar request sitting in your inbox right now? Bulk mailbox cleanup, tenant-wide policy work, app-only Graph automation, that's most of what I do. <a href="/contact">Book a 30-minute call</a> and we can scope it.</p>
+        <p>Got a similar request sitting in your inbox right now? Bulk mailbox cleanup, tenant-wide policy work, app-only Graph automation, that's most of what I do. <a href="/contact/">Book a 30-minute call</a> and we can scope it.</p>
         <div class="btn-row">
-          <a href="https://github.com/hiaror/graph-exchange-mailbox-cleanup" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
-          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+          <a href="https://github.com/hiaror/graph-exchange-mailbox-cleanup" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/contact/" class="btn btn-work">Work with me</a>
         </div>
       </div>
 
-      <div class="post-foot reveal">
-        <a href="/blog">← all posts</a>
+      <div class="post-foot">
+        <a href="/blog/">← All posts</a>
         <span>Himanshu Arora · AroraMSP</span>
       </div>
     </article>

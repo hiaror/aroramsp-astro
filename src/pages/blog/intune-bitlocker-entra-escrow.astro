@@ -51,21 +51,19 @@ import { expYearsPlus } from '../../consts';
   <section class="page wrap">
     <article class="article">
       <div class="post-meta">
-        <a href="/blog" class="back">← blog</a>
+        <a href="/blog/" class="back">← Blog</a>
         <span class="author">
           <a href="https://github.com/hiaror" target="_blank" rel="noopener">Himanshu Arora</a>
           · {expYearsPlus} yrs Microsoft ecosystem
         </span>
         <span>2026-05-31</span>
-        <span class="dot">·</span>
-        <span class="tag">intune · bitlocker</span>
-        <span class="dot">·</span>
+        <span class="tag">Intune · BitLocker</span>
         <span>12 min read</span>
       </div>
 
-      <h1>BitLocker recovery keys missing from Entra ID after removing a third-party agent.</h1>
+      <h1>BitLocker recovery keys missing from Entra ID after removing a <span class="whitespace-nowrap">third-party</span> agent.</h1>
 
-      <p class="lede">When a third-party disk encryption agent like Sophos is removed, it leaves BitLocker active but with no <code>RecoveryPassword</code> protector, so <code>BackupToAAD-BitLockerKeyProtector</code> has nothing to escrow. The fix is to add the protector first, then escrow it via an Intune platform script. The encryption is still active. The key is not in Entra ID. Clicking Sync does nothing. Here is the two-path fix and the one IME timing fact that explains why nobody's script runs when they expect it to.</p>
+      <p class="lede">When a third-party disk encryption agent like Sophos is removed, it leaves BitLocker active but with no <code>RecoveryPassword</code> protector, so <code class="long">BackupToAAD-BitLockerKeyProtector</code> has nothing to escrow. The fix is to add the protector first, then escrow it via an Intune platform script. The encryption is still active. The key is not in Entra ID. Clicking Sync does nothing. Here is the two-path fix and the one IME timing fact that explains why nobody's script runs when they expect it to.</p>
 
       <h2>The problem state</h2>
 
@@ -73,16 +71,16 @@ import { expYearsPlus } from '../../consts';
 
       <p>Run this on an affected device:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Get-BitLockerVolume -MountPoint C: | Select-Object MountPoint, VolumeStatus, EncryptionPercentage, KeyProtector</code></pre>
 
-      <div class="code-label">// output</div>
-      <pre><code>MountPoint           : C:
+      <div class="code-label">Output</div>
+      <pre class="scroll-output"><code>MountPoint           : C:
 VolumeStatus         : FullyEncrypted
 EncryptionPercentage : 100
 KeyProtector         : &#123;&#125;</code></pre>
 
-      <p>Fully encrypted. Zero key protectors. <code>BackupToAAD-BitLockerKeyProtector</code> has nothing to work with because no <code>RecoveryPassword</code> protector exists. The agent provisioned BitLocker, held the key internally, and on removal left the volume encrypted with no recoverable protector from an Entra perspective. If a user gets locked out by a TPM change, a firmware update, or a boot integrity failure, the device is unrecoverable.</p>
+      <p>Fully encrypted. Zero key protectors. <code class="long">BackupToAAD-BitLockerKeyProtector</code> has nothing to work with because no <code>RecoveryPassword</code> protector exists. The agent provisioned BitLocker, held the key internally, and on removal left the volume encrypted with no recoverable protector from an Entra perspective. If a user gets locked out by a TPM change, a firmware update, or a boot integrity failure, the device is unrecoverable.</p>
 
       <p>The manual fix is the Entra portal: find each device, click "Backup recovery key." That works on one device. It does not work on a fleet.</p>
 
@@ -100,7 +98,7 @@ KeyProtector         : &#123;&#125;</code></pre>
 
       <p>This script makes no changes. It reports the BitLocker state per device so you know which path each device needs before anything is modified.</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$vol = Get-BitLockerVolume -MountPoint C:
 $protectors = $vol.KeyProtector
 
@@ -127,11 +125,11 @@ if ($protectors.Count -eq 0) &#123;
 
       <p>The Intune Device status tab shows only Succeeded or Failed. To see what the script actually reported per device, read <code>resultMessage</code> via Graph:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>$scriptId = "your-script-id-here"
 
 $results = Invoke-MgGraphRequest -Method GET `
-    -Uri "https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/$scriptId/deviceRunStates"
+    -Uri "https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/<wbr>$scriptId/deviceRunStates"
 
 $results["value"] | ForEach-Object &#123;
     Write-Host "================================"
@@ -142,7 +140,7 @@ $results["value"] | ForEach-Object &#123;
     Write-Host ""
 &#125;</code></pre>
 
-      <p>Requires <code>Connect-MgGraph</code> with <code>DeviceManagementScripts.Read.All</code>. Note that <code>Invoke-MgGraphRequest</code> returns hashtables: index with <code>$results["value"]</code>, not <code>Select-Object -ExpandProperty value</code>.</p>
+      <p>Requires <code>Connect-MgGraph</code> with <code class="long">DeviceManagementScripts.Read.All</code>. Note that <code>Invoke-MgGraphRequest</code> returns hashtables: index with <code>$results["value"]</code>, not <code class="long">Select-Object -ExpandProperty value</code>.</p>
 
       <p>Devices reporting <code>KeyProtectorCount: 0</code> go to Path 1. Deploy the escrow script to those.</p>
 
@@ -150,7 +148,7 @@ $results["value"] | ForEach-Object &#123;
 
       <p>Same deployment settings as the survey. The script checks for an existing <code>RecoveryPassword</code> protector, adds one if missing, then escrows every <code>RecoveryPassword</code> protector to Entra ID.</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>try &#123;
     $drive = $env:SystemDrive
 
@@ -193,7 +191,7 @@ $results["value"] | ForEach-Object &#123;
 
       <p>On an idle device with no logon or unlock events, a newly assigned platform script will not run for hours. That is not a failure. It is expected timer behaviour. Watch the IME log and you will see the timer set with no immediate execution:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>set timer, start the timer for workload PowerShell</code></pre>
 
       <p>Then nothing for up to eight hours, unless something triggers early evaluation.</p>
@@ -204,12 +202,12 @@ $results["value"] | ForEach-Object &#123;
 
       <p>To force immediate evaluation during testing, restart the IME service as a local administrator:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Restart-Service IntuneManagementExtension -Force</code></pre>
 
-      <p>After restart, the IME log shows <code>Delaying PS and Win32 app workload checkins by seconds = 237</code>. Execution begins roughly four minutes later. Watch the AgentExecutor log to confirm the script ran:</p>
+      <p>After restart, the IME log shows <code class="long">Delaying PS and Win32 app workload checkins by seconds = 237</code>. Execution begins roughly four minutes later. Watch the AgentExecutor log to confirm the script ran:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Get-Content "C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AgentExecutor.log" -Tail 30 | Where-Object &#123;
     $_ -like "*BitLocker*" -or
     $_ -like "*recovery*" -or
@@ -223,7 +221,7 @@ $results["value"] | ForEach-Object &#123;
 
       <p>Read the escrow script's <code>resultMessage</code> via the same Graph call as the survey. A successful run shows the <code>KeyProtectorId</code> confirmation line:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>No recovery password protector found. Adding one now.
 Recovery password protector added successfully.
 Recovery key escrowed to Entra ID. KeyProtectorId: &#123;XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX&#125;
@@ -235,7 +233,7 @@ STATUS: Completed successfully on DEVICE-NAME</code></pre>
 
       <p>If you add scopes to an existing Graph session without disconnecting first, you get 403 errors on every call. A bare <code>Connect-MgGraph</code> with new scope parameters reuses the cached MSAL token and does not acquire the new permissions. Always <code>Disconnect-MgGraph</code> before reconnecting with additional scopes.</p>
 
-      <p>The <code>syncDevice</code> action requires <code>DeviceManagementManagedDevices.PrivilegedOperations.All</code>. The device-list read scope is not sufficient. Missing that scope returns 403 Forbidden on the sync call even after a fresh connect if you did not disconnect first.</p>
+      <p>The <code>syncDevice</code> action requires <code class="long">DeviceManagementManagedDevices.PrivilegedOperations.All</code>. The device-list read scope is not sufficient. Missing that scope returns 403 Forbidden on the sync call even after a fresh connect if you did not disconnect first.</p>
 
       <h2>Platform scripts run once</h2>
 
@@ -250,11 +248,11 @@ STATUS: Completed successfully on DEVICE-NAME</code></pre>
         <li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/bitlocker-group-policy-settings" target="_blank" rel="noopener">BitLocker CSP and group policy settings</a></li>
       </ul>
 
-      <h2>error messages and what they mean</h2>
+      <h2>Error messages and what they mean</h2>
       <div class="troubleshoot-list">
         <div class="troubleshoot-item">
           <h3>Get-BitLockerVolume returns KeyProtector: {}</h3>
-          <p>The volume is fully encrypted but there is no RecoveryPassword protector attached. This happens when a third-party agent like Sophos provisioned BitLocker without creating a protector for Entra to escrow. <code>BackupToAAD-BitLockerKeyProtector</code> has nothing to back up. The fix is to add a RecoveryPassword protector first using <code>Add-BitLockerKeyProtector -RecoveryPasswordProtector</code>, then escrow it.</p>
+          <p>The volume is fully encrypted but there is no RecoveryPassword protector attached. This happens when a third-party agent like Sophos provisioned BitLocker without creating a protector for Entra to escrow. <code class="long">BackupToAAD-BitLockerKeyProtector</code> has nothing to back up. The fix is to add a RecoveryPassword protector first using <code class="long">Add-BitLockerKeyProtector -RecoveryPasswordProtector</code>, then escrow it.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>BackupToAAD-BitLockerKeyProtector does not return any output and the key does not appear in Entra</h3>
@@ -262,23 +260,23 @@ STATUS: Completed successfully on DEVICE-NAME</code></pre>
         </div>
         <div class="troubleshoot-item">
           <h3>Intune platform script shows Succeeded but the key is not in Entra</h3>
-          <p>The Intune Device status tab shows only whether the script executed without a terminating error, not whether the escrow actually succeeded. Use <code>Get-PlatformScriptRunStates.ps1</code> to read the full <code>resultMessage</code> field via Graph and check the <code>KeyProtectorId</code> confirmation line. Also check the device in Entra under Devices and look for a BitLocker key entry.</p>
+          <p>The Intune Device status tab shows only whether the script executed without a terminating error, not whether the escrow actually succeeded. Use <code class="long">Get-PlatformScriptRunStates.ps1</code> to read the full <code>resultMessage</code> field via Graph and check the <code>KeyProtectorId</code> confirmation line. Also check the device in Entra under Devices and look for a BitLocker key entry.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>Platform script does not run after being assigned in Intune</h3>
-          <p>The Intune portal Sync button and the Graph syncDevice action do not trigger IME PowerShell platform scripts. They only wake the OMA-DM client. The IME evaluates platform scripts on its own internal timer of roughly eight hours, or immediately on user logon, logoff, or unlock. To force evaluation during testing, restart the <code>IntuneManagementExtension</code> service as a local administrator and wait 237 seconds.</p>
+          <p>The Intune portal Sync button and the Graph syncDevice action do not trigger IME PowerShell platform scripts. They only wake the OMA-DM client. The IME evaluates platform scripts on its own internal timer of roughly eight hours, or immediately on user logon, logoff, or unlock. To force evaluation during testing, restart the <code class="long">IntuneManagementExtension</code> service as a local administrator and wait 237 seconds.</p>
         </div>
         <div class="troubleshoot-item">
           <h3>syncDevice returns 403 Forbidden</h3>
-          <p>The app registration is missing the <code>DeviceManagementManagedDevices.PrivilegedOperations.All</code> Graph scope. This scope is required for the syncDevice action and is separate from the read scopes. Add it to the app registration and reconnect with all scopes in a single <code>Connect-MgGraph</code> call after running <code>Disconnect-MgGraph</code> first.</p>
+          <p>The app registration is missing the <code class="long">DeviceManagementManagedDevices.PrivilegedOperations.All</code> Graph scope. This scope is required for the syncDevice action and is separate from the read scopes. Add it to the app registration and reconnect with all scopes in a single <code>Connect-MgGraph</code> call after running <code>Disconnect-MgGraph</code> first.</p>
         </div>
       </div>
 
       <div class="callout">
         <p>Both platform scripts, the admin-side Graph helpers, and a sanitized sample survey output are in the GitHub repository.</p>
         <div class="btn-row">
-          <a href="https://github.com/hiaror/intune-bitlocker-entra-escrow" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
-          <a href="/contact" class="btn btn-ghost">Work with me →</a>
+          <a href="https://github.com/hiaror/intune-bitlocker-entra-escrow" target="_blank" rel="noopener" class="btn btn-ghost"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>View on GitHub</a>
+          <a href="/contact/" class="btn btn-work">Work with me</a>
         </div>
       </div>
 

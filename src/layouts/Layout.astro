@@ -242,12 +242,21 @@ const themePicker = false;
     if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); hamburger.focus(); }
   });
 
-  // Copy buttons, on command blocks only. The label in front of a block says what it is:
-  // "PowerShell" is a command. "// run this" and the like are the older labels, on pages
-  // that are not redesigned yet. A code block without a label counts as a command too.
-  const commandLabel = /^(powershell\b|\/\/\s+(run this|powershell|example))/i;
+  // Copy buttons, on command and input blocks only. The label in front of a block says what
+  // it is: "PowerShell" is a command, "CSV" is input. "// powershell" is the older label, on
+  // the lookup tool page. A code block without a label counts as a command too.
+  const commandLabel = /^(powershell|csv|\/\/ powershell)\b/i;
   const copyIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   const doneIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  // Parameters and cmdlets, such as -Scopes or Get-MgUser. A long command wraps in front of such
+  // a name, never after the hyphen in it.
+  const names = /(^|[^\w\/.-])([a-z]*(?:-[a-z]\w*)+)(?![^<]*>)/gi;
+
+  // Long commands inside a sentence. Permission names wrap after a dot.
+  document.querySelectorAll('.article code.long').forEach((code) => {
+    code.innerHTML = code.innerHTML.replace(names, '$1<span class="name">$2</span>').replace(/\.(?=[A-Z])/g, '.<wbr>');
+  });
 
   document.querySelectorAll('pre:not([data-no-copy])').forEach((pre) => {
     const before = pre.previousElementSibling;
@@ -261,13 +270,20 @@ const themePicker = false;
       pre.before(label);
     }
 
-    // A long command wraps in front of a parameter, never between the hyphen and its name.
+    // Web addresses and paths wrap after a slash. Names longer than 29 characters may break, or
+    // they would not fit on a small phone. A backtick at the end of a line stays with the word
+    // before it.
     const code = pre.querySelector('code') || pre;
-    code.innerHTML = code.innerHTML.replace(/(^|\s)(-[a-z]\w*)(?![^<]*>)/gi, '$1<span class="whitespace-nowrap">$2</span>');
+    code.innerHTML = code.innerHTML
+      .replace(/(?:https?:\/\/|[a-z]:\\|\.\\)[^\s"'<]+/gi, (path) => path.replace(/(\w[/\\])(?=[\w.$])/g, '$1<wbr>'))
+      .replace(names, (all, gap, name) =>
+        name.length > 29 ? all : `${gap}<span class="whitespace-nowrap">${name}</span>`)
+      .replace(/ `(?=\n)/g, '<span class="whitespace-nowrap"> `</span>');
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'copy-btn';
+    copyBtn.setAttribute('aria-live', 'polite');
     copyBtn.innerHTML = copyIcon + ' Copy';
     copyBtn.addEventListener('click', async () => {
       try {
