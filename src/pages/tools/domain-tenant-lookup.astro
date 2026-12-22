@@ -45,10 +45,9 @@ import Layout from '../../layouts/Layout.astro';
 
   <section class="page wrap">
     <article class="article">
-      <div class="post-meta reveal">
-        <a href="/tools">&larr; all tools</a>
-        <span class="dot"></span>
-        <span class="tag">free tool &middot; entra id &middot; custom domains</span>
+      <div class="post-meta">
+        <a href="/tools/" class="back">← All tools</a>
+        <span>Free tool &middot; Entra ID &middot; Custom domains</span>
       </div>
 
       <h1>Domain Tenant Lookup: find the tenant that holds a domain.</h1>
@@ -62,22 +61,22 @@ import Layout from '../../layouts/Layout.astro';
         </div>
       </noscript>
 
-      <form class="form lookup-form" id="lookupForm" novalidate>
-        <div class="field">
+      <form class="form lookup-form callout" id="lookupForm" novalidate>
+        <div class="full">
           <label for="domainInput">Domain</label>
           <input id="domainInput" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoso.com" required aria-describedby="domainHint" />
         </div>
-        <div class="field">
+        <div class="full">
           <label for="compareInput">Compare with another domain (optional)</label>
           <input id="compareInput" name="compareDomain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoso.onmicrosoft.com" aria-describedby="domainHint" />
         </div>
-        <div class="response-line" id="domainHint">Paste a domain, an email address or a URL. It is reduced to the domain name before the lookup, and a leading www. is removed.</div>
-        <button type="submit" class="btn btn-primary lookup-btn" id="lookupBtn" disabled>Look up <span class="arrow">→</span></button>
-        <div class="response-line" id="lookupStatus" role="status"></div>
-        <div class="form-msg err" id="lookupErr" role="alert"></div>
+        <div class="full" id="domainHint">Paste a domain, an email address or a URL. It is reduced to the domain name before the lookup, and a leading www. is removed.</div>
+        <button type="submit" class="btn btn-primary" id="lookupBtn" disabled>Look up</button>
+        <div class="full" id="lookupStatus" role="status"></div>
+        <div class="full sent err" id="lookupErr" role="alert"></div>
       </form>
 
-      <div class="lookup-results" id="lookupResults" aria-live="polite"></div>
+      <div id="lookupResults" aria-live="polite"></div>
 
       <h2>What the results mean</h2>
       <ul>
@@ -92,10 +91,10 @@ import Layout from '../../layouts/Layout.astro';
 
       <h2>Prefer PowerShell?</h2>
       <p>The same realm lookup runs from any PowerShell session, with no module and no sign-in:</p>
-      <div class="code-label">// powershell</div>
+      <div class="code-label">PowerShell</div>
       <pre><code id="psCommand">Invoke-RestMethod "https://login.microsoftonline.com/getuserrealm.srf?login=test@contoso.com&amp;json=1"</code></pre>
       <p>For the tenant ID, cloud and region in one step, and a comparison between two domains, use <a href="https://github.com/hiaror/entra-domain-tenant-release/blob/main/scripts/Get-DomainTenant.ps1" target="_blank" rel="noopener">Get-DomainTenant.ps1</a> from the <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener">entra-domain-tenant-release</a> repository on GitHub. The repository also walks through releasing a domain from a tenant you administer.</p>
-      <p>For the real release behind this tool, from the lookup that returned my own name to a forceDelete that was accepted and still failed, read <a href="/blog/entra-domain-tenant-release">Domain already added to another Microsoft 365 organisation: find the tenant and release it</a>.</p>
+      <p>For the real release behind this tool, from the lookup that returned my own name to a forceDelete that was accepted and still failed, read <a href="/blog/entra-domain-tenant-release/">Domain already added to another Microsoft 365 organisation: find the tenant and release it</a>.</p>
 
       <h2>Privacy</h2>
       <p>When you run a lookup, your browser sends the domain names you entered to this site's lookup service. The service queries two public Microsoft sign-in endpoints, getuserrealm.srf and the tenant's OpenID configuration document, and returns a short summary to your browser. Microsoft receives the request from this site's service, not from your browser. The lookup code on this site does not log or store the domains you enter.</p>
@@ -145,11 +144,11 @@ import Layout from '../../layouts/Layout.astro';
     const DISAGREE_TEXT = 'The two lookups disagree: the realm lookup found no tenant, but a tenant ID came back. Do not treat the domain as free to verify. Try again in a moment.';
 
     const STATUS_BADGE: Record<View, string> = {
-      Managed: 'claimed',
-      Federated: 'claimed',
-      Unknown: 'unclaimed',
-      'Other cloud': 'claimed',
-      Inconclusive: 'unclear',
+      Managed: '',
+      Federated: '',
+      Unknown: ' free',
+      'Other cloud': '',
+      Inconclusive: ' unclear',
     };
 
     const WORLDWIDE_CLOUD = 'microsoftonline.com';
@@ -230,9 +229,9 @@ import Layout from '../../layouts/Layout.astro';
     }
 
     function row(label: string, value: string | Node): HTMLDivElement {
-      const line = el('div', 'row');
-      line.appendChild(el('span', 'k', label));
-      const cell = el('span', 'v');
+      const line = el('div');
+      line.appendChild(el('dt', undefined, label));
+      const cell = el('dd');
       if (typeof value === 'string') cell.textContent = value;
       else cell.appendChild(value);
       line.appendChild(cell);
@@ -249,7 +248,7 @@ import Layout from '../../layouts/Layout.astro';
       if (!result.tenantId) return 'None found';
       const wrap = el('span', 'lookup-tenant');
       const id = el('span', undefined, result.tenantId);
-      const copy = el('button', 'btn btn-ghost lookup-copy', 'Copy');
+      const copy = el('button', 'copy-btn', 'Copy');
       copy.type = 'button';
       copy.setAttribute('aria-label', 'Copy the tenant ID for ' + result.domain);
       const tenantId = result.tenantId;
@@ -268,19 +267,21 @@ import Layout from '../../layouts/Layout.astro';
     }
 
     function resultCard(result: DomainResult): HTMLDivElement {
-      const card = el('div', 'about-card lookup-card');
+      const card = el('div', 'callout lookup-card');
       const head = el('div', 'head');
-      head.appendChild(el('span', 'lookup-domain', result.domain));
+      head.appendChild(el('h3', undefined, result.domain));
       const view = viewOf(result);
-      head.appendChild(el('span', 'tool-badge ' + STATUS_BADGE[view], view));
+      head.appendChild(el('span', 'pill' + STATUS_BADGE[view], view));
+      const rows = el('dl', 'facts');
       card.appendChild(head);
-      card.appendChild(row('Status', lookupsDisagree(result) ? DISAGREE_TEXT : STATUS_TEXT[view]));
-      card.appendChild(row('Organisation', result.organisation || 'Not returned'));
-      card.appendChild(row('Tenant ID', tenantCell(result)));
-      card.appendChild(row('Cloud', cloudText(result.cloud)));
-      card.appendChild(row('Region code', result.region || 'Not returned'));
+      card.appendChild(rows);
+      rows.appendChild(row('Status', lookupsDisagree(result) ? DISAGREE_TEXT : STATUS_TEXT[view]));
+      rows.appendChild(row('Organisation', result.organisation || 'Not returned'));
+      rows.appendChild(row('Tenant ID', tenantCell(result)));
+      rows.appendChild(row('Cloud', cloudText(result.cloud)));
+      rows.appendChild(row('Region code', result.region || 'Not returned'));
       if (result.status === 'Federated') {
-        card.appendChild(row('Identity provider', result.identityProvider || 'Not returned'));
+        rows.appendChild(row('Identity provider', result.identityProvider || 'Not returned'));
       }
       return card;
     }

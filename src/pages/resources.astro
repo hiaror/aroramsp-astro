@@ -1,5 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const repos = [
+  {
+    name: "Exchange Online mailbox cleanup via Microsoft Graph PowerShell",
+    text: "CSV-driven Exchange Online mailbox cleanup using Microsoft Graph. Dry-run first, multi-pass deletes with retry logic, and a per-mailbox transient ceiling so one noisy mailbox cannot stall the run. Audit-grade CSV reporting included.",
+    repo: "https://github.com/hiaror/graph-exchange-mailbox-cleanup",
+  },
+  {
+    name: "Exchange Online mailbox size reporting",
+    text: "PowerShell that pulls mailbox sizes from Exchange Online into a sortable CSV. Normalises ByteQuantifiedSize strings into numeric GB columns, handles primary and archive mailboxes, ready for tenant-to-tenant migration planning.",
+    repo: "https://github.com/hiaror/exo-mailbox-size-report",
+  },
+  {
+    name: "Legacy BIOS to UEFI conversion and Windows 11 25H2 upgrade guide",
+    text: "Step-by-step guide to convert MBR to GPT and switch from Legacy BIOS to UEFI without reinstalling Windows, then upgrade to Windows 11 25H2. Covers MBR2GPT, BitLocker handling, UEFI boot repair, and the in-place upgrade path.",
+    repo: "https://github.com/hiaror/windows11-uefi-upgrade-guide",
+  },
+  {
+    name: "Windows LAPS fleet audit via Microsoft Graph",
+    text: "End-to-end Windows LAPS fleet audit via Microsoft Graph PowerShell. Cross-references Intune inventory against escrow records, categorises devices by Windows 11 24H2 eligibility for WLapsAdmin, and confirms per-device account names through the beta endpoint.",
+    repo: "https://github.com/hiaror/intune-laps-fleet-audit-graph",
+  },
+  {
+    name: "Hybrid Entra registration fix for LAPS escrow failures",
+    text: "Diagnose and remediate broken Hybrid Entra ID device registration that silently blocks Windows LAPS escrow. Surfaces alternativeSecurityIds via the Graph beta endpoint, with a verified dsregcmd leave-and-rejoin remediation procedure.",
+    repo: "https://github.com/hiaror/intune-laps-hybrid-registration-fix",
+  },
+  {
+    name: "AroraMSP M365 Audit Scripts",
+    text: "Two PowerShell scripts that run a full Microsoft 365 tenant security audit and mailbox storage report. Certificate-based app authentication, 20 security checks in 5 categories (identity, email security, licensing, endpoint and app registrations). Each report is one HTML file that opens in a browser.",
+    repo: "https://github.com/hiaror/aroramsp-audit-scripts",
+  },
+  {
+    name: "Finding and releasing a domain stuck in another Entra tenant",
+    text: "Home realm discovery to find which Microsoft Entra tenant holds a custom domain, then a Microsoft Graph PowerShell path to release it from a tenant you administer. Covers users that block removal, forceDelete behaviour, and verification in the new tenant. Validated on a real tenant with sanitised logs.",
+    repo: "https://github.com/hiaror/entra-domain-tenant-release",
+  },
+  {
+    name: "Finding and fixing forwards rewritten to onmicrosoft.com",
+    text: "Read-only Exchange Online PowerShell and message trace steps to find mailbox forwards that fail with 550 5.7.236 because the Sender Rewriting Scheme moved them to the onmicrosoft.com domain. Covers two fixes, a managed default domain or a shorter envelope sender, with Salesforce as the worked example. The cause and the Salesforce fix were confirmed on a real tenant.",
+    repo: "https://github.com/hiaror/exchange-srs-onmicrosoft-limit",
+  },
+];
+const github = '<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>';
+const icon = { xmlns: "http://www.w3.org/2000/svg", width: 16, height: 16, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" };
 ---
 <Layout
   title="Resources · AroraMSP"
@@ -18,103 +63,38 @@ import Layout from '../layouts/Layout.astro';
       <p>Sanitised, production-tested PowerShell scripts, reference guides, and sample outputs published as public GitHub repositories. Each repo includes usage examples and a breakdown of what the tool does and why.</p>
     </div>
 
-    <div class="resource-anchors">
-      <a href="#open-source-tooling" class="resource-anchor-pill">open-source tooling</a>
-      <a href="#sample-outputs" class="resource-anchor-pill">sample outputs</a>
-    </div>
+    <nav class="more-row page-nav" aria-label="On this page">
+      <a href="#open-source-tooling" class="more">Open-source tooling</a>
+      <a href="#sample-outputs" class="more">Sample outputs</a>
+    </nav>
 
-    <div class="resource-section">
-      <div class="sec-label" id="open-source-tooling">Open-Source Tooling</div>
-      <div class="resource-list">
-        <div class="resource-card reveal reveal-delay-1">
-          <h3>Exchange Online mailbox cleanup via Microsoft Graph PowerShell</h3>
-          <p>CSV-driven Exchange Online mailbox cleanup using Microsoft Graph. Dry-run first, multi-pass deletes with retry logic, and a per-mailbox transient ceiling so one noisy mailbox cannot stall the run. Audit-grade CSV reporting included.</p>
-          <a href="https://github.com/hiaror/graph-exchange-mailbox-cleanup" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-2">
-          <h3>Exchange Online mailbox size reporting</h3>
-          <p>PowerShell that pulls mailbox sizes from Exchange Online into a sortable CSV. Normalises ByteQuantifiedSize strings into numeric GB columns, handles primary and archive mailboxes, ready for tenant-to-tenant migration planning.</p>
-          <a href="https://github.com/hiaror/exo-mailbox-size-report" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-3">
-          <h3>Legacy BIOS to UEFI conversion and Windows 11 25H2 upgrade guide</h3>
-          <p>Step-by-step guide to convert MBR to GPT and switch from Legacy BIOS to UEFI without reinstalling Windows, then upgrade to Windows 11 25H2. Covers MBR2GPT, BitLocker handling, UEFI boot repair, and the in-place upgrade path.</p>
-          <a href="https://github.com/hiaror/windows11-uefi-upgrade-guide" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-4">
-          <h3>Windows LAPS fleet audit via Microsoft Graph</h3>
-          <p>End-to-end Windows LAPS fleet audit via Microsoft Graph PowerShell. Cross-references Intune inventory against escrow records, categorises devices by Windows 11 24H2 eligibility for WLapsAdmin, and confirms per-device account names through the beta endpoint.</p>
-          <a href="https://github.com/hiaror/intune-laps-fleet-audit-graph" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-1">
-          <h3>Hybrid Entra registration fix for LAPS escrow failures</h3>
-          <p>Diagnose and remediate broken Hybrid Entra ID device registration that silently blocks Windows LAPS escrow. Surfaces alternativeSecurityIds via the Graph beta endpoint, with a verified dsregcmd leave-and-rejoin remediation procedure.</p>
-          <a href="https://github.com/hiaror/intune-laps-hybrid-registration-fix" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-2">
-          <h3>AroraMSP M365 Audit Scripts</h3>
-          <p>Two PowerShell scripts that run a full Microsoft 365 tenant security audit and mailbox storage report. Certificate-based app authentication, 20 security checks in 5 categories (identity, email security, licensing, endpoint and app registrations), self-contained HTML output reports. No third-party dependencies.</p>
-          <a href="https://github.com/hiaror/aroramsp-audit-scripts" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-3">
-          <h3>Finding and releasing a domain stuck in another Entra tenant</h3>
-          <p>Home realm discovery to find which Microsoft Entra tenant holds a custom domain, then a Microsoft Graph PowerShell path to release it from a tenant you administer. Covers users that block removal, forceDelete behaviour, and verification in the new tenant. Validated on a real tenant with sanitised logs.</p>
-          <a href="https://github.com/hiaror/entra-domain-tenant-release" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-
-        <div class="resource-card reveal reveal-delay-4">
-          <h3>Finding and fixing forwards rewritten to onmicrosoft.com</h3>
-          <p>Read-only Exchange Online PowerShell and message trace steps to find mailbox forwards that fail with 550 5.7.236 because the Sender Rewriting Scheme moved them to the onmicrosoft.com domain. Covers two fixes, a managed default domain or a shorter envelope sender, with Salesforce as the worked example. The cause and the Salesforce fix were confirmed on a real tenant.</p>
-          <a href="https://github.com/hiaror/exchange-srs-onmicrosoft-limit" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-        </div>
+    <div class="page-section">
+      <div class="page-head"><h2 id="open-source-tooling">Open-source tooling</h2></div>
+      <div class="grid-2">
+        {repos.map((repo) => (
+          <div class="card">
+            <h3>{repo.name}</h3>
+            <p>{repo.text}</p>
+            <div class="card-actions">
+              <a href={repo.repo} target="_blank" rel="noopener" class="btn btn-ghost"><svg {...icon} set:html={github} />View on GitHub</a>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
-    <div class="resource-section">
-      <div class="sec-label" id="sample-outputs">Sample Outputs</div>
-      <div class="sample-list">
-        <a href="/blog/samples/M365-Audit-Report-Sample" class="resource-card reveal reveal-delay-1">
-          <div class="resource-meta">aroramsp.com/blog/samples</div>
+    <div class="page-section">
+      <div class="page-head"><h2 id="sample-outputs">Sample outputs</h2></div>
+      <div class="grid-2">
+        <a href="/blog/samples/M365-Audit-Report-Sample/" class="post-card">
           <h3>Sample M365 Tenant Audit Report</h3>
-          <p>A real audit report output generated against a sample tenant. Shows exactly what you receive after an AroraMSP Tenant Health Audit - 20 checks across 5 categories with PASS, FAIL, and WARNING status per finding.</p>
-          <span class="read">view sample <span class="arrow">→</span></span>
+          <p>A real audit report output generated against a sample tenant. Shows what the audit toolkit produces: 20 checks across 5 categories with PASS, FAIL, and WARNING status per finding. The Tenant Health Audit also includes a findings document in plain English.</p>
+          <span class="read">View sample</span>
         </a>
-
-        <a href="/blog/samples/Mailbox-Report-Sample" class="resource-card reveal reveal-delay-2">
-          <div class="resource-meta">aroramsp.com/blog/samples</div>
+        <a href="/blog/samples/Mailbox-Report-Sample/" class="post-card">
           <h3>Sample Mailbox Storage Report</h3>
           <p>A real mailbox report output showing Exchange Online mailbox sizes, archive status, and quota usage across a sample tenant. Demonstrates the sortable HTML report format generated by the audit scripts.</p>
-          <span class="read">view sample <span class="arrow">→</span></span>
+          <span class="read">View sample</span>
         </a>
       </div>
     </div>

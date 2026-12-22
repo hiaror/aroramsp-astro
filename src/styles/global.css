@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /* AroraMSP shared styles.
-   Order: colours and fonts, base, header, buttons, cards, footer, home page, buyer pages, articles.
-   After those come the pages that still have their older styles. */
+   Order: colours and fonts, base, header, buttons, cards, footer, home page, other pages, articles. */
 
 /* === Colours and fonts === */
 :root {
@@ -45,24 +44,6 @@
   --pad: clamp(20px, 4vw, 40px);
   --nav-h: 76px;
   --measure: 60ch;
-
-  /* Names that the older page styles still use */
-  --bg: var(--page);
-  --bg-1: var(--card);
-  --bg-2: var(--tint);
-  --bg-3: var(--tint-2);
-  --line: var(--border);
-  --line-2: var(--border-strong);
-  --fg: var(--text);
-  --fg-dim: var(--text-soft);
-  --fg-mute: var(--text-mute);
-  --accent: var(--link);
-  --accent-fill: var(--link-fill);
-  --accent-soft: color-mix(in oklab, var(--link) 20%, transparent);
-  --accent-line: color-mix(in oklab, var(--link) 40%, transparent);
-  --cyan: var(--link);
-  --cyan-soft: var(--accent-soft);
-  --cyan-line: var(--accent-line);
 }
 
 /* The dark theme: the same warm greys, turned around. Screens only, so that a page always
@@ -100,7 +81,7 @@
 * { box-sizing: border-box; }
 *, *::before, *::after { max-width: 100%; }
 html, body { margin: 0; padding: 0; }
-html { scroll-padding-top: calc(var(--nav-h) + 24px); }
+html { overflow-x: clip; scroll-padding-top: calc(var(--nav-h) + 24px); }
 body {
   display: flex;
   flex-direction: column;
@@ -126,7 +107,7 @@ pre, pre code { white-space: pre; word-break: normal; }
 .wrap-output, .wrap-output code { white-space: pre-wrap; word-break: break-word; }
 
 ::placeholder { color: var(--text-mute); opacity: 1; }
-::selection { background: var(--accent-soft); color: var(--text); }
+::selection { background: color-mix(in oklab, var(--link) 20%, transparent); color: var(--text); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 .wrap {
@@ -318,7 +299,7 @@ pre, pre code { white-space: pre; word-break: normal; }
 
 .btn-ghost { background: var(--card); border-color: var(--link); color: var(--link); }
 .btn-ghost:hover { background: var(--link-soft); border-color: var(--link-hover); color: var(--link-hover); }
-.btn-primary { background: var(--accent-fill); color: #ffffff; }
+.btn-primary { background: var(--link-fill); color: #ffffff; }
 .btn-primary:hover { background: var(--link-fill-hover); }
 
 /* === Cards === */
@@ -488,7 +469,7 @@ footer {
   .steps { padding: 6px 22px; }
 }
 
-/* === What I do, Tools, Services, Pricing, Contact, Process, FAQ and About === */
+/* === All other pages, except the posts === */
 .page-section { margin-top: clamp(56px, 5.5vw, 72px); }
 .page-section > .page-head { margin-bottom: 28px; }
 .page-section > .page-head:last-child { margin-bottom: 0; }
@@ -504,8 +485,6 @@ footer {
 .price { font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.012em; font-variant-numeric: tabular-nums; }
 .card .price { color: var(--text); }
 .price small { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--text-soft); }
-
-.pill { padding: 2px 12px; border-radius: 999px; background: var(--link-soft); color: var(--link); font-weight: 600; }
 
 /* What I do: the services, with the toolkit beside them */
 .with-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 24px; }
@@ -594,12 +573,17 @@ footer {
 .stages .post-meta { margin: 0; }
 .stages p { padding-top: 6px; }
 
-/* Contact */
+/* Resources: repositories and samples, two in a row */
+.page-nav { margin-top: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid-2 .card { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Contact, and the form of the lookup tool */
 .page-head .sub { margin-bottom: 8px; font-size: 23px; font-weight: 600; line-height: 1.3; color: var(--text); }
-.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
-.contact-form .full { grid-column: 1 / -1; }
-.contact-form label { display: block; margin-bottom: 6px; font-weight: 600; }
-.contact-form :is(input, select, textarea) {
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.form .full { grid-column: 1 / -1; }
+.form label { display: block; margin-bottom: 6px; font-weight: 600; }
+.form :is(input, select, textarea) {
   display: block;
   width: 100%;
   min-height: 48px;
@@ -610,11 +594,11 @@ footer {
   color: var(--text);
   font: inherit;
 }
-.contact-form textarea { resize: vertical; }
-.contact-form .sent { display: none; margin-top: 16px; font-weight: 600; color: var(--good); }
-.contact-form .sent.err { color: var(--red); }
-.contact-form .sent.show { display: block; }
-.contact-form .reply-time { margin-top: 16px; }
+.form textarea { resize: vertical; }
+.form .sent { display: none; margin-top: 16px; font-weight: 600; color: var(--good); }
+.form .sent.err { color: var(--red); }
+.form .sent.show { display: block; }
+.form .reply-time { margin-top: 16px; }
 
 /* Short facts: a label over its value */
 .facts { display: grid; gap: 14px; margin: 0; }
@@ -641,15 +625,16 @@ footer {
 }
 @media (max-width: 760px) {
   .tool-paid { grid-template-columns: 1fr; margin-bottom: 16px; }
-  .with-aside, .stack { gap: 16px; }
+  .with-aside, .stack, .grid-2 { gap: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
   .offers { grid-template-columns: 1fr; row-gap: 16px; }
   .offer { display: flex; flex-direction: column; grid-row: auto; }
   .offer .btn { align-self: stretch; }
   .familiar .points { columns: 1; }
   .stages li { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 16px; padding: 24px 0; }
   .stages p { grid-column: 1 / -1; }
-  .contact-form { grid-template-columns: 1fr; }
-  .contact-form .btn { width: 100%; }
+  .form { grid-template-columns: 1fr; }
+  .form .btn { width: 100%; }
   .questions summary { padding: 18px 22px; }
   .questions p { padding: 0 22px 20px; }
   /* On phones the offers are under each other. A short list keeps both prices on one screen. */
@@ -839,6 +824,23 @@ pre.has-bar::-webkit-scrollbar { display: none; }
 }
 .post-cta { margin-top: 32px; }
 
+/* Privacy and Terms */
+.article .updated { color: var(--text-mute); font-size: 16px; }
+
+/* Domain Tenant Lookup: the form and the result cards */
+.lookup-form { font-size: 16px; }
+.lookup-form .btn { justify-self: start; }
+.lookup-form .btn[disabled] { opacity: .6; cursor: progress; }
+.lookup-form [role="status"]:empty { display: none; }
+.lookup-form .sent { margin: 0; }
+.lookup-card .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+.article .lookup-card h3 { margin: 0; overflow-wrap: anywhere; }
+.article .lookup-card .facts { font-size: 16px; }
+.pill { padding: 2px 12px; border: 1px solid currentColor; border-radius: 999px; background: var(--card); color: var(--link); font-size: 15px; font-weight: 600; }
+.pill.free { color: var(--good); }
+.pill.unclear { color: var(--warn); }
+.lookup-tenant { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
 /* On phones the reading area uses the full width of the screen. */
 @media (max-width: 640px) {
   .page:has(> .article) { padding-block: 0; }
@@ -855,107 +857,3 @@ pre.has-bar::-webkit-scrollbar { display: none; }
   .troubleshoot-item,
   .callout { padding: 18px 20px; }
 }
-
-/* === Pages that still have their older styles === */
-
-/* === Page not found === */
-.not-found { max-width: 560px; padding: 60px 0; }
-.not-found-code { font-family: var(--mono); font-size: 96px; font-weight: 700; color: var(--cyan); line-height: 1; margin-bottom: 16px; opacity: 0.4; }
-.not-found h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px; color: var(--fg); }
-.not-found p { font-size: 16px; color: var(--fg-dim); line-height: 1.6; margin: 0 0 32px; }
-.not-found-links { display: flex; flex-wrap: wrap; gap: 12px; }
-/* === Result card of the lookup tool === */
-.about-card { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-1); padding: 18px; }
-.about-card .row { display: flex; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-family: var(--mono); font-size: 12px; }
-.about-card .row:last-child { border-bottom: none; }
-.about-card .row .k { color: var(--fg-mute); min-width: 100px; flex-shrink: 0; }
-.about-card .row .v { color: var(--fg); }
-.about-card .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: .06em; }
-/* === Form of the lookup tool === */
-.form { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-1); padding: 24px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-family: var(--mono); font-size: 11px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: .05em; }
-.field input, .field textarea, .field select { font-family: var(--sans); font-size: 14px; color: var(--fg); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 10px 12px; outline: none; transition: border-color .15s, background .15s; }
-.field textarea { resize: vertical; min-height: 80px; }
-.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); background: var(--bg-3); }
-.form-msg { font-family: var(--mono); font-size: 12px; color: var(--good); display: none; }
-.form-msg.show { display: block; }
-.form-msg.err { color: var(--red); }
-.response-line { font-family: var(--mono); font-size: 12px; color: var(--fg-mute); margin: 8px 0 0; }
-
-/* === Resources page styles === */
-html { overflow-x: clip; }
-.resource-anchors { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 36px; }
-.resource-anchor-pill {
-  display: inline-flex; align-items: center; padding: 8px 16px;
-  border: 1px solid var(--line); border-radius: 999px;
-  font-family: var(--mono); font-size: 12px; color: var(--cyan);
-  text-decoration: none; background: var(--bg-1);
-  transition: border-color .15s, background .15s;
-}
-.resource-anchor-pill:hover { border-color: var(--accent); background: var(--bg-2); }
-.resource-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
-@media (max-width: 768px) { .resource-list { grid-template-columns: 1fr; } }
-.sample-list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-.sample-list .resource-card { max-width: 100%; }
-.resource-section + .resource-section { margin-top: 48px; }
-.resource-section .sec-label { margin-bottom: 16px; }
-.resource-card {
-  display: block; padding: 22px 24px;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: var(--bg-1); color: var(--fg);
-  transition: border-color .2s, background .2s, transform .2s;
-}
-.resource-card:hover { border-color: var(--accent-line); background: var(--bg-2); transform: translateY(-1px); }
-.resource-meta { font-family: var(--mono); font-size: 11px; color: var(--cyan); margin-bottom: 10px; word-break: break-all; }
-.resource-card h3 {
-  margin: 0 0 8px; font-size: clamp(18px, 2vw, 22px);
-  font-weight: 600; letter-spacing: -.02em; line-height: 1.3;
-}
-.resource-card p { margin: 0 0 16px; color: var(--fg-dim); font-size: 14px; max-width: 60ch; }
-.resource-card .read {
-  margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--accent);
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.resource-card:hover .read .arrow { transform: translateX(3px); }
-.resource-card .arrow { transition: transform .15s ease; display: inline-block; }
-
-/* === Legal pages (privacy, terms) === */
-.legal { max-width: 760px; }
-.legal h2 { font-size: clamp(20px, 2.4vw, 24px); margin: 28px 0 10px; letter-spacing: -.01em; line-height: 1.25; color: var(--fg); font-weight: 600; }
-.legal p { color: var(--fg-dim); font-size: 15px; line-height: 1.7; margin: 0 0 14px; max-width: 64ch; }
-.legal a { color: var(--accent); border-bottom: 1px dashed var(--accent-line); }
-.legal a:hover { border-bottom-color: var(--accent); }
-
-/* === Labels of the lookup tool === */
-.tool-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 2px 9px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.tool-badge.free {
-  background: color-mix(in oklab, var(--good) 12%, transparent);
-  color: var(--good);
-}
-@media (max-width: 768px) {
-  .about-card .row { flex-direction: column; gap: 2px; }
-  .about-card .row .k { min-width: unset; }
-}
-
-/* === Domain Tenant Lookup tool === */
-.lookup-form { margin: 0 0 24px; }
-.lookup-btn { align-self: flex-start; }
-.lookup-btn[disabled] { opacity: .6; cursor: not-allowed; }
-.lookup-btn[aria-busy="true"] { cursor: progress; }
-.lookup-results .about-card { margin: 0 0 14px; }
-.lookup-card .head .lookup-domain { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--fg); overflow-wrap: anywhere; }
-.lookup-card .row .v { overflow-wrap: anywhere; }
-.lookup-tenant { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.lookup-copy { font-size: 11px; padding: 4px 10px; }
-.tool-badge.claimed { background: color-mix(in oklab, var(--accent) 15%, transparent); color: var(--accent); }
-.tool-badge.unclaimed { background: color-mix(in oklab, var(--good) 15%, transparent); color: var(--good); }
-.tool-badge.unclear { background: color-mix(in oklab, var(--warn) 15%, transparent); color: var(--warn); }

@@ -13,12 +13,12 @@ import Layout from '../layouts/Layout.astro';
     <div class="page-head">
       <div class="sec-label">Contact</div>
       <h1>Get in touch</h1>
-      <p class="sub">Let's scope your tenant.</p>
-      <p>Tell me where it hurts. I'll reply within one business day, usually faster. Discovery calls are free and have no deck.</p>
+      <p class="sub">Tell me about your tenant.</p>
+      <p>Tell me where it hurts. I will reply within one business day, usually faster. Discovery calls are free and have no deck.</p>
     </div>
 
     <div class="with-aside">
-      <form class="card contact-form" id="contactForm" action="https://formspree.io/f/xpqbjpln" method="POST">
+      <form class="card form" id="contactForm" action="https://formspree.io/f/xpqbjpln" method="POST">
         <div>
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jane Doe" />
@@ -53,13 +53,13 @@ import Layout from '../layouts/Layout.astro';
           </select>
         </div>
         <div class="full">
-          <label for="msg">What's going on?</label>
+          <label for="msg">What is going on?</label>
           <textarea id="msg" name="msg" rows="6" placeholder="Our Exchange to M365 migration stalled and our last IT provider ghosted us..."></textarea>
         </div>
         <div class="full">
           <button type="submit" class="btn btn-primary">Send message</button>
           <div aria-live="polite">
-            <p class="sent" id="formMsg">Sent. I'll reply within one business day.</p>
+            <p class="sent" id="formMsg">Sent. I will reply within one business day.</p>
             <p class="sent err" id="formErr">Something went wrong. Please email himanshu@aroramsp.com directly.</p>
           </div>
           <p class="reply-time">I respond to all enquiries within one business day.</p>
@@ -72,7 +72,7 @@ import Layout from '../layouts/Layout.astro';
           <h2>30 min discovery call</h2>
           <p>In 30 minutes we cover three things: what your current M365 environment looks like, where the most critical gaps are, and whether a formal engagement makes sense. You will leave with a clear picture of your risk areas regardless of whether we work together. No sales pitch, no obligation.</p>
           <div class="card-actions">
-            <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" class="btn btn-ghost" target="_blank" rel="noopener">Microsoft Bookings</a>
+            <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" class="btn btn-ghost" target="_blank" rel="noopener">Book a free call</a>
           </div>
         </div>
         <dl class="card facts">
