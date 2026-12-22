@@ -65,7 +65,7 @@ import { expYearsPlus } from '../../consts';
         <span>9 min read</span>
       </div>
 
-      <h1>Forwarded email failing with 550 5.7.236: why it counted against our onmicrosoft.com limit, and how we fixed it.</h1>
+      <h1>Forwarded email failing with <span class="whitespace-nowrap">550 5.7.236</span>: why it counted against our onmicrosoft.com limit, and how we fixed it.</h1>
 
       <p class="lede">The return path on the failed message was an address that nobody in the tenant had created. It started with <code>bounces+SRS=</code> and ended with our onmicrosoft.com domain, and because of it some customer emails were not reaching Salesforce. This is how I found where that address came from, why two settings in Salesforce were using up a limit in Microsoft 365, and what we changed to get the forwards working again.</p>
 
@@ -73,7 +73,7 @@ import { expYearsPlus } from '../../consts';
 
       <p>I support a Microsoft 365 tenant where shared mailboxes forward customer emails to Salesforce, which turns each one into a case. One day some of those forwards started to fail with 550 5.7.236. Microsoft lists this text for the error:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre><code>Your message can't be sent because your tenant has exceeded its daily limit for sending email to external recipients from your tenant's onmicrosoft.com domains</code></pre>
 
       <p>The limit itself is documented. Microsoft allows a tenant to send to 100 external recipients in a rolling window of 24 hours from its onmicrosoft.com domains, and rejects the rest. What confused me was that the messages that failed came from senders on other domains, so I could not see why they counted against a limit on ours. The failures also looked random. A forward could be delivered in the morning, and a similar one could fail in the afternoon.</p>
@@ -84,7 +84,7 @@ import { expYearsPlus } from '../../consts';
 
       <p>I expected to see the forwarding mailbox as the sender, but <code>sender_address</code> still showed the original sender. The answer was in the <code>return_path</code> column:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre class="scroll-output"><code>bounces+SRS=...@yourtenant.onmicrosoft.com</code></pre>
 
       <p>The same message had <code>SenderRewritten=True</code> in the <code>custom_data</code> column. Microsoft does not document that value as far as I could find, but it told me where to look next. Exchange Online had changed the sender while it was forwarding the message.</p>
@@ -93,12 +93,12 @@ import { expYearsPlus } from '../../consts';
 
       <p>Every email has two sender addresses. The From address is the one people see, and the envelope sender is the one that mail servers use for bounces and for SPF checks. When Exchange Online forwards a message to an external address, a feature called the Sender Rewriting Scheme replaces the envelope sender, so that SPF can still pass at the other end. Microsoft documents the normal form like this:</p>
 
-      <div class="code-label">// format</div>
+      <div class="code-label">Format</div>
       <pre><code>&lt;mailbox&gt;+SRS=&lt;hash&gt;=&lt;timestamp&gt;=&lt;sender domain&gt;=&lt;sender name&gt;@&lt;mailbox domain&gt;</code></pre>
 
       <p>That address uses the domain of the mailbox, so it would not have caused a problem for us. The same page explains what happens when the part before the @ would be longer than 64 characters. Exchange Online then uses a shorter form, and that form is on the default domain of the tenant:</p>
 
-      <div class="code-label">// format</div>
+      <div class="code-label">Format</div>
       <pre><code>bounces+SRS=&lt;hash&gt;=&lt;timestamp&gt;@&lt;default accepted domain&gt;</code></pre>
 
       <p>In this tenant the default domain was still the original onmicrosoft.com domain. Every forward with a sender address that was too long went out from that domain, and each one used up one of the 100 recipients. Once they were gone, the next forwards of this kind failed until the earlier ones were more than 24 hours old. That explained why the failures looked random and why they started later in the day.</p>
@@ -107,7 +107,7 @@ import { expYearsPlus } from '../../consts';
 
       <p>The next question was which senders had addresses that were too long. Much of the mail arriving in those mailboxes was sent by Salesforce itself, using our own domain in the From address. Those addresses were short. When I looked at the envelope sender, it was a different, much longer address. This example is invented, but it follows the format that Salesforce documents:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre class="scroll-output"><code>Return-Path: name=example.com__0abc1234567890def@abc123.bnc.salesforce.com
 From: name@example.com</code></pre>
 
@@ -117,18 +117,18 @@ From: name@example.com</code></pre>
 
       <p>If you see the same error, start with the default domain:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Connect-ExchangeOnline
 Get-AcceptedDomain | Format-Table DomainName, DomainType, Default -AutoSize</code></pre>
 
       <p>If the default is an onmicrosoft.com domain, the next thing to check is which mailboxes forward outside the organisation, and how long a sender address can be before the fallback is used. I wrote a small read-only script for that, which is in the <a href="https://github.com/hiaror/exchange-srs-onmicrosoft-limit" target="_blank" rel="noopener">GitHub repository</a>:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>.\scripts\Get-ForwardingRewriteRisk.ps1 | Format-Table -AutoSize</code></pre>
 
       <p>This output comes from running the script on invented mailboxes:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre class="scroll-output"><code>Default domain: yourtenant.onmicrosoft.com
 This is an onmicrosoft.com domain, so forwards that fall back count toward the limit.
 Mailboxes that forward to an external address: 2
@@ -142,19 +142,19 @@ support@yourdomain.com           cases@example.com      True            42</code
 
       <p>The script reads mailbox forwarding only. It does not check Inbox rules or groups with external members. Microsoft documents that a mail flow rule that redirects a message always uses the default domain, whatever the length, so list those rules as well:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Get-TransportRule -ResultSize Unlimited | Where-Object RedirectMessageTo | Format-Table Name, State, RedirectMessageTo -AutoSize</code></pre>
 
       <h2>Step 2: count the failures</h2>
 
       <p>The second script reads the failed messages, looks up the reason for each one and counts them by day. It needs version 3.7.0 or later of the ExchangeOnlineManagement module. I use it before and after a change, so that I can compare:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>.\scripts\Get-OnmicrosoftLimitFailure.ps1 -Days 3 | Format-Table -AutoSize</code></pre>
 
       <p>This is what it looks like on invented data, with a fix made on the second day:</p>
 
-      <div class="code-label">// output</div>
+      <div class="code-label">Output</div>
       <pre class="scroll-output"><code>Failed messages found: 92
 
 DayUtc     Failed Limit AutomaticReply Other LookupFailed NotChecked
@@ -169,7 +169,7 @@ DayUtc     Failed Limit AutomaticReply Other LookupFailed NotChecked
 
       <p>Microsoft's advice is to set the default domain to one of your own domains. If you can do that, start there, because it covers every sender and not only Salesforce. The new default has to be a verified custom domain that is managed. A federated domain, which is one that signs users in through an outside identity provider, cannot be the default. This shows which of your domains qualify:</p>
 
-      <div class="code-label">// run this</div>
+      <div class="code-label">PowerShell</div>
       <pre><code>Connect-MgGraph -Scopes "Domain.Read.All" -ContextScope Process
 Get-MgContext | Select-Object TenantId, Account | Format-List
 Get-MgDomain | Format-Table Id, AuthenticationType, IsVerified, IsDefault, IsInitial -AutoSize</code></pre>

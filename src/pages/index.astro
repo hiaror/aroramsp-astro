@@ -68,30 +68,29 @@ import { expYears, expYearsPlus } from '../consts';
   }
   `}></script>
 
-  <section class="hero-page wrap" style="min-height: calc(100vh - var(--nav-h) - 150px); display:flex; align-items:center; padding-top: 12px; padding-bottom: 12px;">
+  <section class="hero-page wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow reveal">
-          <span class="pulse"></span>
-          <span>Available worldwide · accepting new clients</span>
+        <div class="hero-id">
+          <picture>
+            <source srcset="/himanshu-arora.webp" type="image/webp" />
+            <img src="/himanshu-arora.png" alt="Himanshu Arora" class="hero-headshot" width="111" height="111" />
+          </picture>
+          <div class="eyebrow">Available worldwide · accepting new clients</div>
         </div>
-        <picture class="reveal reveal-delay-1">
-          <source srcset="/himanshu-arora.webp" type="image/webp" />
-          <img src="/himanshu-arora.png" alt="Himanshu Arora" class="hero-headshot" width="111" height="111" />
-        </picture>
         <h1 class="headline">
           Microsoft 365 security, Intune, and Entra ID<br />
-          for <span class="accent accent-gradient">businesses</span> that run on Microsoft 365.
+          for businesses that run on Microsoft 365.
         </h1>
-        <p class="hero-tag reveal reveal-delay-2">real production experience, documented from the field, so you skip the trial and error.</p>
-        <p class="hero-lede reveal reveal-delay-3">
+        <p class="hero-tag">real production experience, documented from the field, so you skip the trial and error.</p>
+        <p class="hero-lede">
           Himanshu Arora has spent {expYearsPlus} years in the Microsoft ecosystem, from frontline
           cloud support at a Microsoft vendor to delivering enterprise-grade M365 security,
           Intune, and Entra ID projects for organisations globally. He documents everything:
           the real fixes, the actual scripts, and the root causes that never make it into
           the official docs.
         </p>
-        <div class="cta-row reveal reveal-delay-4">
+        <div class="cta-row">
           <a href="https://outlook.office.com/bookwithme/user/583f5a3aa6e24f3fa36ea6bf9f4d2ba5@aroramsp.com/meetingtype/Vz8AH2J0jkiWmYCcAuw7bw2?anonymous&ismsaljsauthenabled&ep=mcard" class="btn btn-primary" target="_blank" rel="noopener">Book a free 30-min call <span class="arrow">→</span></a>
           <a href="/whatido" class="btn btn-ghost">What I do</a>
         </div>
@@ -103,45 +102,42 @@ import { expYears, expYearsPlus } from '../consts';
       </div>
 
       <div>
-        <div class="terminal">
-          <div class="terminal-bar">
-            <div class="tb-dots"><span></span><span></span><span></span></div>
-            <div class="tb-title">himanshu@aroramsp ~ %</div>
-          </div>
-          <div class="terminal-body" set:html={`<span class="m"># run a tenant health check</span>
-<span class="line"><span class="p">$</span><span class="c">Connect-<span class="k">MgGraph</span> -Scopes <span class="s">"Directory.Read.All"</span></span></span>
-<span class="line"><span class="m">  → auth ok · tenant: </span><span class="hl">contoso.onmicrosoft.com</span></span>
+        <div class="hero-sample">
+          <div class="code-label">PowerShell</div>
+          <pre data-no-copy><code># run a tenant health check
+Connect-MgGraph -Scopes "Directory.Read.All"
+Invoke-AroraAudit -Scope All</code></pre>
+          <div class="code-label">Output</div>
+          <pre><code>auth ok · tenant: contoso.onmicrosoft.com
 
-<span class="line"><span class="p">$</span><span class="c">Invoke-<span class="k">AroraAudit</span> -Scope <span class="s">All</span></span></span>
-<span class="line"><span class="m">  ├─</span> <span class="ok">✓</span> MFA enforced              <span class="m">100%</span></span>
-<span class="line"><span class="m">  ├─</span> <span class="w">!</span> Legacy auth enabled       <span class="w">3 users</span></span>
-<span class="line"><span class="m">  ├─</span> <span class="w">!</span> SPF/DKIM/DMARC incomplete <span class="w">2 domains</span></span>
-<span class="line"><span class="m">  ├─</span> <span class="ok">✓</span> Conditional access         <span class="ok">12 policies</span></span>
-<span class="line"><span class="m">  └─</span> <span class="w">!</span> Unused E3 licenses         <span class="w">$4,320/yr</span></span>
+✓ MFA enforced               100%
+! Legacy auth enabled        3 users
+! SPF/DKIM/DMARC incomplete  2 domains
+✓ Conditional access         12 policies
+! Unused E3 licenses         $4,320/yr
 
-<span class="line"><span class="m">→ generated report · </span><span class="hl">47 findings</span><span class="m"> · </span><span class="hl">12 quick wins</span></span>
-<span class="line"><span class="p">$</span><span class="c">_</span><span class="cursor"></span></span>`} />
+generated report · 47 findings · 12 quick wins</code></pre>
         </div>
       </div>
     </div>
   </section>
 
   <section class="stats-row wrap">
-    <div class="stat-card reveal reveal-delay-1">
+    <div class="stat-card">
       <div class="stat-number">{expYearsPlus}</div>
       <div class="stat-label">Years in Microsoft ecosystem</div>
     </div>
-    <div class="stat-card reveal reveal-delay-2">
+    <div class="stat-card">
       <div class="stat-number">4</div>
       <div class="stat-label">Microsoft certifications</div>
     </div>
-    <div class="stat-card reveal reveal-delay-3">
+    <div class="stat-card">
       <div class="stat-number">6</div>
       <div class="stat-label">Open source tools published</div>
     </div>
   </section>
 
-  <div class="certs-row wrap reveal">
+  <div class="certs-row wrap">
     <div class="cert-stat">
       <img src="/badges/microsoft-certified-expert-badge.svg" alt="M365 Administrator Expert" class="cert-badge-stat" width="56" height="56" />
       <div class="cert-stat-text">
@@ -178,69 +174,69 @@ import { expYears, expYearsPlus } from '../consts';
       <h2>Built from real production work.</h2>
       <p>Open source PowerShell tools for Microsoft 365 administrators. Free to use, documented, and published on GitHub.</p>
     </div>
-    <div class="home-tool-card featured reveal">
+    <div class="home-tool-card featured">
       <span class="tool-badge free">Free</span>
       <h3>Domain Tenant Lookup</h3>
       <p>Shows which Microsoft 365 tenant has already claimed a domain when your own tenant will not let you add it. Works in your browser, with no sign-in.</p>
       <div class="home-tool-actions">
-        <a href="/tools/domain-tenant-lookup" class="btn btn-primary" style="font-size:12px; padding: 8px 14px;">Open the tool</a>
-        <a href="/blog/entra-domain-tenant-release" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+        <a href="/tools/domain-tenant-lookup" class="btn btn-sm btn-primary">Open the tool</a>
+        <a href="/blog/entra-domain-tenant-release" class="btn btn-sm btn-ghost">Read the post</a>
       </div>
     </div>
     <div class="home-tools-grid">
 
-      <div class="home-tool-card reveal">
+      <div class="home-tool-card">
         <span class="tool-badge paid">Paid</span>
         <h3>M365 Audit Toolkit</h3>
         <p>Scans your entire Microsoft 365 tenant and produces a report showing security gaps, misconfigured policies, unused licences, and email security issues. No manual checks needed.</p>
         <div class="home-tool-actions">
-          <a href="/blog/m365-audit-toolkit" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
-          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:12px; padding: 8px 14px;">Buy Now · USD 99</a>
+          <a href="/blog/m365-audit-toolkit" class="btn btn-sm btn-ghost">Read the post</a>
+          <a href="https://aroramsp.lemonsqueezy.com/checkout/buy/c366ed46-07c7-4057-88db-5886b94b8ea7" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Buy Now · USD 99</a>
         </div>
       </div>
 
-      <div class="home-tool-card reveal reveal-delay-1">
+      <div class="home-tool-card">
         <span class="tool-badge free">Free</span>
         <h3>Mailbox Cleanup</h3>
         <p>Finds and removes emails from specific senders across multiple Exchange Online mailboxes at once. Safe to run with a dry-run mode that shows what would be deleted before anything is touched.</p>
         <div class="home-tool-actions">
-          <a href="/blog/graph-mailbox-cleanup" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+          <a href="/blog/graph-mailbox-cleanup" class="btn btn-sm btn-ghost">Read the post</a>
         </div>
       </div>
 
-      <div class="home-tool-card reveal reveal-delay-2">
+      <div class="home-tool-card">
         <span class="tool-badge free">Free</span>
         <h3>Mailbox Size Report</h3>
         <p>Exports the size of every mailbox in your Exchange Online tenant into a sortable spreadsheet. Essential for planning migrations and identifying who is approaching their storage limit.</p>
         <div class="home-tool-actions">
-          <a href="/blog/exo-mailbox-size-report" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+          <a href="/blog/exo-mailbox-size-report" class="btn btn-sm btn-ghost">Read the post</a>
         </div>
       </div>
 
-      <div class="home-tool-card reveal reveal-delay-1">
+      <div class="home-tool-card">
         <span class="tool-badge free">Free</span>
         <h3>LAPS Fleet Audit</h3>
         <p>Checks every Windows device in your organisation to confirm that the local admin password is being rotated correctly by Windows LAPS. Flags devices that are not protected.</p>
         <div class="home-tool-actions">
-          <a href="/blog/laps-fleet-audit-graph" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+          <a href="/blog/laps-fleet-audit-graph" class="btn btn-sm btn-ghost">Read the post</a>
         </div>
       </div>
 
-      <div class="home-tool-card reveal reveal-delay-2">
+      <div class="home-tool-card">
         <span class="tool-badge free">Free</span>
         <h3>LAPS Hybrid Fix</h3>
         <p>Fixes Windows devices that are joined to both on-premises Active Directory and Entra ID but are not showing up in the LAPS recovery portal. Diagnoses and repairs the registration automatically.</p>
         <div class="home-tool-actions">
-          <a href="/blog/laps-hybrid-registration-fix" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+          <a href="/blog/laps-hybrid-registration-fix" class="btn btn-sm btn-ghost">Read the post</a>
         </div>
       </div>
 
-      <div class="home-tool-card reveal reveal-delay-3">
+      <div class="home-tool-card">
         <span class="tool-badge free">Free</span>
         <h3>Windows 11 UEFI Upgrade</h3>
         <p>Converts older devices from legacy BIOS to UEFI so they meet Windows 11 requirements without a full reinstall. Includes pre and post-upgrade checks and is tested for fleet-scale deployment via Intune.</p>
         <div class="home-tool-actions">
-          <a href="/blog/windows11-uefi-upgrade" class="btn btn-ghost" style="font-size:12px; padding: 8px 14px;">Read the post</a>
+          <a href="/blog/windows11-uefi-upgrade" class="btn btn-sm btn-ghost">Read the post</a>
         </div>
       </div>
 
@@ -255,7 +251,7 @@ import { expYears, expYearsPlus } from '../consts';
       <p>Field notes from real production work on Microsoft 365, Intune, and Entra ID. Short, practical, no marketing fluff.</p>
     </div>
     <div class="post-list">
-      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card reveal reveal-delay-1">
+      <a href="/blog/exchange-srs-onmicrosoft-limit" class="post-card">
         <div class="post-meta">
           <span>2026-12-22</span>
           <span class="dot"></span>
@@ -268,7 +264,7 @@ import { expYears, expYearsPlus } from '../consts';
         <span class="read">read post <span class="arrow">→</span></span>
       </a>
 
-      <a href="/blog/entra-domain-tenant-release" class="post-card reveal reveal-delay-2">
+      <a href="/blog/entra-domain-tenant-release" class="post-card">
         <div class="post-meta">
           <span>2026-10-10</span>
           <span class="dot"></span>
@@ -281,7 +277,7 @@ import { expYears, expYearsPlus } from '../consts';
         <span class="read">read post <span class="arrow">→</span></span>
       </a>
 
-      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card reveal reveal-delay-3">
+      <a href="/blog/intune-bitlocker-entra-escrow" class="post-card">
         <div class="post-meta">
           <span>2026-05-31</span>
           <span class="dot"></span>
@@ -294,9 +290,9 @@ import { expYears, expYearsPlus } from '../consts';
         <span class="read">read post <span class="arrow">→</span></span>
       </a>
 
-      <a href="/whatido" class="toolkit-promo reveal">
+      <a href="/whatido" class="toolkit-promo">
         <span class="badge">New</span>
-        <span>· M365 Audit Toolkit: PowerShell scripts for tenant security and mailbox auditing</span>
+        <span>· <span class="promo-text">M365 Audit Toolkit: PowerShell scripts for tenant security and mailbox auditing</span></span>
         <span class="arrow">→</span>
       </a>
     </div>
